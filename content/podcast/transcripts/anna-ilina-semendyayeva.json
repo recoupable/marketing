@@ -1,0 +1,373 @@
+[
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 0.0,
+    "paragraphs": [
+      "So with streaming, it really unlocked access to basically unlimited amounts of music, but it did not unlock attention. So AI unlocks that attention and discovery."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 20.4,
+    "paragraphs": [
+      "Today, I'm chatting with Anna Ilina Semendyayeva, AI Lead for Global Catalog Recordings. Before that, Anna worked at Ninja Tune, Songtradr, and Virgin Music Group, and today she uses AI to find the hits already sitting in catalog. Welcome, Anna."
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 36.9,
+    "paragraphs": [
+      "Hi, Patrick. Thanks for having me."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 40.3,
+    "paragraphs": [
+      "I want to start off talking about your history from streaming to AI. Ninja Tune, Songtradr, Virgin Music Group, and now leading AI for Global Catalog. What thread connects those roles, and what made you move from digital distribution into AI?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 55.5,
+    "paragraphs": [
+      "So I think the common thread that connects all of my work together is that I've always focused on how people engage with music and how they engage with it as tech evolves. So as an example, in 2019, I started working on a project with TikTok, and I saw that the fan-made clips were driving demand before the artists even really believed in the platform. And so I'm a strong believer, uh, in behavior predicting where tech is going, and I think tech should always adapt around how people are engaging with technology."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 91.0,
+    "paragraphs": [
+      "Well, how were you observing that? Was it just going directly into the TikTok platform and seeing the analytics there, or was there a different analytics platform you were using to be able to get those insights?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 101.3,
+    "paragraphs": [
+      "So it was really just by going on TikTok and seeing people creating fan edit. At that time, in the early stages, they were clipping down songs in new combinations that we as a label hadn't even thought of. And so they were engaging with the music in a way that, as a rights holder or as an artist, we didn't even expect."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 119.8,
+    "paragraphs": [
+      "Your LinkedIn says, \"Building the next generation of music audience growth.\" For a catalog that's been sitting quietly for 10 years, what does that look like in practice? Where does the AI start, and where does a person take over?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 130.3,
+    "paragraphs": [
+      "So I think the challenge with catalog has always been the mass amounts of data that there is to deal with, and AI has now surfaced an opportunity where we can surface the data and sort through it properly, and it's able to find patterns within the historical context as well as predicting future opportunities based on the historical data that has existed. And so I think it's amazing for surfacing that patterns, but the human role will always be asking why it's happening, figuring out the cultural context, and then of course relating it back to the artist's identity and deciding what to back based on those cultural levers.",
+      "Um, I think AI is powerful for finding the signal, but again, people are the ones that make it meaningful. Now with AI, we're able to back projects that might have not been able to be passed before. The real challenge for me is turning those insights and building tools that people can actually use. And so ultimately, it's not about identifying the opportunities and just receiving data. It's about getting that data and making it actionable and then measuring what is actually delivering value."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 203.8,
+    "paragraphs": [
+      "Do you have any examples of how you've applied that strategy in your workflow of, like, where you've had that mountain of data, what your experience has been actually sifting through it to find a signal that you can actually then use to execute on and then maybe bring it from the theory into something prac- Could you give a solid example?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 221.2,
+    "paragraphs": [
+      "I think a really good use case for that is sorting through metadata. So being able to identify certain levers that might move the needle, things like Apple Motions or Spotify Canvases. And so using AI, you can determine whether or not those exist for your catalog. And I think many catalog owners would be surprised how many gaps there are, um, within DSPs for their repertoire."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 245.5,
+    "paragraphs": [
+      "I was just talking with Marcelo Mazzini. So he is from Uruguay, but he's now running catalogs across the folklore music here in Latin America. And I know in Latin America it's way worse, but he was just talking about how much more valuable a catalog gets when you have all the information in place. A catalog that doesn't have ISRC, that doesn't have the metadata, it's much harder to administer that or to be able to use it in AI to be able to create actual signals that you can use in your strategy, as opposed to if you have a well-defined song that has all of its metadata in place, is registered everywhere, it becomes a whole different asset that you can actually use in the tools that you're building.",
+      "Does that match your experience in terms of, like, the first step is getting all the data in place? Once you have the data in place, you can actually use it in your systems more effectively?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 293.3,
+    "paragraphs": [
+      "Absolutely. Yeah. I think that missing data is unrealized value, and so as a catalog owner, you can actually use that to inform your valuations potentially of a catalog by seeing what has been done and what hasn't and using the opportunity of what hasn't been done to actually uplift what could potentially happen. And of course, AI is an amazing tool for surfacing opportunities like that. But I think now there's value in noting what hasn't been done versus what has been done."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 324.7,
+    "paragraphs": [
+      "Your role is the perfect example of that. Most companies don't have an AI role, but where we're going, there's going to be more and more companies that see the value in bringing in a specialist who's able to take advantage of all the benefits this new technologies is, is revealing for us. The next great hit already exists. You wrote that AI will do for catalog what streaming did for music, and that the most interesting music success story of the last year wasn't a new release. What hidden opportunities is AI surfacing across catalog repertoire that humans were missing?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 360.0,
+    "paragraphs": [
+      "So with streaming, it really unlocked access to- ... basically unlimited amounts of music, but it did not unlock attention. So AI unlocks that attention and discovery, and so it can shift what's worth doing and what we previously considered worth doing, and now it's unlocking more and more things that might have not been economically viable before. And so, essentially, humans are still judging before acting, but AI is surfacing that opportunity, and then us as humans, we make it meaningful."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 394.4,
+    "paragraphs": [
+      "So how do you keep humans in the loop when the machine says a 1987 B-side deserves a campaign?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 400.7,
+    "paragraphs": [
+      "Yeah. So, if an AI system were to flag a B-side that it thinks might go viral, I would first check why. So I'll be checking the signals of what's the organic growth behind it, what's the historical data behind it, what's the artist data behind it. It is common for a large artist or a successful artist to have those lesser-known hits deeper within their catalog. So I'd look at all of those factors, and I'd run a small-scale test to see the viability of the performance, and if it does well, then I'd scale it up."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 434.5,
+    "paragraphs": [
+      "Have you found that the benefits of AI are coming mostly from catalog that is already in the top, or is it kind of finding hidden gems that didn't already exist? For example, I've talked with catalog, and they have catalogs that have thousands of songs in them, but they say really they know that the top 100 songs are where all the sync deals are coming from, all the value is really coming from 100 songs. The rest of them aren't even worth them spending their time on. They're going to be licensed for 25 dollars to 100 dollars. They're not even worth the real members, the humans inside of their team spending time on.",
+      "Meanwhile, the top 100, they can license out, and they can do deals that are tens of thousands, hundreds of thousands of dollars. Are you finding more opportunity than just those 75 dollar, 100 dollar deals that professionals inside of record labels have been finding with the long tail of the catalog?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 482.6,
+    "paragraphs": [
+      "I think that's exactly it. I think the biggest benefit of AI is the long tail catalog and what it can surface from the depths of a repertoire. I think our human eyes are able to pick up those hits that have successfully performed well. It's really the small tracks that we might have overlooked in the past that belong to the long tail that now can potentially have even bigger opportunity. I mean, we see this even on TikTok all the time. Smaller hits from an artist might be picked up because, um, someone discovered it on a playlist or spontaneously on Spotify, or it was algorithmically suggested to them.",
+      "So I think the biggest value add of AI is sifting through that deeper catalog that might have not gotten attention in the past and then mapping it to potential opportunities, things like syncs, and giving it a richer, uh, level of metadata detail that it can then use to predict potential opportunities for the future."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 538.8,
+    "paragraphs": [
+      "Another question I had on that same line is, how do you get the AI to actually be able to sort through all those thousands of songs in the catalog or millions of songs in a catalog? Can you give me some examples of, like, is the AI actually listening to the music in your workflow and having a good understanding of the song, or are you using AI to get a lot of those ancillary signals of the metadata, the text data, the TikToks, the social, the, the data that's coming from other places that's not actually the audio file itself?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 563.5,
+    "paragraphs": [
+      "Yeah. So I use a combination-"
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 565.5,
+    "paragraphs": [
+      "Okay."
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 565.7,
+    "paragraphs": [
+      "... of, uh, data points and analyses. So I am looking at the ancillary points primarily. I would say, again, that rich layer of metadata is incredibly important. So I would suggest that when you have AI surface music, you can't really have it assume before you've already established that initial foundation layer. So make sure everything is tagged, make sure your files are clean, make sure that everything is mapped correctly, and that those key terms are associated with every track, and it's fine to go through and spot check. Through that process, you can then make sure that AI is showing things accurately.",
+      "In my work, I don't really, um, have AI actually analyze the song files themselves. I think as a catalog owner, you should have some layer of creative metadata that's already in place, and so that is definitely a big lever that you can rely on. Um, but I think those ancillary points are really strong, and looking at user behavior will help you along the way."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 632.4,
+    "paragraphs": [
+      "So not trying to fight that tendency that the AI can't listen to music, more amplifying what the AI is good at, providing a layer on top, tagging, metadata, descriptions, so that way you're leaning into what the AI can do instead of trying to force it to analyze audio, which right now the models just aren't any good at."
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 652.1,
+    "paragraphs": [
+      "I-- Okay. As of now, I think the human ear definitely can pick up the most nuance with music, and there's also just deep interpretations that we as humans understand that maybe an AI metadata tracker can't notice. Um, let's say the melody of the song is happy, but the actual lyrics are sad, so that might confuse a certain model. Um, for me, I'm looking again at social figures. I'm looking at metadata that's been delivered to DSPs, and I'm finding gaps of what has and hasn't been delivered. So I guess I'm looking more on the social and DSP front.",
+      "I'm not really analyzing music."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 690.6,
+    "paragraphs": [
+      "Shifting focus to recent news. Catalog's been having a surge on the charts. MBW's special report found catalog took 45% of global Spotify chart streams in 2026. Is AI accelerating that trend, or is something else pulling listeners back to older music?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 707.8,
+    "paragraphs": [
+      "So I actually don't think that AI is the main driver for accelerating that trend yet. Um, younger listeners, they're not nostalgic for songs they haven't listened to. They're actually discovering older music for the first time through cultural moments like Netflix shows, video games. So it's really a discovery moment for them, and I think that AI can- Number one, catch those moments earlier. AI can also take those moments and amplify them, and then find common threads between those tracks and identify patterns that could then repeat."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 744.1,
+    "paragraphs": [
+      "So these younger audiences are finding the songs for the first time, and AI's role could be finding those viral moments when a song is having a new moment where it's coming back from the dead, and AI can see, okay, this is having a moment, and then maybe be able to find other songs that maybe have an opportunity for a similar moment, so that a catalog owner can then find what's going viral and then look across their own catalog to be able to amplify and feed in more songs from their catalog to create other moments. Are you seeing an opportunity similar to that?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 776.8,
+    "paragraphs": [
+      "Exactly. So I think it's sort of a rising tide lifting all ships moment. I think when one song in a catalog has a big viral breakout, it can also lift up other tracks within that roster. I think as well, in terms of noting patterns, if we're looking at ancillary figures, we can sort through different social or, uh, sync patterns and then use those to maybe map it to the performance of a track that went really viral. For example, we had, um, a Chemical Brothers track go viral because of a Netflix, um, series, and as an example, and this is maybe something I'll go back into the office and do, but we can use that moment and then note similar Netflix shows and see what else is going on in the cultural zeitgeist and use that to identify tracks that might either be already used on those shows or similar to the track that was used in that Netflix series and find that common thread amongst similar music."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 837.4,
+    "paragraphs": [
+      "It sounds like a lot of your expertise and your specialties are coming from just analyzing the massive sea of data that's coming from the social media platforms and user-generated content. I'm curious if there's any strategies that you can share for catalog owners who aren't familiar with TikTok or aren't in these younger generations to pull signals out of these social media platforms to leverage with their own catalogs."
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 858.9,
+    "paragraphs": [
+      "As a catalog owner, you're actually already sitting on the most useful information that you could possibly have. This all exists on the backend of your artist profiles. Things like YouTube analytics are extremely helpful. So, I suggest all artists or catalog owners to go into the backend of their artist profiles and get a CSV export of the performance data. YouTube is really great for this, so go into your YouTube analytics and take a look at who is your demographic, where are your highest CPMs, what countries do they come from, what age demographics.",
+      "I think you already have the unlock to your own answer, and it's about digging through that information that's provided to you on DSPs or social platforms. It's about engaging with the audience and seeing what the audience is doing organically. TikTok is great for this too. You can go onto the Sounds page for any track and look at the videos that are being created and notice any patterns. AI is then a great tool to take these insights, things like the CSV file downloads or even screenshots of videos. You can feed this all into an LLM and have it then spit out great suggestions for you on how to increase the results, give you broader insights into that audience demographic, and then also give you suggestions on how to act and ideas on what to do."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 945.6,
+    "paragraphs": [
+      "Really zooming out the scale for a super large catalog, let's say a catalog doubles overnight, millions of songs. Does the AI approach scale or does it break? What changes when the repertoire suddenly includes one catalog's genres and then mixing it with another catalog that has totally different genres? How do you handle that type of a scale using your AI tools?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 969.3,
+    "paragraphs": [
+      "So I actually look at scale really positively. I think it creates a richer learning environment, and it gives more signals to learn from. And in terms of genres, I think success will look different for each genre, and the strategy that we use is we pair a genre specialist with the AI tools so that they're able to give that richer cult- context. And so, as we test those different approaches across different genres, we're able to learn from the different various outcomes, and we take those outcomes, and we feed them back into the system, sort of like a feedback loop.",
+      "And so that way, it keeps improving. Even though the approach for each genre might be different, they all learn from one another."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1013.1,
+    "paragraphs": [
+      "It's not about totally replacing humans, but there's actually a lot of places where human expertise stays essential. You said you wanted to talk about where human expertise remains essential. What's the task in catalog that AI has tried, and what made you confident a person still needs to own it?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1030.6,
+    "paragraphs": [
+      "Yeah, so I think humans are responsible for three main things: taste, trust, and responsibility. Because music is so deeply subjective, just because AI picks up something that could be commercially promising doesn't always mean that it's right. I think there's also really deep level of trust and relationships that are built between artists and their teams, and so I think that's something that AI should never replace. I think AI should enhance human creativity, but not replace the perspective that makes it really valuable."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1068.7,
+    "paragraphs": [
+      "A lot of catalog owners are managing catalogs from before the 2000s, before the internet, before social media, and a lot of them are now starting to bring in engineers. They're starting to figure out how to vibe code. Do you have any advice for catalog owners that are thinking of building some internal products for the catalogs that they manage?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1084.5,
+    "paragraphs": [
+      "I think an immediate response tends to be focusing on external teams or tools to use, and although I think agencies and third parties are amazing and they do great work, I think the real value for a catalog owner lies within- ... their own repertoire and the data of their fans that they already own. It's just about harnessing that information and using it as most effectively as possible in order to inform your strategy and future campaigns moving forward. If you have the ability to build an internal team that focuses on the tooling, I think that's amazing.",
+      "But of course, with AI, we're all our own one-person team. So I think with the emergence of vibe coding and new technologies that are easily accessible, there's a lot that you can build on your own and automate and systematize to where you can create this amazing data engine within the walls of your own company or your own team."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1141.1,
+    "paragraphs": [
+      "And where do you think catalog owners should go between vibe coding and hiring an expert? I'm sure a lot of people are used to using ChatGPT and asking and seeing an app just show up. At least on social media, we scroll through and we say, \"I one-shotted this application.\" For a catalog owner, they're managing assets that they really care about and carry a lot of weight. It's not something that they necessarily want to vibe code. But do you recommend catalog owners try vibe coding to get a rough idea, or do you think it's more practical for them to hire an expert and bring in an expert who can really have a high caliber of product that they can actually build?",
+      "What's the balance do you find between vibe coding and bringing in an expert product builder?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1178.7,
+    "paragraphs": [
+      "I think everyone should try vibe coding. I think everyone should try building their own tools because you know your own problem the best, and you know your use cases the best. So I think absolutely everyone should build their own as they can. I think also it's fine to understand your own limits, and if there's a certain outcome that you want that is just you're unable to build on your own, I think that's when you bring the teams in. I think also when you've built something that you need scaled, that's also when you bring teams in. There's actually this really great framework from MIT that they use to determine when to automate something and, um, when to do it yourself.",
+      "So I recently came across this AI decision-making from MIT, which determines when to automate and when to maintain the human in the loop. So in terms of bringing in a team versus doing it yourself, I think this could be a really great framework to reference. So generally, you'd want to assess it by two different parameters, risk and ambiguity. So when the risk is low and the ambiguity is low, this is something that you can easily automate that has pretty low... Well, it's low risk. Um, so this is something that you can definitely automate without much hesitation.",
+      "And so when the ambiguity becomes higher, this is something you might want to test or explore. But of course, if the project that you're looking at has a high level of risk and high level of ambiguity, this is something that you always want to keep the human in the loop with and approach it with, um, continuous oversight and make sure that this is something that definitely... And I would double-check before employing a team to deploy these tasks. I would definitely make sure to have that human element to review before they step in and overtake this type of task."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1288.6,
+    "paragraphs": [
+      "Is it possible for you to expand on the three words on the right of frame, act, and learn? Uh, the Y-axis is ambiguity, and the bottom axis is risk, and I see in each of these quadrants there's a frame, an act, and a learn. So maybe we can bring this more concretely into the context of finding the value of a catalog, something that all catalog owners need to do, whether they're buying a catalog or selling a catalog. A workflow is, what's the value of this song or what's the value of this catalog? So where does frame, act, and learn fall into those so that a catalog owner thinking about buying or selling a catalog, the workflow is finding a value of a song or of a catalog?",
+      "What does frame, act, and learn mean in that context?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1332.4,
+    "paragraphs": [
+      "Yeah, in terms of frame, act, and learn, I think it even ties into one of the frameworks that I use, which is human, AI human, and I think that's a really valuable perspective when considering when to bring in AI, when to bring in specialists, and when to focus on the human perspective. And so I think when it comes to frame, in terms of assessing a potential catalog acquisition, this is something that the human can step in and frame the context of that catalog. Why is it important? What cultural distinction does it have? And the action part is potentially something that you can use AI for in terms of actively analyzing the catalog.",
+      "So I mentioned earlier that a big analysis point could be looking at the potential gaps of a catalog and sort of, a- and using that to inform the value and potential unrealized value of the catalog. So this is really where those AI tools would come in, and I'd highly encourage catalog owners to use these technical tools in order to do a proper analysis across all DSPs of where that catalog is sitting. And for the third point, learn, I think again that's somewhere where the human can step in and again provide that ultimate decision point of whether or not they do think that the cultural elements combined with the AI assessment is valuable enough in order to make that acquisition or whether to adjust it, whether that be the value of the catalog, and ultimately make the decision for acquiring the catalog or managing the terms or augmenting them in whatever way in order to better assess that deal."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1436.8,
+    "paragraphs": [
+      "Let's wrap up with some quick fire. What's the catalog song AI should have found years ago?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1444.1,
+    "paragraphs": [
+      "Okay, so I've been saying for years, I think dub and reggae needs to have a moment. We have, um, we have a track by Lee Perry named \"Disco Devil,\" which I'm still waiting for someone to do a really cool remix of."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1457.6,
+    "paragraphs": [
+      "What's the one task you'd never hand over to a machine?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1461.9,
+    "paragraphs": [
+      "I'd never hand over that final creative decision for an artist's identity or legacy. I think ultimately the artist or their team should have the final say."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1472.4,
+    "paragraphs": [
+      "What does the music industry get wrong about AI right now?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1475.4,
+    "paragraphs": [
+      "I think the music industry gets the boring stuff wrong. I think that's what needs the most attention. I think people are really focused on those flashy generative tools, but the really big opportunity lies within the metadata, lies within automating everyday workflows. I think that's what's actually going to transform how the industry operates."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1496.9,
+    "paragraphs": [
+      "Last question, where can people find you?"
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1498.6,
+    "paragraphs": [
+      "You can find me on LinkedIn under my name, Annalina Semeniyeva. I'd love to connect with people in this space, and I also publish a newsletter called Open Signal where I talk about all of my musings around AI, catalog, and music."
+    ]
+  },
+  {
+    "speaker": "Patrick Sweetman",
+    "start": 1512.2,
+    "paragraphs": [
+      "Thank you for joining us today, Anna."
+    ]
+  },
+  {
+    "speaker": "Anna Ilina Semendyayeva",
+    "start": 1514.0,
+    "paragraphs": [
+      "Thanks, Patrick."
+    ]
+  }
+]
