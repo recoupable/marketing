@@ -1,5 +1,29 @@
 [
   {
+    "slug": "anna-ilina-semendyayeva",
+    "title": "Missing data is unrealized value",
+    "guest": "Anna Ilina Semendyayeva",
+    "role": "AI Lead, Global Catalog Recordings",
+    "date": "2026-11-29",
+    "durationSeconds": 1527,
+    "cover": "/podcast/anna-ilina-semendyayeva-wide.jpg",
+    "links": {
+      "spotify": "https://open.spotify.com/episode/5J9VHMk3cnJzKnECJLYjZN",
+      "youtube": "https://www.youtube.com/watch?v=AZWUy3nIP1U"
+    },
+    "summary": [
+      "Anna Ilina Semendyayeva leads AI for global catalog recordings. Before that she worked at Ninja Tune, Songtradr and Virgin Music Group, and in 2019 she saw fan-made TikTok clips driving demand before artists believed in the platform.",
+      "Her view: streaming solved access but not attention. AI's biggest benefit is the long tail of a catalog, and it works on metadata, social signals and DSP data, so missing data is unrealized value.",
+      "She covers the catalog surge on the charts, the exports catalog owners already have, why everyone should try building their own tools first, and the three things that stay human: taste, trust and responsibility."
+    ],
+    "guestLinks": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/anna-ilina-semendyayeva"
+      }
+    ]
+  },
+  {
     "slug": "marcelo-mazzini",
     "title": "Every song is a brick in your estate",
     "guest": "Marcelo Mazzini",
