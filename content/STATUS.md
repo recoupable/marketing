@@ -1,3 +1,13 @@
+## Map stories blog posts, December 11, 2026
+
+Added seven "Catalog stories" posts to `content/blog/posts.json`, one for each map story short
+(keyword DMs link here): mariah-carey-christmas-song-royalties, bowie-bonds-royalty-backed-securities,
+michael-jackson-beatles-catalog, happy-birthday-copyright, bruce-springsteen-catalog-sale,
+piracy-to-streaming-pirate-bay-spotify, where-a-stream-royalty-goes. Covers are crops of each short's
+cover frame (Wikimedia Commons photo credits in each post body). Every post ends with a `/valuation`
+CTA tagged `utm_campaign=2026-12-map-stories`. Springsteen, piracy and stream posts link the YouTube
+channel until those shorts go live (12-11 to 12-13); swap in the exact Short URLs afterwards.
+
 ## Files account-scope release reconciliation — October 25, 2026
 
 The public Files reference, scoped examples, producer tests and generated artifacts

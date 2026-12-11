@@ -7,10 +7,17 @@ Every entry in that source is public when deployed; this inventory does not veri
 Drafts and publication proposals belong outside that source until approved.
 Regenerate with `pnpm posts:build`; verify with `pnpm posts:check`.
 
-Published source entries: **32**.
+Published source entries: **39**.
 
 | Date | Title | Category | Status |
 | --- | --- | --- | --- |
+| 2026-12-11 | [Bowie Bonds: how David Bowie turned his royalties into $55 million](/blog/bowie-bonds-royalty-backed-securities) | Catalog stories | published |
+| 2026-12-11 | [Bruce Springsteen's catalog sale: the reported $500 million deal](/blog/bruce-springsteen-catalog-sale) | Catalog stories | published |
+| 2026-12-11 | [Happy Birthday was copyrighted for 80 years. Then a filmmaker sued](/blog/happy-birthday-copyright) | Catalog stories | published |
+| 2026-12-11 | [The 1994 Christmas song that took 25 years to hit No. 1](/blog/mariah-carey-christmas-song-royalties) | Catalog stories | published |
+| 2026-12-11 | [How Michael Jackson bought the Beatles songs, and what they became](/blog/michael-jackson-beatles-catalog) | Catalog stories | published |
+| 2026-12-11 | [From The Pirate Bay to Spotify: how Stockholm changed music](/blog/piracy-to-streaming-pirate-bay-spotify) | Catalog stories | published |
+| 2026-12-11 | [Where a stream royalty goes: one play's trip from São Paulo](/blog/where-a-stream-royalty-goes) | Catalog stories | published |
 | 2026-09-28 | [Your AI lives in one person's head](/blog/your-ai-lives-in-one-persons-head) | AI strategy | published |
 | 2026-09-27 | [Is your music catalog earning what you expected?](/blog/ai-agents-for-music-catalog-reporting) | Music operations | published |
 | 2026-09-14 | [Use AI to bring catalog data into your quarterly report](/blog/automate-royalty-reporting-with-existing-files) | Music operations | published |

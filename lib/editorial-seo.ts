@@ -130,6 +130,13 @@ const articleTopics: Record<string, string[]> = {
   "open-labels": ["platform", "engineering", "agents"],
   "install-marketplace-claude-desktop": ["platform", "skills", "agents"],
   "bring-your-own-agent": ["platform", "skills", "agents"],
+  "mariah-carey-christmas-song-royalties": ["catalog-stories", "catalog", "royalties"],
+  "bowie-bonds-royalty-backed-securities": ["catalog-stories", "catalog", "deals"],
+  "michael-jackson-beatles-catalog": ["catalog-stories", "catalog", "deals"],
+  "happy-birthday-copyright": ["catalog-stories", "catalog", "rights"],
+  "bruce-springsteen-catalog-sale": ["catalog-stories", "catalog", "deals"],
+  "piracy-to-streaming-pirate-bay-spotify": ["catalog-stories", "streaming", "royalties"],
+  "where-a-stream-royalty-goes": ["catalog-stories", "streaming", "royalties"],
 };
 
 export function relatedBlogPosts(post: BlogPost, posts: readonly BlogPost[], limit = 2) {

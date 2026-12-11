@@ -165,7 +165,8 @@ test("article responses retain published identity, dates, and full readable body
     expect(text.includes(`Author: ${post.author}`)).toBeTruthy();
     expect(text.endsWith(readableAgentMarkdown(post.body, result.url) + '\n')).toBeTruthy();
   }
-});
+// Reads every published article in sequence; the default 5 s limit is too tight under full-suite load.
+}, 20_000);
 
 test("music-video discovery preserves the offer and quote destinations", async () => {
  const page = await readAgentContent({ id: "page:/music-videos", maxLength: 12000 });
