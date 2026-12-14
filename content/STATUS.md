@@ -1,3 +1,12 @@
+## What if blog posts, December 14, 2026
+
+Added seven "Catalog stories" posts to `content/blog/posts.json`, one for each "what if" short (keyword DMs link
+here): what-if-1-billion-streams, what-if-major-label-deal, what-if-you-wrote-a-hit-song, what-if-your-song-went-viral,
+what-if-you-posted-a-cover-song, what-if-you-sampled-without-asking, what-if-you-sold-your-songs. Covers are crops of
+each short's cover frame (code-rendered illustrations, no photo credits needed). Every post ends with a `/valuation` CTA
+tagged `utm_campaign=2026-12-what-if`. The shorts publish 2026-12-15 to 12-21, so each post links the YouTube channel;
+swap in the exact Short URLs afterwards.
+
 ## Map stories blog posts, December 11, 2026
 
 Added seven "Catalog stories" posts to `content/blog/posts.json`, one for each map story short

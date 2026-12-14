@@ -137,6 +137,13 @@ const articleTopics: Record<string, string[]> = {
   "bruce-springsteen-catalog-sale": ["catalog-stories", "catalog", "deals"],
   "piracy-to-streaming-pirate-bay-spotify": ["catalog-stories", "streaming", "royalties"],
   "where-a-stream-royalty-goes": ["catalog-stories", "streaming", "royalties"],
+  "what-if-1-billion-streams": ["catalog-stories", "streaming", "royalties"],
+  "what-if-major-label-deal": ["catalog-stories", "deals", "royalties"],
+  "what-if-you-wrote-a-hit-song": ["catalog-stories", "rights", "royalties"],
+  "what-if-your-song-went-viral": ["catalog-stories", "streaming", "royalties"],
+  "what-if-you-posted-a-cover-song": ["catalog-stories", "rights", "royalties"],
+  "what-if-you-sampled-without-asking": ["catalog-stories", "rights", "deals"],
+  "what-if-you-sold-your-songs": ["catalog-stories", "catalog", "deals"],
 };
 
 export function relatedBlogPosts(post: BlogPost, posts: readonly BlogPost[], limit = 2) {
