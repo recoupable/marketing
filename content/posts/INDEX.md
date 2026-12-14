@@ -7,10 +7,17 @@ Every entry in that source is public when deployed; this inventory does not veri
 Drafts and publication proposals belong outside that source until approved.
 Regenerate with `pnpm posts:build`; verify with `pnpm posts:check`.
 
-Published source entries: **39**.
+Published source entries: **46**.
 
 | Date | Title | Category | Status |
 | --- | --- | --- | --- |
+| 2026-12-14 | [What if your song hit one billion streams?](/blog/what-if-1-billion-streams) | Catalog stories | published |
+| 2026-12-14 | [What if a major label offered you a million dollars?](/blog/what-if-major-label-deal) | Catalog stories | published |
+| 2026-12-14 | [What if you posted a cover of a hit song?](/blog/what-if-you-posted-a-cover-song) | Catalog stories | published |
+| 2026-12-14 | [What if you sampled a song without asking?](/blog/what-if-you-sampled-without-asking) | Catalog stories | published |
+| 2026-12-14 | [What if you sold your songs?](/blog/what-if-you-sold-your-songs) | Catalog stories | published |
+| 2026-12-14 | [What if you wrote a number one hit?](/blog/what-if-you-wrote-a-hit-song) | Catalog stories | published |
+| 2026-12-14 | [What if your song blew up on Shorts and TikTok?](/blog/what-if-your-song-went-viral) | Catalog stories | published |
 | 2026-12-11 | [Bowie Bonds: how David Bowie turned his royalties into $55 million](/blog/bowie-bonds-royalty-backed-securities) | Catalog stories | published |
 | 2026-12-11 | [Bruce Springsteen's catalog sale: the reported $500 million deal](/blog/bruce-springsteen-catalog-sale) | Catalog stories | published |
 | 2026-12-11 | [Happy Birthday was copyrighted for 80 years. Then a filmmaker sued](/blog/happy-birthday-copyright) | Catalog stories | published |
