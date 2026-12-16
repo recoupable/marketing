@@ -1,5 +1,33 @@
 [
   {
+    "slug": "benjamin-james",
+    "title": "2026 in Music Deals, Mapped",
+    "guest": "Benjamin James",
+    "role": "Founder, STVDIO",
+    "date": "2026-12-16",
+    "durationSeconds": 2343,
+    "cover": "/podcast/benjamin-james-wide.jpg",
+    "links": {
+      "spotify": "https://open.spotify.com/episode/4LbtLFse49Oq9fShvSDy34",
+      "youtube": "https://www.youtube.com/watch?v=8UMy6b3Acv0"
+    },
+    "summary": [
+      "The biggest music deal of 2026 was not the most important one. Benjamin James, founder of STVDIO and better known as Music Ben, maps the year in music deals: $10.1 billion in acquisitions across 38 deals, $3.2 billion in venture across 51, and catalog money split three ways into money raised, money borrowed and money deployed.",
+      "He explains why Universal's purchase of Downtown and CVC's majority stake in DistroKid matter more to independent artists than the BMG and Concord merger, why venture money went to the two ends of a barbell (generative AI like Suno, live events like Fever) with no superfan apps in between, why major labels and private equity buy for different reasons, and how catalog owners like Duetti and Pophouse now spend money to put older songs back into rotation.",
+      "Also: why the distributor is where artists will opt in or out of AI licensing, why independent labels risk being left out of those deals, and Ben's picks for 2027: AI remixing deals, and Duetti as the company to watch."
+    ],
+    "guestLinks": [
+      {
+        "label": "STVDIO",
+        "href": "https://stvdio.io/?utm_source=recoup-podcast&utm_medium=website&utm_campaign=recoup-podcast-music-ben&utm_content=episode-page"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/benjamin-james-52a245122/"
+      }
+    ]
+  },
+  {
     "slug": "anna-ilina-semendyayeva",
     "title": "Missing data is unrealized value",
     "guest": "Anna Ilina Semendyayeva",
