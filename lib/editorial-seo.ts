@@ -144,6 +144,13 @@ const articleTopics: Record<string, string[]> = {
   "what-if-you-posted-a-cover-song": ["catalog-stories", "rights", "royalties"],
   "what-if-you-sampled-without-asking": ["catalog-stories", "rights", "deals"],
   "what-if-you-sold-your-songs": ["catalog-stories", "catalog", "deals"],
+  "what-if-brand-used-your-song": ["catalog-stories", "rights", "deals"],
+  "what-if-you-used-a-youtube-beat": ["catalog-stories", "rights", "deals"],
+  "what-if-fans-remixed-your-song-with-ai": ["catalog-stories", "rights", "streaming"],
+  "what-if-your-band-broke-up": ["catalog-stories", "rights", "deals"],
+  "what-if-your-song-stole-theirs": ["catalog-stories", "rights", "royalties"],
+  "what-if-you-cloned-a-voice-with-ai": ["catalog-stories", "rights", "deals"],
+  "what-if-you-signed-your-masters-away": ["catalog-stories", "catalog", "deals"],
 };
 
 export function relatedBlogPosts(post: BlogPost, posts: readonly BlogPost[], limit = 2) {

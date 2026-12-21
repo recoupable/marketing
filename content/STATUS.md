@@ -1,3 +1,13 @@
+## What if blog posts, batch 2, December 21, 2026
+
+Added "Catalog stories" posts to `content/blog/posts.json` for the second batch of "what if" shorts (keyword DMs link
+here): what-if-brand-used-your-song, what-if-you-used-a-youtube-beat, what-if-fans-remixed-your-song-with-ai,
+what-if-your-band-broke-up, what-if-your-song-stole-theirs, what-if-you-cloned-a-voice-with-ai,
+what-if-you-signed-your-masters-away. Text comes from each short's sourced story.md; sources are linked inline and listed at the
+end. Covers are crops of each short's cover frame. Every post ends with a `/valuation` CTA tagged
+`utm_campaign=2026-12-what-if`. The brand post links its published Short; the others link the YouTube channel until
+their Shorts publish (from 12-22), so swap in the exact Short URLs afterwards.
+
 ## What if blog posts, December 14, 2026
 
 Added seven "Catalog stories" posts to `content/blog/posts.json`, one for each "what if" short (keyword DMs link
