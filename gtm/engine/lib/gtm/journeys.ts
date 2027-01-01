@@ -27,6 +27,7 @@ export function journeys(
       !src ||
       !review ||
       review.repeat ||
+      review.conflict ||
       ![
         "check_scope",
         "services",

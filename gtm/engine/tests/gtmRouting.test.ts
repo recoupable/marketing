@@ -4,6 +4,7 @@ import { fixture, today } from "./gtmFixture.ts";
 import { websitePath } from "../lib/gtm/crm/websitePath.ts";
 import { touch } from "../lib/gtm/crm/touch.ts";
 import { domain, rows } from "../lib/gtm/normalize.ts";
+import { journeys } from "../lib/gtm/journeys.ts";
 import { brief } from "../lib/gtm/brief.ts";
 import { followUpQueue } from "../lib/gtm/followUpQueue.ts";
 import { performanceSchema } from "../lib/gtm/schema.ts";
@@ -15,6 +16,28 @@ test("labeled website paths and bounded tags keep exact source evidence only", (
     "/start-project",
   );
   assert.equal(websitePath("Website path: /contact"), "/contact");
+  assert.equal(
+    websitePath(
+      "Message: Website path: Project brief /start-project\n\nA question",
+    ),
+    "/start-project",
+  );
+  assert.equal(
+    websitePath(
+      "Message: Website path: AI transformation\n\nBrief\n\nSubmission ID: 123\nSource: /contact\n",
+    ),
+    "/contact",
+  );
+  assert.equal(
+    websitePath(
+      "Message: Website path: /start-project\n\nSource: /contact\nMore text\nSource: /operations/contact",
+    ),
+    "/operations/contact",
+  );
+  assert.equal(
+    websitePath("Message: Website path: /contact\nSource: /private"),
+    undefined,
+  );
   assert.equal(websitePath("Website path: /unrecognized"), undefined);
   assert.equal(
     websitePath("Website path: /contact\nWebsite path: /start-project"),
@@ -26,6 +49,40 @@ test("labeled website paths and bounded tags keep exact source evidence only", (
   assert.equal(touch(tags + "…"), undefined);
   assert.equal(touch(tags + "; content=duplicate"), undefined);
   assert.equal(domain("https://пример.рф"), "xn--e1afmkfd.xn--p1ai");
+});
+test("a website and CRM form conflict stops reviewed journey credit until reconciled", async (t) => {
+  const { dir, src } = await fixture(t);
+  const n = src.snapshots[0].website[0];
+  n.path = "/contact";
+  n.submission = "4".repeat(64);
+  src.reviews = [
+    {
+      note: n.id,
+      market: "funds",
+      checked: today,
+      reason: "Confirmed request",
+      disposition: "services",
+    },
+  ];
+  src.web = {
+    query: { since: "2026-11-01T00:00:00Z", until: today + "T00:00:00Z" },
+    data: [{ eventName: "inquiry_submitted", visitors: 1, count: 1 }],
+    receipts: [{ id: n.submission, count: 1, path: "/start-project" }],
+  };
+  const links = [
+    {
+      note: n.id,
+      journey: "request",
+      evidence: "Reviewed note",
+      reviewedOn: today,
+      funnel: "F12",
+    },
+  ];
+  const project = async () =>
+    journeys(links, src.snapshots, (await brief(dir, src)).inbox, today);
+  await assert.rejects(project(), /ambiguous/);
+  n.path = "/start-project";
+  assert.equal((await project()).length, 1);
 });
 test("invalid news dates and impossible reach cannot increase priority", async (t) => {
   const { src } = await fixture(t);

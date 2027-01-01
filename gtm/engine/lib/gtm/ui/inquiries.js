@@ -11,24 +11,19 @@ import {
   num,
 } from "./format.js";
 import { report, counts } from "./state.js";
+function receiptStatus(r) {
+  if (r.conflict) return "Form source conflict";
+  if (r.repeat) return "Duplicate receipt";
+  if (r.needsReview && !r.actionable) return "Held for a receipt check";
+  if (!report.inbox.web) return "Website metrics unavailable";
+  if (r.seen) return "Website matched";
+  return r.tagged ? "Tagged" : "No exact match in window";
+}
 const queueTable = (rows) =>
   table(
     ["Received", "Request", "Review", "Next step"],
     rows.map((r) => [
-      safe(r.at) +
-        sub(
-          r.repeat
-            ? "Duplicate receipt"
-            : r.needsReview && !r.actionable
-              ? "Held for a receipt check"
-              : !report.inbox.web
-                ? "Website metrics unavailable"
-                : r.seen
-                  ? "Website matched"
-                  : r.tagged
-                    ? "Tagged"
-                    : "No exact match in window",
-        ),
+      safe(r.at) + (r.path ? sub(r.path) : "") + sub(receiptStatus(r)),
       url(r.link, r.name || "CRM note") + sub(r.reason),
       chip(r.disposition.replaceAll("_", " "), r.actionable ? "warn" : "") +
         sub(

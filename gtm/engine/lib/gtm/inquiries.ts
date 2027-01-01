@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { inconsistentPath } from "./crm/websitePath.ts";
 import type { Crm } from "./attio.ts";
 import { validate, hash } from "./normalize.ts";
 import { review, websiteSchema } from "./inquirySchema.ts";
@@ -29,8 +30,7 @@ export function inquiries(team: Crm | undefined, raw: unknown, web?: unknown) {
         );
       const reason = internal
         ? "Internal or test identifier"
-        : r?.reason ||
-          "Read the original inquiry and verify sender, relevance and history.";
+        : r?.reason || "Verify the original inquiry, sender and history.";
       const disposition = internal ? "test" : r?.disposition || "unreviewed";
       const assigned =
         disposition === "services"
@@ -48,7 +48,8 @@ export function inquiries(team: Crm | undefined, raw: unknown, web?: unknown) {
           disposition,
         );
       const matches = metrics?.receipts.find((x) => x.id === n.submission);
-      const seen = !!n.submission && matches?.count === 1;
+      const conflict = inconsistentPath(n.path, matches?.path);
+      const seen = matches?.count === 1 && !conflict;
       const repeat =
         !!n.submission &&
         receipts.some((w) => w.id !== n.id && w.submission === n.submission);
@@ -57,6 +58,8 @@ export function inquiries(team: Crm | undefined, raw: unknown, web?: unknown) {
       return {
         id: n.id,
         person: n.person,
+        path: n.path,
+        conflict,
         at: n.at.slice(0, 10),
         disposition,
         market: r?.market,
@@ -73,12 +76,7 @@ export function inquiries(team: Crm | undefined, raw: unknown, web?: unknown) {
         tagged: !!(n.first || n.campaign),
         trackedId: n.submission ? hash(n.submission).slice(0, 12) : undefined,
         task: team!.tasks.some((t) => !t.done && t.linked.includes(n.person)),
-        link:
-          "https://app.attio.com/" +
-          team!.workspace +
-          "/person/" +
-          n.person +
-          "/overview",
+        link: `https://app.attio.com/${team!.workspace}/person/${n.person}/overview`,
       };
     })
     .sort(

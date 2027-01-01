@@ -120,18 +120,24 @@ test("in-window inquiries need one exact receipt and one CRM note before task or
     content: "Confirm scope",
     deadline: "2026-11-22T16:00:00Z",
   };
-  for (const [receipt, count, ok] of [
-    [id, 1, true],
+  for (const [receipt, count, ok, saved] of [
+    [id, 1, true, undefined],
+    [id, 1, true, "/contact"],
+    [id, 1, false, "/start-project"],
     [id, 2, false],
     ["b".repeat(64), 1, false],
     ["", 0, false],
   ] as const) {
+    note.path = saved;
     src.web = {
       query: { since: "2026-11-01T00:00:00Z", until: "2026-11-20T00:00:00Z" },
       data: [{ eventName: "inquiry_submitted", count, visitors: 1 }],
       receipts: receipt ? [{ id: receipt, path: "/contact", count }] : [],
     };
     const b = await brief(dir, src);
+    assert.equal(b.inbox.queue[0].conflict, saved === "/start-project");
+    assert.equal(b.inbox.queue[0].path, saved);
+    assert.equal(!!b.inbox.reconciliation?.[0]?.matched, ok);
     assert.equal(b.inbox.queue[0].actionable, ok);
     assert.equal(b.inbox.queue[0].needsReview, true);
     assert.equal(

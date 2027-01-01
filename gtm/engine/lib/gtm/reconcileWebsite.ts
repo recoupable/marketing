@@ -1,6 +1,7 @@
 import type { Crm } from "./attio.ts";
 import type { WebMetrics } from "./inquirySchema.ts";
 import { names } from "./analyticsReader.ts";
+import { inconsistentPath } from "./crm/websitePath.ts";
 import { hash } from "./normalize.ts";
 export function reconcileWebsite(
   metrics: WebMetrics | undefined,
@@ -48,7 +49,10 @@ export function reconcileWebsite(
       path: x.path,
       events: x.count,
       notes: hits.length,
-      matched: hits.length === 1 && x.count === 1,
+      matched:
+        hits.length === 1 &&
+        x.count === 1 &&
+        !inconsistentPath(hits[0].path, x.path),
       listed: hits.some((n) => entries.some((e) => e.record === n.person)),
     };
   });
