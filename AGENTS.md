@@ -19,6 +19,8 @@ directory to inspect the full path offline. Use separate, private state for actu
 evidence, reviews, agreement records and provider receipts. Only a specific authorized
 operation may run with both apply flags. A local review or successful test grants no delivery
 or spending authority. Keep provider credentials out of the marketing application.
+For server packaging, read [Private Growth Desk service](gtm/engine/hosted/README.md). Keep
+its function, state and owner credentials separate from the public site.
 
 ## You Are Allowed To Improve This System
 

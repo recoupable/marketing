@@ -2,6 +2,8 @@
 
 Use [Growth desk](GROWTH-DESK.md) for music account selection, the local Graphed TAM Map, offer and campaign review, CRM follow-up and signed services reporting. Its entry point is `pnpm gtm`. Existing app users have separate export and sync commands. A signup by itself establishes neither buying intent nor marketing permission.
 
+The [private service](hosted/README.md) stages a separate, owner-only server for on-demand reviews. The website build never publishes the desk or its data.
+
 ## Inspect it safely
 
 Use Node 24 or later. Starting from the marketing repository root, install this package separately from the website:

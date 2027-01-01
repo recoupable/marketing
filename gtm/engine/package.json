@@ -7,16 +7,21 @@
   "engines": {
     "node": ">=24.0.0"
   },
+  "imports": {
+    "#gtm/*": "./lib/gtm/*"
+  },
   "scripts": {
     "export-users": "tsx scripts/exportUsers.ts",
     "sync-attio": "tsx scripts/syncAttio.ts",
     "dashboard": "tsx scripts/buildDashboard.ts",
     "build": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "hosted:stage": "node hosted/assemble.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts hosted/tests/*.test.mjs",
     "recover-enrichment": "node --experimental-strip-types scripts/recoverEnrichment.ts",
     "gtm": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/gtm.ts"
   },
   "dependencies": {
+    "@vercel/blob": "3.0.1",
     "csv-parse": "^6.2.1",
     "dotenv": "^16.4.7",
     "esbuild": "0.27.7",

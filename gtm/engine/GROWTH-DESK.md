@@ -5,6 +5,8 @@ The operator starts with a buyer's request, checks the evidence, and picks a ser
 
 [Prepare creative, report signed work and review an operation](GROWTH-OPERATIONS.md) after the first build.
 
+The [private server guide](hosted/README.md) covers owner access from another device, the sources a refresh can read and how to replace a reviewed input package. An installed snapshot and a verified live refresh have separate labels.
+
 ## Try the whole path offline
 
 Use Node 24 or later and pnpm from the marketing checkout. Use a new directory for each demo. The executable needs the parent repository for site configuration, research and brand assets.
