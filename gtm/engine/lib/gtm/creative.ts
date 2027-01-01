@@ -1,0 +1,188 @@
+import { hash } from "./normalize.ts";
+
+// Each variation changes the decision and the evidence shown. No invented testimonial, customer value or ROI.
+const concepts = [
+  [
+    "transfer",
+    "New catalog. Old identifiers.",
+    "An acquisition closes. The first statement arrives. Can you find every title?",
+    "Compare the delivery file with the royalty export. Start with the IDs that changed.",
+    "Map a catalog handoff",
+    "/royalty-reporting",
+    "rights",
+    "Match identifiers",
+    "Delivery file",
+    "Royalty export",
+    "Review unmatched titles",
+  ],
+  [
+    "balance",
+    "The import worked. Do the totals match?",
+    "A file can load perfectly and still leave money out of the total.",
+    "Reconcile the source and destination by currency before you sign off.",
+    "Review royalty reporting",
+    "/royalty-reporting",
+    "rights",
+    "Reconcile totals",
+    "Source totals",
+    "Imported totals",
+    "Explain the difference",
+  ],
+  [
+    "territory",
+    "One song. Two territory claims.",
+    "What happens when two deals cover the same song in the same market?",
+    "Check the dates and territory before the next statement. Send overlaps to a person.",
+    "Map your rights checks",
+    "/advisory",
+    "rights",
+    "Check the overlap",
+    "Term dates",
+    "Territory",
+    "Send to reviewer",
+  ],
+  [
+    "diligence",
+    "Which assumption changed?",
+    "Two versions of the same catalog model tell different stories.",
+    "Link every adjustment to its source. Give the next reviewer a way to retrace the decision.",
+    "Plan a diligence review",
+    "/advisory",
+    "funds",
+    "Trace the change",
+    "Original model",
+    "Revised model",
+    "Open assumptions",
+  ],
+  [
+    "exceptions",
+    "How long is your exception list?",
+    "Reviewing every row leaves less time for the ones that actually need a decision.",
+    "Put the source, amount and owner beside each mismatch. Start with one statement.",
+    "Explore a custom build",
+    "/build",
+    "rights",
+    "Sort exceptions",
+    "Original row",
+    "Difference",
+    "Assign an owner",
+  ],
+  [
+    "forecast",
+    "Is the catalog behind plan?",
+    "A late statement can look like a drop in earnings.",
+    "Line up the earning period and the payment date before changing the forecast.",
+    "Review the cash forecast",
+    "/advisory",
+    "funds",
+    "Check the timing",
+    "Forecast by period",
+    "Statements received",
+    "Cash still due",
+  ],
+  [
+    "spike",
+    "One sync fee. Twelve months of growth?",
+    "One large placement can change a catalog forecast.",
+    "Show the one-time fee separately. Give the investment team both views of earnings.",
+    "Review a catalog model",
+    "/advisory",
+    "funds",
+    "Split the income",
+    "Statement total",
+    "One-time license",
+    "Remaining income",
+  ],
+  [
+    "splits",
+    "The writer shares add up to 110%.",
+    "Two versions of a split sheet can both look complete.",
+    "Compare the same right and territory. Hold that work until the parties confirm the shares.",
+    "Check the handoff",
+    "/royalty-reporting",
+    "rights",
+    "Check one work",
+    "Writer claims",
+    "Total share",
+    "Request confirmation",
+  ],
+  [
+    "license",
+    "Is the song cleared for this use?",
+    "A title match can hide an expired license.",
+    "Check the use, territory and term for both the recording and the song before approval.",
+    "Map a clearance check",
+    "/build",
+    "rights",
+    "Review one request",
+    "Requested use",
+    "License term",
+    "Route for approval",
+  ],
+  [
+    "pilot",
+    "Can you trace a missing royalty?",
+    "Before you automate statement review, test ten tracks by hand.",
+    "Repeat the same check with the new workflow. Compare the misses and time spent.",
+    "Estimate workflow value",
+    "/roi",
+    "rights",
+    "Compare the work",
+    "Current process",
+    "Proposed process",
+    "Review actual results",
+  ],
+] as const;
+
+export function creative(site: string, asOf: string) {
+  const campaign = "music-rights-" + asOf.slice(0, 7);
+  return concepts.map(
+    ([id, headline, hook, lesson, cta, path, audience, frame, ...steps]) => {
+      const funnel = path === "/roi" ? "F10" : "F12";
+      const urls = Object.fromEntries(
+        ["meta", "linkedin", "google", "organic"].map((channel) => {
+          const u = new URL(path, site);
+          u.search = new URLSearchParams({
+            utm_source: channel === "organic" ? "linkedin" : channel,
+            utm_medium: channel === "organic" ? "organic" : "paid",
+            utm_campaign: campaign,
+            utm_content: id,
+          }).toString();
+          return [channel, u.href];
+        }),
+      );
+      const asset = {
+        id,
+        headline,
+        hook,
+        lesson,
+        cta,
+        audience,
+        frame,
+        steps,
+        path,
+        urls,
+        campaign,
+        funnel,
+        script: [
+          { at: 0, line: headline },
+          { at: 3, line: hook },
+          { at: 7, line: lesson },
+          { at: 12, line: cta },
+        ],
+        description: hook + " " + lesson,
+        post: [
+          hook,
+          "",
+          lesson,
+          "",
+          ...steps.map((line, i) => String(i + 1) + ". " + line),
+          "",
+          cta + " " + urls.organic,
+        ].join("\n"),
+      };
+      return { ...asset, version: hash(asset) };
+    },
+  );
+}
+export type Creative = ReturnType<typeof creative>[number];

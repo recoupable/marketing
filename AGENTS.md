@@ -11,7 +11,14 @@ For enterprise audience research, sales/content methods, or GTM tooling, start a
 consulting research into this repository. Build new GTM workflows under `gtm/engine/`,
 an independent Node package with its own install and checks. This repository is public;
 private runtime data and credentials must remain outside Git. GTM research is repository
-context, not an automatically published website section.
+context. The website does not publish the research automatically.
+
+For the music rights and funds workflow, start with [Growth desk](gtm/engine/GROWTH-DESK.md).
+Use Node 24 or later and the independent engine install. Run `pnpm gtm demo` in a new ignored
+directory to inspect the full path offline. Use separate, private state for actual CRM reads,
+evidence, reviews, agreement records and provider receipts. Only a specific authorized
+operation may run with both apply flags. A local review or successful test grants no delivery
+or spending authority. Keep provider credentials out of the marketing application.
 
 ## You Are Allowed To Improve This System
 
@@ -168,9 +175,11 @@ the route-scoped Privy authentication provider.
 
 ## Integrations
 
-- **Lead capture:** one browser client, `lib/leads/postLead.ts`, posts to `POST /api/leads` on the Recoup API, which owns CRM storage and notifications. Subscribe surfaces call it through `lib/marketing-subscribe.ts`; the music-video quote form calls it directly. Inquiry forms post to the same-origin `/api/inquiries` proxy (`lib/inquiries/`), which validates `source` against `lib/inquiry/inquirySourceSchema.ts`, de-duplicates, forwards `kind: booking`, and returns `{ ok: true, submission_id }`. Marketing holds no Attio client and no `ATTIO_API_KEY`. The API base is `siteConfig.apiUrl` in `lib/config.ts`; preserve its environment selection rather than hardcoding a host.
+For a missing inquiry receipt, preserve the aggregate `rejected` event and use [the bounded failure groups](lib/inquiry/inquiryFailureKind.ts) for response detail. Never send server errors, request contents or contact fields to analytics.
+
+- **Lead capture:** one browser client, `lib/leads/postLead.ts`, posts to `POST /api/leads` on the Recoup API, which owns CRM storage and notifications. Subscribe surfaces call it through `lib/marketing-subscribe.ts`; the music-video quote form calls it directly. Inquiry forms post to the same-origin `/api/inquiries` proxy (`lib/inquiries/`), which validates `source` against `lib/inquiry/inquirySourceSchema.ts`, de-duplicates, forwards `kind: booking`, and returns `{ ok: true, submission_id }`. The website runtime has no Attio client or `ATTIO_API_KEY`. The independent GTM operator package reads CRM data outside the website. The API base is `siteConfig.apiUrl` in `lib/config.ts`; preserve its environment selection rather than hardcoding a host.
 - **Attribution:** one store, `lib/attribution/` (`recoup:acquisition:v1` in sessionStorage, first + latest tagged visit). Forms read it with `currentReferralAttribution()`; CRM notes render it via `describeAcquisitionTags()` as `source=x; medium=y; campaign=z` (no underscores, Attio notes are markdown). App links go through `lib/appLink.ts` / `<AppLink>` and carry `utm_source=marketing&utm_medium=<placement>&utm_campaign=sky`, the visitor's own tags winning.
-- **Analytics:** Vercel Web Analytics (`<Analytics />` in `app/layout.tsx`); custom events go through `lib/analytics/trackEvent.ts` only, and props never carry visitor details. Funnel events: `cta_clicked {cta, placement, plan?}` (`<TrackedLink>`), `pricing_billing_toggled {billing}`, `inquiry_started {source, plan?}`, `inquiry_submitted {source, plan?, budget?, timeline?, company_type?, submission_id}`, `inquiry_failed {source, reason: validation|network|rejected|timeout}`, `subscribe_submitted {source}`, `audit_completed {score}`, `roi_calculated {recommended_plan}`, `podcast_platform_clicked {platform}`, `podcast_episode_clicked {slug, platform}`, `podcast_guest_requested {placement}`.
+- **Analytics:** Vercel Web Analytics (`<Analytics />` in `app/layout.tsx`); custom events go through `lib/analytics/trackEvent.ts` only, and props never carry visitor details. Funnel events: `cta_clicked {cta, placement, plan?}` (`<TrackedLink>`), `pricing_billing_toggled {billing}`, `inquiry_started {source, plan?}`, `inquiry_submitted {source, plan?, budget?, timeline?, company_type?, submission_id}`, `inquiry_failed {source, reason: validation|network|rejected|timeout, failure_kind?}`, `subscribe_submitted {source}`, `audit_completed {score}`, `roi_calculated {recommended_plan}`, `podcast_platform_clicked {platform}`, `podcast_episode_clicked {slug, platform}`, `podcast_guest_requested {placement}`.
 - **Background work:** new platform scheduled/background jobs belong in API Vercel Workflows under Mono's architecture rules. Existing Trigger.dev jobs and Marketing's `workflows/` helpers are retained implementations, not the default location for new platform jobs.
 
 ## Code Principles

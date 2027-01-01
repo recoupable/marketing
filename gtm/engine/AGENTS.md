@@ -8,4 +8,5 @@ Read `README.md` before running or changing this package. It describes the comma
 - Never commit `.env` files, contact exports, or generated account dashboards. Keep personal information out of normal shared logs.
 - Use offline fixtures for tests. A passing local test is not evidence that the live integration works.
 - Sequences are historical drafts. Do not send them or reuse claims without checking the current product, source evidence, audience, and delivery requirements.
+- Read [GROWTH-DESK.md](GROWTH-DESK.md) before changing sales, campaign or revenue behavior. Keep account data, research, release receipts, signed rates and cash distinct. Recheck both workspaces on execution. Preserve delivery approval independently of editorial review.
 - Run `pnpm test` and `pnpm build` after changing this package; the enclosing marketing application also needs its normal build check.

@@ -1,6 +1,6 @@
 # Recoup go-to-market workspace
 
-This is the shared home for the research, business context, working methods, and software the team needs to build Recoup's go-to-market engine. Start an agent in this directory and have it read [AGENTS.md](AGENTS.md).
+This is the shared home for the research, business context, working methods, and software that power Recoup's go-to-market engine. Start an agent in this directory and have it read [AGENTS.md](AGENTS.md).
 
 The first audience is **executives at music rightsholders and music funds, worldwide**. The job is to turn useful research into relevant conversations, qualified opportunities, and customers—and learn which work produces those results.
 
@@ -10,14 +10,20 @@ The first audience is **executives at music rightsholders and music funds, world
 2. [What we learned in the research conversation](context/conversation-decisions.md): strategic conclusions and product experiments.
 3. [Inventory](context/inventory.md): what came from the old GTM repo, consulting, and this research.
 4. [Music-rights research](research/music-rights/README.md): company lists, interviews, guest notes, and principles.
-5. [Build plan](BUILD_PLAN.md): the first useful workflow to build, its inputs and outputs, and how to check it.
-6. [Existing tools](engine/README.md): app-user export, reporting, CRM preview/sync, and legacy email templates.
+5. The [Growth desk runbook](engine/GROWTH-DESK.md) covers the offline walkthrough, source connections, local Graphed TAM Map, campaign reviews and signed services reporting.
+6. The [build plan](BUILD_PLAN.md) tracks coverage and remaining provider verification. See [account tools](engine/README.md) for existing app users.
 
-The existing tools are a starting point. This directory does **not yet contain an end-to-end prospecting, publishing, or sales engine**. The company audience has not been matched in LinkedIn Campaign Manager. No campaign or outreach is running from this directory.
+## Run a safe example
 
-## Give your agent this task
+From the marketing root with Node 24 or newer, use a fresh demo directory.
 
-> Start in the marketing repository's gtm directory. Read AGENTS.md, context/, and BUILD_PLAN.md there. Inspect the existing engine and research before adding anything. Explain what already works and what is missing. Build the first offline account-to-draft workflow inside engine/, using the shared research and fictional contact fixtures. Preserve evidence links, show why an account was selected, and stop at a reviewable draft. Do not connect live accounts, send messages, publish posts, or spend money as part of that first build.
+```sh
+cd gtm/engine
+pnpm --ignore-workspace install --frozen-lockfile
+pnpm gtm demo --dir runs/demo
+```
+
+Open `runs/demo/workbench.html` locally. Trace the selected account to the sourced offer and inspect the fictional campaign, signed service, charge and partial refund in Results. Use a separate working directory for real data. Opening this page has no network effects.
 
 ## Where work belongs
 
@@ -26,7 +32,7 @@ The existing tools are a starting point. This directory does **not yet contain a
 | `context/` | Business decisions, scope, and inventory |
 | `playbooks/` | Methods for research, content, discovery, and follow-up |
 | `research/` | Public evidence and dated research snapshots |
-| `engine/` | Executable tools, tests, and future workflow implementation |
+| `engine/` | Operator commands, offline review, tests and provider adapters |
 
 This is a **public repository**. Keep live contact exports, CRM snapshots, account credentials, private conversations, and customer financial details in approved private storage. The software can work with that storage without checking its contents into Git.
 

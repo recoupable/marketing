@@ -34,5 +34,8 @@ export default defineConfig([
     "next-env.d.ts",
     // Portable, pre-existing static Studio; its browser scripts are checked separately.
     "brand-studio/**",
+    // Private CRM exports and generated HTML must never be parsed as source.
+    "gtm/engine/exports/**",
+    "gtm/engine/runs/**",
   ]),
 ]);

@@ -1,8 +1,6 @@
-# Existing account tools
+# Recoup growth desk and account tools
 
-This package contains the useful command-line tools brought over from `mono/gtm`. It works with existing Recoup app accounts. It does not yet discover music companies, find executive contacts, run advertisements, send email, or connect campaign activity to sales.
-
-Start with the parent GTM directory for the customer profile, company research, industry principles, and work the team should build next. Keep account operations here separate from prospect research: an app account is not automatically a qualified company or permission to send marketing.
+Use [Growth desk](GROWTH-DESK.md) for music account selection, the local Graphed TAM Map, offer and campaign review, CRM follow-up and signed services reporting. Its entry point is `pnpm gtm`. Existing app users have separate export and sync commands. A signup by itself establishes neither buying intent nor marketing permission.
 
 ## Inspect it safely
 
@@ -11,6 +9,7 @@ Use Node 24 or later. Starting from the marketing repository root, install this 
 ```sh
 cd gtm/engine
 pnpm --ignore-workspace install --frozen-lockfile
+pnpm gtm --help
 pnpm export-users -- --help
 pnpm sync-attio -- --help
 pnpm dashboard -- --help
@@ -18,12 +17,7 @@ pnpm test
 pnpm build
 ```
 
-`--help` runs before credential loading or network calls. You can also inspect help and run the offline tests without installing dependencies:
-
-```sh
-node --experimental-strip-types scripts/syncAttio.ts --help
-node --experimental-strip-types --test tests/*.test.ts
-```
+Help and tests use no credentials or live services. Install the package dependencies before running the full test suite. The GTM command reads only the supplied process environment.
 
 To run an account-data command, copy `.env.example` to `.env` in this directory and provide an authorized Recoup admin token. The file is ignored by Git. The API base currently follows the imported package's `/api` convention; verify the environment and route before using it. Do not put credentials into research files, commands, or shared agent prompts.
 
@@ -31,6 +25,7 @@ To run an account-data command, copy `.env.example` to `.env` in this directory 
 
 | Command | What it does |
 |---|---|
+| `pnpm gtm` | [Offline desk, scoped refreshes and preview-first operations](GROWTH-DESK.md). Uses an independent private directory. |
 | `pnpm export-users` | Reads live account data and writes a CSV under this directory's ignored `exports/`. Optional `--email-only` and `--segment` filters. |
 | `pnpm dashboard` | Reads live account data and writes an HTML report under ignored `exports/`. Charts load Chart.js from a public CDN. |
 | `pnpm sync-attio` | Reads live account data and previews aggregate counts. Does not write to Attio and does not need its key. |
@@ -43,7 +38,7 @@ All commands accept `--help`. Unknown or conflicting flags fail before accessing
 
 `lib/recoupApi.ts` reads `/admins/privy?period=all`. `lib/segmentation.ts` assigns `new` to accounts created within seven days. Otherwise it assigns `active`, `dormant`, or `churned` using the last linked-account verification time and the thirty- and ninety-day boundaries defined in that file.
 
-Those are inherited grouping rules. Verification time is not evidence of a product action, paid retention, or actual churn. A recent signup is in `new`, not also in `active`. Email extraction only reads an explicit email linked account and may miss addresses stored on an OAuth account. The dashboard does not read revenue, campaigns, product events, or Plausible; the Plausible variables in the imported example are unused.
+Those are inherited grouping rules. Verification time is not evidence of a product action, paid retention, or actual churn. A recent signup is in `new`, not also in `active`. Email extraction only reads an explicit email linked account and may miss addresses stored on an OAuth account. The legacy app-account dashboard does not read revenue, campaigns, product events, or Plausible; the Plausible variables in the imported example are unused.
 
 ## Legacy material and integration gaps
 
@@ -57,13 +52,9 @@ The marketing website already sends captured form submissions through `lib/leads
 
 Other inherited gaps include direct CSV joining without escaping, no automatic retry and no checkpoint for interrupted syncs. These are explicit follow-up tasks, not capabilities delivered by the consolidation.
 
-## Where to build next
+## Operating boundaries
 
-1. Turn the parent directory's sourced company research into a repeatable account-selection step, keeping the evidence and a reason for each choice.
-2. Add an offline example that produces a prioritized company list and reviewable campaign drafts. Save the inputs, output, and run result so the next person can repeat it.
-3. Add separate records for companies, people, campaigns, and observed outcomes. Do not reuse the app-account recency labels as sales qualification.
-4. Repair and test the chosen CRM integration against its documented contract. Keep preview and apply as separate actions; do not reintroduce default writes.
-5. Add outbound or advertising connections only when the campaign, recipients, provider, and permission to take that action are explicit. Draft templates alone do not authorize sending.
+The [current implementation status](../BUILD_PLAN.md) separates local coverage, verified provider reads and actions that still need live verification. Treat a provider acknowledgement, actual publication, qualified opportunity, executed agreement and settled charge as different records.
 
 ## Source and changes
 

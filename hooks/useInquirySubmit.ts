@@ -6,6 +6,7 @@ import { trackInquiryConversion } from "@/lib/analytics/trackInquiryConversion";
 import { currentReferralAttribution } from "@/lib/attribution/currentReferralAttribution";
 import { inquiryMessageWithContext } from "@/lib/attribution/inquiryMessageWithContext";
 import { prepareInquiryEmail } from "@/lib/inquiry/prepareInquiryEmail";
+import { inquiryFailureKind } from "@/lib/inquiry/inquiryFailureKind";
 import { readInquiryReceipt } from "@/lib/inquiry/readInquiryReceipt";
 import type { InquirySource } from "@/lib/inquiry/inquirySourceSchema";
 import { validateLeadQualification, type LeadQualification } from "@/lib/lead-qualification";
@@ -78,7 +79,7 @@ export function useInquirySubmit({ source, plan, connected, qualified, compact =
       });
       const receipt = await readInquiryReceipt(response);
       if (!receipt) {
-        trackEvent("inquiry_failed", { source, reason: "rejected" });
+        trackEvent("inquiry_failed", { source, reason: "rejected", failure_kind: inquiryFailureKind(response.status) });
         setStatus("error");
         return;
       }
