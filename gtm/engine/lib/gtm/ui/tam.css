@@ -17,7 +17,9 @@
   font-size: 15px;
 }
 header a,
-header a:hover {
+header a:hover,
+header a:focus-visible {
+  background: transparent;
   color: var(--lime);
   margin-left: auto;
 }

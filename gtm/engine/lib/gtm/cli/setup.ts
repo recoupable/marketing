@@ -29,7 +29,7 @@ export function setup(dir: Store, { cmd, o, asOf }: Options) {
     cmd === "plan" || cmd === "inspect"
       ? validate(requestSchema, dir.get(o.file!), "Request")
       : undefined;
-  let batch;
+  let batch: unknown;
   if (cmd === "review") {
     try {
       batch = JSON.parse(readFileSync(o.file!, "utf8"));

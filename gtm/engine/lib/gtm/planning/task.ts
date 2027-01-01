@@ -29,7 +29,7 @@ export function planTask(req: Action<"task">, inputs: Planning): Prepared {
     "Review open tasks linked to the company or deal contacts",
   );
   requireCheck(
-    !current.tasks.some((t) => t.linked.includes(req.record)),
+    !current.tasks.some((t) => !t.done && t.linked.includes(req.record)),
     "Check the existing open task before scheduling another",
   );
   requireCheck(

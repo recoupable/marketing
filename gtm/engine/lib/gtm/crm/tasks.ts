@@ -1,7 +1,7 @@
 import type { Crm } from "../attio.ts";
 export function taskStatus(s: Crm, asOf: string) {
   return function ticket(id: string) {
-    const open = s.tasks.filter((t) => t.linked.includes(id));
+    const open = s.tasks.filter((t) => !t.done && t.linked.includes(id));
     const due = open.flatMap((t) => (t.due ? [t.due] : [])).sort()[0];
     return {
       tasks: open.length,

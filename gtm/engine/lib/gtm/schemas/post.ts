@@ -9,7 +9,7 @@ export const result = z.object({
 const report = z.object({
   post: id,
   company: account,
-  concept: id,
+  concept: id.optional(),
   state: z.enum([
     "draft",
     "pending",

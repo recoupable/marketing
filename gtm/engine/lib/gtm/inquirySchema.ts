@@ -55,12 +55,14 @@ export const websiteSchema = z.object({
     .optional(),
   failures: z
     .array(
-      z.object({
-        "eventData/reason": failureReason,
-        detail: failureKind.optional(),
-        count: z.number().int().nonnegative(),
-        visitors: z.number().int().nonnegative().optional(),
-      }),
+      z
+        .object({
+          "eventData/reason": failureReason,
+          detail: failureKind.optional(),
+          count: z.number().int().nonnegative(),
+          visitors: z.number().int().nonnegative().optional(),
+        })
+        .refine((r) => !r.detail || r["eventData/reason"] === "rejected"),
     )
     .optional(),
   byDay: z

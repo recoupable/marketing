@@ -1,4 +1,5 @@
 import type { Store } from "../storage.ts";
+import { demoSalesCompanies } from "./salesCompanies.ts";
 import type { Crm } from "../attio.ts";
 export function demoCrm(
   dir: Store,
@@ -46,7 +47,7 @@ export function demoCrm(
               owner: true,
             },
           ]
-        : [],
+        : demoSalesCompanies(win.company, includeWin),
       personalExclusions: [],
       tasks: [],
       website: team
@@ -83,7 +84,7 @@ export function demoCrm(
               : []),
           ],
       totals: {
-        companies: +team,
+        companies: team || !includeWin ? 1 : 2,
         people: +team,
         deals: team ? 0 : includeWin ? 2 : 1,
         lists: Object.fromEntries(Object.keys(lists).map((k) => [k, 0])),

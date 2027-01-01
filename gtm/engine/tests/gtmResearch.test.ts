@@ -18,7 +18,13 @@ test("one verified buying signal selects a useful example, weak mentions stay in
   assert.equal(pick("Hiring for sync"), "clearance");
   assert.equal(pick("Offer async tools"), undefined);
   assert.equal(pick("New portfolio reporting", "funds"), "rollout");
-  assert.equal(pick("Royalty payments delayed", "funds"), "timing");
+  for (const fact of [
+    "Royalty payments delayed",
+    "Late payments",
+    "Delayed receipts",
+    "Overdue royalty statements",
+  ])
+    assert.equal(pick(fact, "funds"), "timing");
   assert.equal(pick("A new board member"), undefined);
   assert.equal(chooseOffer({ ...account, draftable: false }), undefined);
 });
@@ -37,6 +43,8 @@ test("Graphed ranking uses only the visible research and a deterministic domain 
       { ...news, source: "https://app.attio.com/team" },
       { ...news, source: "https://example.graphed.cloud./evidence" },
       { ...news, source: "https://linkedin.com/profile" },
+      { ...news, source: "https://news.example/article#private" },
+      { ...news, source: "https://news.example/article?detail=private" },
     ],
   };
   const visible = {

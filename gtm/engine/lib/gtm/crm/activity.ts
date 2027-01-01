@@ -1,3 +1,4 @@
+import { websitePath } from "./websitePath.ts";
 import { task, note } from "./fields.ts";
 import type { Pages } from "./transport.ts";
 export async function readActivity(pages: Pages, kind: "team" | "sales") {
@@ -42,7 +43,7 @@ export async function readActivity(pages: Pages, kind: "team" | "sales") {
                   .split("\n")
                   .filter((line) => line.startsWith(label))
                   .map((line) => line.slice(label.length).trim())
-                  .filter((x) => /^[a-zA-Z0-9= .;_-]{1,510}$/.test(x));
+                  .filter((x) => /^[a-zA-Z0-9= .;_…-]{1,510}$/.test(x));
               const ids = tags("Submission ID:").filter((s) =>
                 /^[a-f0-9-]{12,128}$/i.test(s),
               );
@@ -57,7 +58,7 @@ export async function readActivity(pages: Pages, kind: "team" | "sales") {
                 first: first.length === 1 ? first[0] : undefined,
                 latest: latest.length === 1 ? latest[0] : undefined,
                 campaign: tags("UTM campaign:").at(-1),
-                path: body.match(/^Website path: (\/[a-z0-9/-]{0,80})$/im)?.[1],
+                path: websitePath(body),
               } as const;
             },
             (r) => r.id.note_id,

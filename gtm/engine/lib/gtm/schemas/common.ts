@@ -18,7 +18,7 @@ export const host = z
   .trim()
   .toLowerCase()
   .regex(
-    /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/,
+    /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9][a-z0-9-]{0,57}[a-z0-9])$/,
   );
 export const money = z.number().int().nonnegative().safe();
 export const currency = z.string().regex(/^[A-Z]{3}$/);

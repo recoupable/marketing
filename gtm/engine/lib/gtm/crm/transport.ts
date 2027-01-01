@@ -59,7 +59,7 @@ export function attioClient(
   ) {
     const out: U[] = [];
     const seen = new Set<string>();
-    for (let offset = 0; offset < 100000; ) {
+    for (let offset = 0; offset <= 100000; ) {
       const result = path.endsWith("/query")
         ? await query(path, { limit, offset })
         : await query(path + "?limit=" + limit + "&offset=" + offset);
@@ -68,6 +68,7 @@ export function attioClient(
         result,
         "Attio " + path,
       ).data;
+      if (offset + data.length > 100000) break;
       for (const item of data) {
         const k = id(item);
         if (seen.has(k))

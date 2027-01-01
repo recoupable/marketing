@@ -1,3 +1,4 @@
+import { publicPage } from "../publicPage.ts";
 import type { Ranked } from "../mapAccounts.ts";
 import type { Model } from "./kit.ts";
 
@@ -15,9 +16,7 @@ export function researchOrder(accounts: Ranked[], model: Model) {
               buyer.name.length >= 5 &&
               e.fact.toLowerCase().includes(buyer.name.toLowerCase()),
           ) &&
-          ![...new URL(e.source).searchParams.keys()].some((key) =>
-            /email|token|secret|password|signature|key/i.test(key),
-          ) &&
+          publicPage(new URL(e.source)) &&
           !["inquiry", "reply", "visitor", "engagement", "mandate"].includes(
             e.kind,
           ) &&

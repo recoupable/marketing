@@ -66,7 +66,7 @@ export async function readRecords(
             company: read(v, "associated_company"),
             people: refs(v, "associated_people"),
             amount: v.value?.[0]?.currency_value ?? null,
-            currency: v.value?.[0]?.currency_code,
+            currency: v.value?.[0]?.currency_code ?? undefined,
             assigned: !!read(v, "owner"),
             created: created_at.slice(0, 10),
           }),

@@ -104,6 +104,7 @@ test("a native lead is distinct from a qualified deal, proposals, signed fees an
     ])[0];
   const tracked = await rowsFor();
   assert.equal(tracked.cash_return_on_spend, "5");
+  assert.equal(tracked.services_net_cash_minor, "100000");
   assert.equal(tracked.cost_per_qualified_minor, "20000");
   assert.equal(tracked.qualified, "1");
   assert.equal(tracked.proposals, "1");
@@ -112,6 +113,7 @@ test("a native lead is distinct from a qualified deal, proposals, signed fees an
   const incomplete = await rowsFor();
   assert.equal(incomplete.tracking_complete, "false");
   assert.equal(incomplete.native_leads, "1");
+  assert.equal(incomplete.services_net_cash_minor, "");
   for (const key of [
     "qualified",
     "cost_per_qualified_minor",

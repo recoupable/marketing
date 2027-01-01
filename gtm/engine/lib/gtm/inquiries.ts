@@ -72,7 +72,7 @@ export function inquiries(team: Crm | undefined, raw: unknown, web?: unknown) {
         checked: r?.checked,
         tagged: !!(n.first || n.campaign),
         trackedId: n.submission ? hash(n.submission).slice(0, 12) : undefined,
-        task: team!.tasks.some((t) => t.linked.includes(n.person)),
+        task: team!.tasks.some((t) => !t.done && t.linked.includes(n.person)),
         link:
           "https://app.attio.com/" +
           team!.workspace +

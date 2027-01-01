@@ -73,7 +73,7 @@ export function outreach(account: Ranked, input: Input) {
   };
   return {
     ...payload,
-    version: hash(payload),
+    version: hash([payload, account.flags, account.action, account.channels]),
     domain: account.domain,
     company: account.name,
     eligible: !!(sender && recipient && account.channels.includes(channel)),

@@ -13,6 +13,7 @@ export function crosswalk(snapshots: Crm[]) {
       const m = new Map<string, Set<string>>();
       for (const x of xs)
         for (const v of x.values) {
+          if (!v.trim()) continue;
           if (!m.has(v)) m.set(v, new Set());
           m.get(v)!.add(x.id);
         }

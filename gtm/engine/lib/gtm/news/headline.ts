@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { hash } from "../normalize.ts";
 import type { Signal } from "../schema.ts";
 import { words } from "./companies.ts";
@@ -39,7 +40,12 @@ export function headlineItem(
   )
     return;
   const at = article.date_gmt.slice(0, 10);
-  if (at > asOf || Date.parse(at) <= Date.parse(start)) return;
+  if (
+    !z.iso.date().safeParse(at).success ||
+    at > asOf ||
+    Date.parse(at) <= Date.parse(start)
+  )
+    return;
   const headline = article.title.rendered
     .replace(/<[^>]*>/g, " ")
     .replace(/&(?:amp|#0*38);/g, "&")

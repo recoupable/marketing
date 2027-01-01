@@ -13,7 +13,7 @@ export function studio() {
           format.table(
             ["Concept", "Account", "Result", "Source"],
             report.posts.items.map((post) => [
-              format.safe(post.concept),
+              format.safe(post.concept ?? "Unknown concept"),
               format.safe(post.company),
               format.safe(post.state),
               post.url

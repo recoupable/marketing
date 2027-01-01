@@ -14,7 +14,11 @@ export const post = z.object({
   media: z.array(z.unknown()).length(0).nullish(),
   status: z.string().optional(),
 });
-export async function get(path: string, token: string, fetcher: typeof fetch) {
+export async function get(
+  path: string,
+  token: string,
+  fetcher: typeof fetch,
+): Promise<unknown> {
   const r = await fetcher(postOrigin + path, {
     headers: { Authorization: "Bearer " + token },
     redirect: "error",

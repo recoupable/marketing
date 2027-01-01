@@ -10,6 +10,7 @@ Install the marketing root packages as well as the engine packages for rendering
 
 ```sh
 (cd ../.. && corepack pnpm install --frozen-lockfile)
+corepack pnpm install --frozen-lockfile
 python3 -m venv "$HOME/.venvs/recoup-creative"
 source "$HOME/.venvs/recoup-creative/bin/activate"
 python -m pip install -r scripts/requirements-render.txt
@@ -23,7 +24,7 @@ Studio shows the scripts, drafts, covers and verified local media. Render the co
 
 ## Measure signed results
 
-- Use [agreement records](lib/gtm/revenue.ts) in `agreements.json`. Set `id`, `deal`, `line`, `kind`, `signed`, `starts`, optional inclusive `ends`, `amount`, `currency`, `source`, `terms` and `checked`. Use a reviewed won music deal and integer minor currency units. For each agreement, verify the exact won stage in `focus.json` every 30 days and whenever the stage changes. An expired or conflicting review stops the update to protect the previous report. Close a prior line before starting its replacement. Record the monthly rate for a retainer and total scope for a fixed or one-time project. A conditional amount is part of that total.
+- Use [agreement records](lib/gtm/agreements.ts) in `agreements.json`. Set `id`, `deal`, `line`, `kind`, `signed`, `starts`, optional inclusive `ends`, `amount`, optional `conditional`, `currency`, `source`, `terms` and `checked`. Use a reviewed won music deal and integer minor currency units. For each agreement, verify the exact won stage in `focus.json` every 30 days and whenever the stage changes. An expired or conflicting review stops the update to protect the previous report. Close a prior line before starting its replacement. Record the monthly rate for a retainer and total scope for a fixed or one-time project. A conditional amount is part of that total.
 - MRR sums active signed retainers by currency. ARR is twelve times MRR. Both are rates. Report new project fees separately even if invoiced monthly. Never add scope, CRM deal value and cash together. Review the line items, date boundaries, changes, evidence gaps and any missing wins. Omit `goal` to leave targets unset. Optional `goal` contains `currency`, `mrr` in minor units and `by`. When configured, the gap applies recorded starts and ends, assuming open terms continue.
 - [Journey links](lib/gtm/journeys.ts) in `journeys.json` require an exact `note`, `journey`, `funnel`, `reviewedOn` and `evidence`. A closed `deal` needs a verified `decisionAt` to emit an outcome. First and latest visit tags become a primary source and possible assist. Use `input.events` for independently supported touchpoints and outcomes. A qualified record needs a buyer role, problem, service and next step.
 - [Stripe links](lib/gtm/stripe.ts) use `charge`, `deal`, `journey` and `product`. Count a charge once, after a matching win. Deduct only linked, successful refunds. Keep services, software, API receipts and currencies separate. Historical payments without a campaign remain uncredited.

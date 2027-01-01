@@ -21,6 +21,7 @@ const views = {
   Sources: sources,
 };
 const nav = (tab) => {
+  if (ui.current !== tab) $("notice").textContent = "";
   ui.current = tab;
   document.querySelectorAll("nav button").forEach((control) => {
     if (control.dataset.id === tab)

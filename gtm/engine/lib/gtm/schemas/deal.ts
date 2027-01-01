@@ -1,10 +1,10 @@
 import { z } from "zod";
 const segment = z.enum(["rightsholders", "funds"]);
 export const review = z.strictObject({
-  deal: z.string().min(1),
-  company: z.string().min(1),
+  deal: z.string().trim().min(1),
+  company: z.string().trim().min(1),
   segment,
-  stage: z.string().min(1),
+  stage: z.string().trim().min(1),
   checked: z.iso.date(),
   evidence: z.string().trim().min(8).max(700),
   offer: z.string().trim().min(4).max(300),

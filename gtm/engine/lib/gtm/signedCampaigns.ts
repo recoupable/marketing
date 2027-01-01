@@ -16,7 +16,9 @@ export function signedCampaigns(ledger: Ledger, funnel: Attribution) {
       return date >= p.from && date <= p.to;
     });
     const evidence =
-      matched.length > 0 && matched.every((c) => c.currency === p.currency);
+      p.tracked &&
+      matched.length > 0 &&
+      matched.every((c) => c.currency === p.currency);
     const mrr = evidence
       ? total(matched.filter((c) => c.active && monthly(c)))
       : null;

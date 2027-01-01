@@ -13,7 +13,7 @@ export const detail = account.extend({
       type: z.string(),
       point: z.string(),
       url: z.string().nullish(),
-      occurred_at: z.string(),
+      occurred_at: z.union([z.iso.date(), z.iso.datetime({ offset: true })]),
     }),
   ),
   contacts: z.array(

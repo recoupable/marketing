@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { id } from "./schemas/common.ts";
 
 const digits = z.string().regex(/^\d+$/);
 const tracking = z.strictObject({
   id: digits,
-  creative: z.string().min(1),
-  campaign: z.string().min(1),
+  creative: id,
+  campaign: id,
   account: digits,
   from: z.iso.date(),
   to: z.iso.date(),

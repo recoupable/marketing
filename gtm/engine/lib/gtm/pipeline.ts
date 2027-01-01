@@ -69,7 +69,7 @@ export function pipeline(snapshots: Crm[], asOf: string) {
       ...w,
       link: link("person", w.person),
       onList: agency.some((a) => a.record === w.person),
-      hasTask: s.tasks.some((t) => t.linked.includes(w.person)),
+      hasTask: s.tasks.some((t) => !t.done && t.linked.includes(w.person)),
       repeated:
         !!w.submission &&
         s.website.some((u) => u.id !== w.id && u.submission === w.submission),

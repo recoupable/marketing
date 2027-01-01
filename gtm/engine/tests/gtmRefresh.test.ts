@@ -27,6 +27,29 @@ test("only public same-company source text renews the dated evidence, no hold or
     );
   });
   assert.equal(valid[0].state, "current");
+  const localized = { ...a, source: a.source.split("?")[0] + "?lang=en" };
+  assert.equal(
+    (
+      await checkEvidence([localized], today, async () =>
+        content("<p>" + a.fact + "</p>"),
+      )
+    )[0].state,
+    "current",
+  );
+  for (const style of [
+    "display: none!important",
+    "visibility:hidden",
+    "Display:/**/None",
+  ]) {
+    assert.equal(
+      (
+        await checkEvidence([a], today, async () =>
+          content('<div style="' + style + '">' + a.fact + "</div>"),
+        )
+      )[0].state,
+      "changed",
+    );
+  }
   const swapped = { ...a, fact: "Unsubstantiated assertion" };
   assert.equal(applyEvidence([swapped], valid, today).renewed, 0);
   assert.equal(applyEvidence([a], valid, today).renewed, 1);

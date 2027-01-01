@@ -52,7 +52,7 @@ export function chooseOffer(a: Ranked): Offer | undefined {
   )
     return "rollout";
   if (
-    /\b(?:inflow|statement|receipt|payment)s?\b.*\b(?:lag|timing|late|delay)/.test(
+    /\b(?:inflow|statement|receipt|payment)s?\b.*\b(?:lag|timing|late\b|delay)|\b(?:late|delayed|lagging|overdue)\s+(?:royalty\s+)?(?:inflow|statement|receipt|payment)s?\b/.test(
       text,
     )
   )

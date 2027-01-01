@@ -78,6 +78,7 @@ test("exact CRM person links bind a work address and expose conflicting names", 
     today,
     new Set(),
   );
+  assert.equal(conflicting.length, 2);
   assert.ok(conflicting.every((r) => r.role === "unknown" && !r.workEmail));
   assert.equal(
     waterfall(

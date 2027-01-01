@@ -1,4 +1,5 @@
 import { parse, type DefaultTreeAdapterMap } from "parse5";
+import { publicPage } from "../publicPage.ts";
 import { key } from "../normalize.ts";
 import type { Account } from "../schema.ts";
 import type { Check } from "../evidence.ts";
@@ -20,6 +21,10 @@ function visibleHTML(html: string) {
         node.attrs.some(
           (x) =>
             x.name === "hidden" ||
+            (x.name === "style" &&
+              /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\b/i.test(
+                x.value.replace(/\/\*[^]*?\*\//g, ""),
+              )) ||
             (x.name === "aria-hidden" && x.value === "true"),
         ))
     )
@@ -46,7 +51,7 @@ export async function read(
       url.password ||
       url.port ||
       url.hostname.replace(/^www\./, "") !== a.domain ||
-      url.search ||
+      !publicPage(url) ||
       /\.pdf$/i.test(url.pathname)
     )
       return "review";

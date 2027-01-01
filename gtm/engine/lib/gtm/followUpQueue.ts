@@ -17,7 +17,10 @@ export function followUpQueue(b: Brief) {
     ...b.book
       .flatMap((s) =>
         s.deals
-          .filter((x) => x.open && x.attention !== "Scheduled")
+          .filter(
+            (x) =>
+              x.open && (x.attention !== "Scheduled" || x.related.length > 0),
+          )
           .map((x) => ({ ...x, workspace: s.workspace })),
       )
       .sort(salesPriority)

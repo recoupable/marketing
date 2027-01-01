@@ -54,10 +54,10 @@ test("fresh, offline demo runs the whole lifecycle deterministically and keeps i
   assert.equal(data.signed.totals[0].arr, 1500000);
   assert.equal(data.funnel.campaigns[0].mrr, 125000);
   assert.equal(data.funnel.campaigns[0].arr, 1500000);
-  assert.match(
-    readFileSync(d.file("campaign-results.csv"), "utf8"),
-    /annualized_arr_minor/,
-  );
+  const register = rows(readFileSync(d.file("campaign-results.csv"), "utf8"), [
+    "annualized_arr_minor",
+  ]);
+  assert.equal(register[0].annualized_arr_minor, "1500000");
   assert.equal(data.funnel.campaigns[0].roas, 5);
   assert.equal(data.funnel.events, 10);
   assert.equal(

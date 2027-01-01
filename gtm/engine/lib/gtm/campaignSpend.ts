@@ -74,7 +74,7 @@ export function campaignSpend(
       qualified: coverage ? qualified : null,
       opportunities: coverage ? count("opportunity") : null,
       won: coverage ? count("won") : null,
-      net,
+      net: coverage ? net : null,
       roas: coverage && net !== null && p.spend ? net / p.spend : null,
       frequency,
       ctr: p.clicks !== null && p.impressions ? p.clicks / p.impressions : null,

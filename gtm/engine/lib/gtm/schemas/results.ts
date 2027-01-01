@@ -21,6 +21,7 @@ export const performanceSchema = z
   .refine(
     (r) =>
       r.to >= r.from &&
+      (r.reach === undefined || r.reach <= r.impressions) &&
       (r.matched === undefined ||
         (r.audienceSize !== undefined && r.matched <= r.audienceSize)),
   );

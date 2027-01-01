@@ -5,10 +5,10 @@ export const profile = (v?: string) => v && profileKey(v);
 
 function crmIdentity(c: Contact) {
   return c.provider === "crm" &&
-    /^https:\/\/app\.attio\.com\/[a-z0-9-]+\/person\/[a-z0-9_-]+\/overview$/.test(
+    /^https:\/\/app\.attio\.com\/[a-z0-9-]+\/person\/[a-z0-9_-]+\/overview$/i.test(
       c.source,
     )
-    ? c.source
+    ? c.source.toLowerCase()
     : undefined;
 }
 
