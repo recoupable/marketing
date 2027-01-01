@@ -1,11 +1,11 @@
 const $ = (id) => document.getElementById(id),
-  d = JSON.parse($("data").textContent),
-  { counts: n, health: h, asOf } = d;
-const drafts = d.drafts,
-  accounts = d.map.accounts;
-const sales = d.book.flatMap((b) => b.deals),
-  agency = d.book.flatMap((b) => b.agency),
-  weekly = d.book.flatMap((b) => b.weekly);
+  report = JSON.parse($("data").textContent),
+  { counts: counts, health: health, asOf } = report;
+const drafts = report.drafts,
+  accounts = report.map.accounts;
+const sales = report.book.flatMap((workspace) => workspace.deals),
+  agency = report.book.flatMap((workspace) => workspace.agency),
+  weekly = report.book.flatMap((workspace) => workspace.weekly);
 const pending = new Map();
 const ui = {
   current: "Today",
@@ -18,15 +18,15 @@ const ui = {
 
 export {
   drafts,
-  d,
+  report,
   ui,
   pending,
-  n,
+  counts,
   accounts,
   $,
   agency,
   weekly,
   sales,
   asOf,
-  h,
+  health,
 };

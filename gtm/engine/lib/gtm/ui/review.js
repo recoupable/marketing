@@ -1,4 +1,4 @@
-import { pending, asOf, d, $, ui } from "./state.js";
+import { pending, asOf, report, $, ui } from "./state.js";
 import { dialog, close } from "./dialog.js";
 import { box } from "./format.js";
 import { nav } from "./navigation.js";
@@ -17,7 +17,7 @@ function download() {
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "reviews-" + asOf + "-" + d.version.slice(0, 8) + ".json";
+  a.download = "reviews-" + asOf + "-" + report.version.slice(0, 8) + ".json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   $("notice").textContent =

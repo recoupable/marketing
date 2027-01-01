@@ -43,7 +43,10 @@ export function companyFlags(
         fresh(asOf, c.last, 30))) ||
     list.some(
       (p) =>
-        !!p.last && (p.last.slice(0, 10) > asOf || fresh(asOf, p.last, 30)),
+        !!p.last &&
+        (!Number.isFinite(Date.parse(p.last)) ||
+          p.last.slice(0, 10) > asOf ||
+          fresh(asOf, p.last, 30)),
     );
   const link =
     "https://app.attio.com/" + s.workspace + "/company/" + c.id + "/overview";

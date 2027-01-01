@@ -9,16 +9,7 @@ const config = z.strictObject({
   deal: z.string().min(1),
   product: z.enum(["services", "software", "api"]),
 });
-const refund = z.object({
-  id: z.string().regex(/^re_\w+$/),
-  charge: z.string(),
-  amount,
-  created: amount,
-  status: z.string(),
-  currency: z.string(),
-});
-const utc = (seconds: number) => new Date(seconds * 1000).toISOString();
-
+import { refunds, utc } from "./refunds.ts";
 // Restrict financial reads to named Stripe charges. Exclude pending and disputed payments and require a complete refund history.
 export async function readStripe(
   raw: unknown,
@@ -87,52 +78,7 @@ export async function readStripe(
         "Payment",
       ),
     );
-    let total = 0,
-      cursor = "";
-    const seen = new Set<string>();
-    for (let page = 0; page < 50; page++) {
-      const list = validate(
-        z.object({ has_more: z.boolean(), data: z.array(refund) }),
-        await read(
-          "refunds?charge=" +
-            charge.id +
-            "&limit=100" +
-            (cursor ? "&starting_after=" + cursor : ""),
-        ),
-        "Stripe refunds",
-      );
-      for (const r of list.data) {
-        if (
-          r.charge !== charge.id ||
-          r.currency !== charge.currency ||
-          seen.has(r.id)
-        )
-          throw Error("Refund identity mismatch");
-        seen.add(r.id);
-        if (r.status !== "succeeded") continue;
-        total += r.amount;
-        events.push(
-          validate(
-            eventSchema,
-            {
-              ...base,
-              id: r.id,
-              kind: "refund",
-              at: utc(r.created),
-              source: "Stripe refund",
-              amount: r.amount,
-            },
-            "Refund",
-          ),
-        );
-      }
-      if (!list.has_more) break;
-      if (!list.data.length || page === 49)
-        throw Error("Incomplete refund history");
-      cursor = list.data.at(-1)!.id;
-    }
-    if (total !== charge.amount_refunded || total > charge.amount_captured)
-      throw Error("Refund total does not reconcile");
+    events.push(...(await refunds(read, charge, base)));
   }
   return events;
 }

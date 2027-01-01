@@ -1,21 +1,21 @@
 import * as format from "./format.js";
-export function serviceGoal(g) {
-  return g
+export function serviceGoal(goal) {
+  return goal
     ? format.box(
-        "Services goal · " + g.by,
+        "Services goal · " + goal.by,
         format.table(
           [
             "Target MRR",
             "Target ARR",
-            g.past ? "Rate on target date" : "Rate if open terms continue",
-            g.past ? "Shortfall" : "New monthly fees needed",
+            goal.past ? "Rate on target date" : "Rate if open terms continue",
+            goal.past ? "Shortfall" : "New monthly fees needed",
           ],
           [
             [
-              format.fee(g.mrr, g.currency),
-              format.fee(g.arr, g.currency),
-              format.fee(g.atGoal, g.currency),
-              format.fee(g.gap, g.currency),
+              format.fee(goal.mrr, goal.currency),
+              format.fee(goal.arr, goal.currency),
+              format.fee(goal.atGoal, goal.currency),
+              format.fee(goal.gap, goal.currency),
             ],
           ],
         ),

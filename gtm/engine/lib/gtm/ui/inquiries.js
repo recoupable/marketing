@@ -10,7 +10,7 @@ import {
   box,
   num,
 } from "./format.js";
-import { d, n } from "./state.js";
+import { report, counts } from "./state.js";
 const queueTable = (rows) =>
   table(
     ["Received", "Request", "Review", "Next step"],
@@ -44,7 +44,7 @@ const queueTable = (rows) =>
     ]),
   );
 function inbox() {
-  const { queue, reconciliation: r, web } = d.inbox;
+  const { queue, reconciliation: r, web } = report.inbox;
   return (
     title(
       "Hand-off",
@@ -54,10 +54,10 @@ function inbox() {
     (r
       ? `<div class="stats">${stat(
           "Submission events",
-          r.reduce((n, x) => n + x.events, 0),
+          r.reduce((sum, row) => sum + row.events, 0),
           "With receipt IDs",
           "Inbox",
-        )}${stat("Exact matches", r.filter((x) => x.matched).length, "One event and one note", "Inbox")}${stat("Already on list", r.filter((x) => x.listed).length, "Matched person", "Inbox")}${stat("Review", n.triage, "Across all notes", "Inbox")}</div>`
+        )}${stat("Exact matches", r.filter((x) => x.matched).length, "One event and one note", "Inbox")}${stat("Already on list", r.filter((x) => x.listed).length, "Matched person", "Inbox")}${stat("Review", counts.triage, "Across all notes", "Inbox")}</div>`
       : "") +
     box(
       "Review first",
@@ -87,7 +87,7 @@ function inbox() {
     box(
       "All reviewed and held messages",
       queueTable(queue.filter((x) => !x.needsReview)),
-      d.inbox.people +
+      report.inbox.people +
         " people across " +
         queue.length +
         " advisory notes. Review categories stay local.",

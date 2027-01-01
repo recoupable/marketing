@@ -1,51 +1,51 @@
 import { button, sub, table, safe, cash, chip, url, box } from "./format.js";
 import { dialog } from "./dialog.js";
 import { copyblock } from "./studioDetail.js";
+import { salesPriority } from "../crm/priority.ts";
 import { sales } from "./state.js";
 const accountButton = (a) =>
   button(a.name, "account", a.id, "link") + sub(a.domain);
 const dealTable = (rows) =>
   table(
     ["Opportunity", "Stage", "Buyer signal", "Task status", "Next step"],
-    rows.map((r) => [
-      button(r.name || "Open deal", "deal", r.id, "link") + sub(r.market),
-      safe(r.stage || "Check stage") +
-        sub(r.amount != null ? "CRM " + cash(r.amount, r.currency) : ""),
-      safe(r.interest.replaceAll("_", " ")) + sub(r.offer),
-      chip(r.attention, r.open && r.attention !== "Scheduled" ? "warn" : "") +
-        sub(r.due) +
-        (r.related.length
-          ? sub(r.related.length + " related task · check first")
+    rows.map((deal) => [
+      button(deal.name || "Open deal", "deal", deal.id, "link") +
+        sub(deal.market),
+      safe(deal.stage || "Check stage") +
+        sub(
+          deal.amount != null ? "CRM " + cash(deal.amount, deal.currency) : "",
+        ),
+      safe(deal.interest.replaceAll("_", " ")) + sub(deal.offer),
+      chip(
+        deal.attention,
+        deal.open && deal.attention !== "Scheduled" ? "warn" : "",
+      ) +
+        sub(deal.due) +
+        (deal.related.length
+          ? sub(deal.related.length + " related task · check first")
           : ""),
-      safe(r.next),
+      safe(deal.next),
     ]),
   );
-function showDeal(r) {
+function showDeal(deal) {
   dialog(
-    `<span class="eyebrow">${safe(r.stage)} · ${safe(r.market)}</span><h2>${safe(r.name)}</h2>${url(r.link, "Open opportunity in Attio")}` +
+    `<span class="eyebrow">${safe(deal.stage)} · ${safe(deal.market)}</span><h2>${safe(deal.name)}</h2>${url(deal.link, "Open opportunity in Attio")}` +
       box(
         "What the buyer has asked for",
-        `<p>${safe(r.rationale)}</p>${sub(r.evidence)}${sub("Reviewed " + r.checked)}`,
+        `<p>${safe(deal.rationale)}</p>${sub(deal.evidence)}${sub("Reviewed " + deal.checked)}`,
       ) +
       box(
-        r.offer,
-        `<p>${safe(r.next)}</p>${r.related.map((a) => chip("Related task · " + (a.due || "check date"), "warn")).join("")}`,
+        deal.offer,
+        `<p>${safe(deal.next)}</p>${deal.related.map((task) => `<p>${chip("Related task · " + (task.due || "check date"), "warn")} ${task.url ? url(task.url, "Check the " + task.record + " in Attio") : "Check the related record in Attio"}</p>`).join("")}`,
       ) +
-      (r.draft
+      (deal.draft
         ? copyblock(
             "Draft only · verify the latest thread and dates before use",
-            r.draft,
+            deal.draft,
           )
         : ""),
   );
 }
-const sortedSales = sales
-  .filter((d) => d.open)
-  .sort(
-    (a, b) =>
-      b.rank - a.rank ||
-      Number(b.attention === "Overdue") - Number(a.attention === "Overdue") ||
-      (a.due || "").localeCompare(b.due || ""),
-  );
+const sortedSales = sales.filter((deal) => deal.open).sort(salesPriority);
 
 export { accountButton, dealTable, sortedSales, showDeal };

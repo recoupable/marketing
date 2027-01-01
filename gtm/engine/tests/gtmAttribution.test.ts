@@ -176,6 +176,15 @@ test("website → captured note → reviewed deal → Stripe payment and refund,
   assert.equal(report.funnel.campaigns[0].roas, 12.5);
   assert.equal(report.funnel.campaigns[0].net, 250000);
   assert.equal(report.funnel.campaigns[0].qualified, 0);
+  const link = (dir.get("journeys.json") as Record<string, string>[])[0];
+  const changed = (decisionAt: string) => {
+    dir.save("journeys.json", [{ ...link, decisionAt }]);
+    return brief(dir, src);
+  };
+  await changed("2026-11-10T23:45:00-02:00");
+  await assert.rejects(changed("2026-11-11T00:15:00+02:00"), /closed deal/);
+  await assert.rejects(changed(today + "T23:45:00-02:00"), /closed deal/);
+  dir.save("journeys.json", [link]);
   src.snapshots[1].deals[0].stage = "Proposal";
   await assert.rejects(brief(dir, src), /closed deal/);
 });
@@ -228,6 +237,19 @@ test("money is distinct from pipeline value and requires an explicit close and c
   const paid = events.find((e) => e.kind === "payment")!,
     won = events.find((e) => e.kind === "won")!,
     back = events.find((e) => e.kind === "refund")!;
+  for (const change of [
+    { product: "software" as const },
+    { currency: "EUR" },
+  ]) {
+    const mixed = attribution(
+      [...events, { ...paid, ...change, id: "other", payment: "other-charge" }],
+      ads,
+      today,
+    ).campaigns[0];
+    assert.equal(mixed.cashByProduct.length, 2);
+    assert.equal(mixed.net, null);
+    assert.equal(mixed.roas, null);
+  }
   assert.equal(attribution(events.slice(0, 8), ads, today).net.length, 0);
   assert.equal(attribution([paid], ads, today).net.length, 0);
   assert.equal(
@@ -474,6 +496,7 @@ test("editorial acceptance is immutable per version and rejects stale decisions"
     note: "ok",
     state: "accepted",
   };
+  assert.throws(() => decisions(dir, [draft], null), /Review decisions/);
   const approved = await brief(dir, src, [item]);
   assert.equal(approved.reviews.length, 1);
   dir.save("decisions.json", src.staged.get("decisions.json"));

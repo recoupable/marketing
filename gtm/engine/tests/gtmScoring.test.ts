@@ -81,6 +81,8 @@ test("one blocked customer or active relationship in either CRM overrides fit an
       unsubscribed: false,
     });
     assert.equal((await brief(dir, src)).drafts.length, 0);
+    s.people.at(-1)!.last = "invalid-date";
+    assert.equal((await brief(dir, src)).drafts.length, 0);
     s.people.pop();
   }
   src.input.blockedDomains.push(domain);

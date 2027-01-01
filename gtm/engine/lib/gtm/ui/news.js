@@ -1,4 +1,4 @@
-import { d, accounts } from "./state.js";
+import { report, accounts } from "./state.js";
 import {
   title,
   table,
@@ -15,15 +15,15 @@ import { accountButton } from "./sales.js";
 import { dialog } from "./dialog.js";
 import { editor } from "./editor.js";
 function news() {
-  const s = d.news;
-  if (!s)
+  const feed = report.news;
+  if (!feed)
     return title(
       "Discovery",
       "News review",
       "Load public sources with the press refresh. Each claim requires review before scoring.",
     );
-  const rows = s.items.filter((i) => i.inScope);
-  const unresolved = s.items.filter((i) => !i.inScope);
+  const rows = feed.items.filter((i) => i.inScope);
+  const unresolved = feed.items.filter((i) => !i.inScope);
   const newsRows = (items) =>
     table(
       ["Published", "Publisher and headline", "Company match", "Decision"],
@@ -33,8 +33,8 @@ function news() {
         item.domains.length
           ? item.domains
               .map((x) => {
-                const a = accounts.find((r) => r.domain === x);
-                return a ? accountButton(a) : safe(x);
+                const company = accounts.find((r) => r.domain === x);
+                return company ? accountButton(company) : safe(x);
               })
               .join("<br>")
           : "Identify company and domain",
@@ -45,11 +45,11 @@ function news() {
     );
   return (
     title(
-      "Monitoring · " + s.asOf,
+      "Monitoring · " + feed.asOf,
       "News to check",
       "Open the primary evidence. Confirm who acted, the date and what actually changed. A headline can refer to a former employer or a different company.",
     ) +
-    `<div class="stats">${stat("Articles scanned", s.scanned, s.publishers + " public feeds", "News")}${stat("Possible events", s.items.length, "Headline filters", "News")}${stat("One candidate", rows.length, "Needs confirmation", "News")}${stat("No unique match", unresolved.length, "Research first", "News")}</div>` +
+    `<div class="stats">${stat("Articles scanned", feed.scanned, feed.publishers + " public feeds", "News")}${stat("Possible events", feed.items.length, "Headline filters", "News")}${stat("One candidate", rows.length, "Needs confirmation", "News")}${stat("No unique match", unresolved.length, "Research first", "News")}</div>` +
     box(
       "Potential account signals",
       newsRows(rows),
@@ -63,13 +63,13 @@ function news() {
   );
 }
 function inspectNews(item) {
-  const a = accounts.find((r) => r.domain === item.domains[0]);
+  const company = accounts.find((r) => r.domain === item.domains[0]);
   dialog(
     `<span class="eyebrow">${safe(item.publisher)} · ${safe(item.at)}</span><h2>${safe(item.headline)}</h2>
  <p>${url(item.source, "Read source")}</p>` +
       box(
         "Check attribution",
-        `<p>${safe(a?.name)} · ${safe(item.domains[0])}</p><p>${safe(a?.fact)}</p>${sub(a?.action)}${a?.evidence.map((e) => sub(e.at + " · " + e.fact)).join("") || ""}`,
+        `<p>${safe(company?.name)} · ${safe(item.domains[0])}</p><p>${safe(company?.fact)}</p>${sub(company?.action)}${company?.evidence.map((e) => sub(e.at + " · " + e.fact)).join("") || ""}`,
         "Check for duplicate coverage, rumors, former employers and the difference between an announced transaction and a completed one.",
       ) +
       editor(item.id, item.version, true),

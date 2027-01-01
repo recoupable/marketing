@@ -1,4 +1,4 @@
-import { agency, d, weekly, sales } from "./state.js";
+import { agency, report, weekly, sales } from "./state.js";
 import { table, url, sub, safe, chip, title, box } from "./format.js";
 import { dealTable, sortedSales } from "./sales.js";
 function pipeline() {
@@ -31,13 +31,13 @@ function pipeline() {
     box(
       "Coverage",
       sub(
-        d.outside.openDeals +
+        report.outside.openDeals +
           " open deals and " +
-          d.outside.openLeads +
+          report.outside.openLeads +
           " open lead entries lack a verified fit for this market. " +
-          d.outside.stale +
+          report.outside.stale +
           " deal reviews need updating. " +
-          d.unmatched +
+          report.unmatched +
           " reviews lack a current deal match.",
       ),
     ) +
@@ -51,12 +51,12 @@ function pipeline() {
       "Weekly account reviews",
       table(
         ["Account", "Status", "Due", "Next action"],
-        weekly.map((w) => [
-          url(w.link, w.name || "Account") + sub(w.domain),
-          safe(w.stage || w.kind),
-          chip(w.attention, w.attention !== "Planned" ? "warn" : "") +
-            sub(w.due),
-          safe(w.next || "Agree on a next step"),
+        weekly.map((task) => [
+          url(task.link, task.name || "Account") + sub(task.domain),
+          safe(task.stage || task.kind),
+          chip(task.attention, task.attention !== "Planned" ? "warn" : "") +
+            sub(task.due),
+          safe(task.next || "Agree on a next step"),
         ]),
       ),
     ) +

@@ -1,0 +1,74 @@
+dialog {
+  border: 0;
+  border-radius: 17px;
+  background: var(--bg);
+  color: inherit;
+  max-width: min(760px, 97%);
+  width: 100%;
+  padding: 30px;
+  max-height: 91vh;
+  box-shadow: 0 30px 80px #0c251c40;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #082d26aa;
+}
+dialog h2 {
+  font-size: 29px;
+  margin-right: 36px;
+}
+dialog .close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 2;
+  border-radius: 50%;
+  line-height: 1;
+  font-size: 23px;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10px;
+}
+label input,
+textarea {
+  width: 100%;
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  margin-top: 5px;
+}
+textarea {
+  resize: vertical;
+}
+.copy {
+  white-space: pre-wrap;
+  border-left: 2px solid #a3be8d;
+  padding: 8px 0 8px 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#notice:not(:empty) {
+  background: var(--ink);
+  color: white;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  padding: 14px;
+  width: max-content;
+  max-width: 90%;
+  z-index: 8;
+}
+video {
+  width: 100%;
+  max-width: 310px;
+  background: var(--ink);
+  border-radius: 12px;
+}

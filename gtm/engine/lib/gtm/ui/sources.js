@@ -1,7 +1,7 @@
-import { d, h } from "./state.js";
+import { report, health } from "./state.js";
 import { title, box, table, safe, num, sub } from "./format.js";
 function sources() {
-  const o = d.overlap;
+  const overlap = report.overlap;
   return (
     title(
       "Data checks",
@@ -12,23 +12,23 @@ function sources() {
       "Connected records",
       table(
         ["CRM", "Read at", "People", "Companies", "Deals"],
-        d.book.map((b, i) => [
-          safe(b.workspace),
-          safe(h.attio[i]?.at),
-          num(b.totals.people),
-          num(b.totals.companies),
-          num(b.totals.deals),
+        report.book.map((workspace, i) => [
+          safe(workspace.workspace),
+          safe(health.attio[i]?.at),
+          num(workspace.totals.people),
+          num(workspace.totals.companies),
+          num(workspace.totals.deals),
         ]),
         "No CRM snapshots.",
       ) +
-        (o
-          ? `<p>${num(o.contactPairs)} contact pairs and ${num(o.companyPairs)} company pairs have unique exact keys across workspaces. ${num(o.dealOverlaps.length)} deal overlaps use a direct person link. No records were merged.</p>`
+        (overlap
+          ? `<p>${num(overlap.contactPairs)} contact pairs and ${num(overlap.companyPairs)} company pairs have unique exact keys across workspaces. ${num(overlap.dealOverlaps.length)} deal overlaps use a direct person link. No records were merged.</p>`
           : "") +
         sub(
           "CRM and exclusions " +
-            (h.crmCurrent ? "checked" : "incomplete or stale") +
+            (health.crmCurrent ? "checked" : "incomplete or stale") +
             " · " +
-            h.exclusions +
+            health.exclusions +
             " registry exclusions. Source counts precede personal-list exclusions.",
         ),
     ) +
@@ -39,56 +39,56 @@ function sources() {
         [
           [
             "Company source checks",
-            h.evidence.checked
-              ? h.evidence.renewed +
+            health.evidence.checked
+              ? health.evidence.renewed +
                 " confirmed of " +
-                h.evidence.checked +
+                health.evidence.checked +
                 " · " +
-                h.evidence.changed +
+                health.evidence.changed +
                 " changed · " +
-                h.evidence.unavailable +
+                health.evidence.unavailable +
                 " unavailable · " +
-                h.evidence.manual +
+                health.evidence.manual +
                 " manual review · " +
-                safe(h.evidence.asOf)
+                safe(health.evidence.asOf)
               : "Not checked",
           ],
-          ["Relationship research", num(d.coverage.imported) + " rows"],
-          ["Source rows to resolve", num(d.coverage.unresolved)],
-          ["CRM targets missing domains", num(d.map.missing.length)],
-          ["Signals missing account", num(d.map.unmatchedSignals)],
+          ["Relationship research", num(report.coverage.imported) + " rows"],
+          ["Source rows to resolve", num(report.coverage.unresolved)],
+          ["CRM targets missing domains", num(report.map.missing.length)],
+          ["Signals missing account", num(report.map.unmatchedSignals)],
           [
             "TAM Map team API",
-            h.tam
-              ? num(h.tam.records) + " records · " + safe(h.tam.asOf)
+            health.tam
+              ? num(health.tam.records) + " records · " + safe(health.tam.asOf)
               : "No hosted import",
           ],
           [
             "Public hiring boards",
-            h.jobs
-              ? h.jobs.boards +
+            health.jobs
+              ? health.jobs.boards +
                 " boards · " +
-                h.jobs.count +
+                health.jobs.count +
                 " signals · " +
-                safe(h.jobs.asOf) +
-                (h.jobs.current ? "" : " · stale")
+                safe(health.jobs.asOf) +
+                (health.jobs.current ? "" : " · stale")
               : "Not loaded",
           ],
           [
             "Channel permissions",
-            h.permissions
+            health.permissions
               ? "Suppression review current"
               : "Needs a current suppression review",
           ],
-          ["Sender", h.sender ? "Configured" : "Unconfirmed"],
-          ["Previous editorial decisions", num(d.retired) + " superseded"],
+          ["Sender", health.sender ? "Configured" : "Unconfirmed"],
+          ["Previous editorial decisions", num(report.retired) + " superseded"],
         ],
       ),
     ) +
     box(
       "Private operation",
       "<p>Use the offline build to update research. The read-only refresh checks the configured CRM sources and public boards. Export your reviews before closing the page. Only the separate operator command can act on a specific, reviewed request.</p>" +
-        sub("Snapshot " + d.version.slice(0, 16)),
+        sub("Snapshot " + report.version.slice(0, 16)),
     )
   );
 }

@@ -1,0 +1,90 @@
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  min-width: 560px;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  max-width: 365px;
+  overflow-wrap: anywhere;
+}
+tr:last-child td {
+  border: 0;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: #f5f7f3;
+  z-index: 1;
+}
+tr:hover td {
+  background: #fbfdf5;
+}
+td small {
+  margin-top: 3px;
+}
+details {
+  margin-block: 15px;
+}
+summary {
+  font-weight: 650;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.event {
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.event:first-child {
+  border-top: 0;
+}
+.event .row {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.event p {
+  margin-bottom: 6px;
+}
+svg {
+  width: 100%;
+  max-height: 320px;
+  overflow: visible;
+}
+svg text {
+  font-family: inherit;
+  fill: #536760;
+  font-size: 12px;
+}
+circle {
+  cursor: pointer;
+  stroke: white;
+  stroke-width: 1;
+  fill: #087556;
+  opacity: 0.76;
+}
+circle.dim {
+  fill: #92a39c;
+}
+circle.active {
+  fill: #007ebd;
+}
+circle:focus-visible,
+circle:hover {
+  stroke: #132b26;
+  stroke-width: 3;
+  opacity: 1;
+}

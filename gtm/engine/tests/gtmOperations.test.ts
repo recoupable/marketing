@@ -40,7 +40,14 @@ test("exact sender, content, destination, version, permission and a recent inbox
   approve(b, b.drafts[0].id, b.drafts[0].version);
   const p = plan(r, b, src, [], now);
   assert.deepEqual(p.blockers, []);
-  assert.equal(p.payload.text, b.drafts[0].first);
+  const draft = b.drafts[0];
+  assert.ok(draft.recipient && draft.sender);
+  assert.deepEqual(p.payload, {
+    from: draft.sender,
+    to: [draft.recipient],
+    subject: draft.subject,
+    text: draft.first,
+  });
   assert.ok(plan({ ...r, step: "second" }, b, src, [], now).blockers.length);
   assert.ok(
     plan({ ...r, inboxChecked: today + "T11:00:00Z" }, b, src, [], now).blockers
@@ -69,8 +76,16 @@ test("exact sender, content, destination, version, permission and a recent inbox
   );
   src.input.permissions = [];
   const revoked = await brief(dir, src);
+  const blockedDraft = revoked.drafts[0];
+  approve(revoked, blockedDraft.id, blockedDraft.version);
+  const denied = plan(r, revoked, src, [], now);
+  dir.save("preview.json", denied);
+  assert.ok(denied.blockers.some((x) => x.includes("contact preferences")));
+  assert.ok(
+    !denied.blockers.some((x) => x.includes("Review the exact version")),
+  );
   await assert.rejects(
-    deliver(dir, revoked, src, r, p.version, {}, never, now),
+    deliver(dir, revoked, src, r, denied.version, {}, never, now),
     /approval/,
   );
   assert.equal(dir.has("operations.json"), false);
@@ -123,7 +138,13 @@ test("one accepted first message authorizes no automatic follow-up and a reply s
         new Headers(init?.headers).get("Idempotency-Key"),
         "recoup-" + p.key,
       );
-      assert.deepEqual(JSON.parse(String(init?.body)), p.payload);
+      const draft = b.drafts[0];
+      assert.deepEqual(JSON.parse(String(init?.body)), {
+        from: draft.sender,
+        to: [draft.recipient],
+        subject: draft.subject,
+        text: draft.first,
+      });
       return response({ id: uuid });
     },
     now,
@@ -319,7 +340,6 @@ test("a one-credit lookup never adopts guessed or personal email and never verif
 test("Meta staging remains paused, uses reviewed media and requires explicit constrained placement to start", async (t) => {
   const { b, src } = await fixture(t);
   const concept = b.assets[0];
-  approve(b, concept.id, concept.reviewVersion);
   const media = {
     id: concept.id,
     version: concept.version,
@@ -328,6 +348,8 @@ test("Meta staging remains paused, uses reviewed media and requires explicit con
     renderer: "c".repeat(64),
   };
   b.media.push(media);
+  concept.reviewVersion = hash([concept.version, media.sha256, media.poster]);
+  approve(b, concept.id, concept.reviewVersion);
   const op = {
     ...meta,
     action: "meta-ad",

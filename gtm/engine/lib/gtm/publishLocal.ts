@@ -1,11 +1,13 @@
 import { followUpQueue } from "./followUpQueue.ts";
 import { accountDecisions } from "./accountDecisions.ts";
+import { campaignResults } from "./campaignResults.ts";
 import { campaignDetails } from "./campaignDetails.ts";
 import { serviceResults } from "./serviceResults.ts";
 import { offerCodes } from "./offers.ts";
 import { exampleFile } from "./examples.ts";
-import { csv, hash } from "./normalize.ts";
-import type { Store } from "./storage.ts";
+import { csv } from "./normalize.ts";
+import { serialized, type Store } from "./storage.ts";
+import { createHash } from "node:crypto";
 import type { Sources } from "./sources.ts";
 import type { Brief } from "./brief.ts";
 import { workbench } from "./workbench.ts";
@@ -21,6 +23,7 @@ export function publishLocal(dir: Store, src: Sources, b: Brief) {
     ],
     ["revenue.csv", serviceResults(b)],
     ["campaigns.csv", campaignDetails(b)],
+    ["campaign-results.csv", campaignResults(b)],
     ["accounts.csv", accountDecisions(b)],
     ["attention.csv", followUpQueue(b)],
     [
@@ -42,6 +45,11 @@ export function publishLocal(dir: Store, src: Sources, b: Brief) {
   dir.save("status.json", {
     complete: true,
     version: b.version,
-    files: Object.fromEntries([...reports].map(([k, v]) => [k, hash(v)])),
+    files: Object.fromEntries(
+      [...reports].map(([k, v]) => [
+        k,
+        createHash("sha256").update(serialized(v)).digest("hex"),
+      ]),
+    ),
   });
 }

@@ -11,6 +11,9 @@ import { readPosts } from "../lib/gtm/posts.ts";
 import { press } from "../lib/gtm/press.ts";
 import { publishLocal } from "../lib/gtm/publishLocal.ts";
 import { offerCodes } from "../lib/gtm/offers.ts";
+import { followUpQueue } from "../lib/gtm/followUpQueue.ts";
+import { campaignResults } from "../lib/gtm/campaignResults.ts";
+import { rows } from "../lib/gtm/normalize.ts";
 import { inputSchema } from "../lib/gtm/schema.ts";
 
 test("only music buyers can enter work, even with high priority, an existing contact, or an explicit offer", async (t) => {
@@ -68,12 +71,55 @@ test("a reviewed deal needs the same company and stage, plus a check for tasks o
     due: "2026-11-19",
   });
   assert.ok((await run()).blockers.some((x) => x.includes("company")));
+  const pending = rows(followUpQueue(await brief(dir, src)), [
+    "related_record",
+    "related_task_due",
+  ]);
+  assert.match(pending[0].related_record, /company\/fund\/overview$/);
+  assert.equal(pending[0].related_task_due, "2026-11-19");
+  sales.people.push({ id: "casey", emails: [], unsubscribed: false });
+  sales.deals[0].people = ["casey"];
+  sales.tasks[0].linked = ["casey"];
+  const contact = rows(followUpQueue(await brief(dir, src)), ["task"])[0];
+  assert.equal(contact.task, "Check related task first");
+  assert.match(contact.related_record, /person\/casey\/overview$/);
   sales.tasks = [];
   sales.deals[0].stage = "Discovery";
   assert.ok((await run()).blockers.length);
   sales.deals[0].company = "changed";
   assert.equal((await brief(dir, src)).counts.sales, 0);
   assert.equal((await brief(dir, src)).outside.openDeals, 1);
+});
+test("a native lead is distinct from a qualified deal, proposals, signed fees and return on spend", async (t) => {
+  const { dir, src } = await fixture(t);
+  const rowsFor = async () =>
+    rows(campaignResults(await brief(dir, src)), [
+      "native_leads",
+      "qualified",
+      "cost_per_qualified_minor",
+      "proposals",
+      "meetings_held",
+      "tracking_complete",
+      "cash_return_on_spend",
+    ])[0];
+  const tracked = await rowsFor();
+  assert.equal(tracked.cash_return_on_spend, "5");
+  assert.equal(tracked.cost_per_qualified_minor, "20000");
+  assert.equal(tracked.qualified, "1");
+  assert.equal(tracked.proposals, "1");
+  assert.equal(tracked.meetings_held, "1");
+  src.input.performance[0].complete = false;
+  const incomplete = await rowsFor();
+  assert.equal(incomplete.tracking_complete, "false");
+  assert.equal(incomplete.native_leads, "1");
+  for (const key of [
+    "qualified",
+    "cost_per_qualified_minor",
+    "proposals",
+    "meetings_held",
+    "cash_return_on_spend",
+  ])
+    assert.equal(incomplete[key], "");
 });
 const contract = {
   id: "r1",
@@ -291,6 +337,28 @@ test("a LinkedIn submission must use the pinned company and cannot be replayed o
   assert.deepEqual(p.blockers, []);
   assert.equal(p.payload.is_draft, false);
   assert.equal(p.payload.use_queue, false);
+  const draftPlan = plan({ ...r, mode: "draft" }, b, src, [], now);
+  const acceptedDraft = {
+    key: draftPlan.key,
+    version: draftPlan.version,
+    actor: "Tester",
+    action: "post",
+    target: draftPlan.target,
+    content: draftPlan.content,
+    context: draftPlan.context,
+    tag: draftPlan.tag,
+    at: now.toISOString(),
+    state: "accepted" as const,
+  };
+  assert.notEqual(draftPlan.key, p.key);
+  assert.equal(plan(r, b, src, [acceptedDraft], now).blockers.length, 0);
+  assert.ok(
+    plan({ ...r, mode: "draft" }, b, src, [acceptedDraft], now).blockers.length,
+  );
+  assert.ok(
+    plan(r, b, src, [{ ...acceptedDraft, state: "uncertain" }], now).blockers
+      .length,
+  );
   dir.save("preview.json", p);
   const env = {
     GTM_POSTBRIDGE_WRITE_TOKEN: "test",

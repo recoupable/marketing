@@ -1,4 +1,4 @@
-import { d } from "./state.js";
+import { report } from "./state.js";
 import {
   title,
   box,
@@ -14,7 +14,7 @@ import {
 import { dialog } from "./dialog.js";
 import { editor } from "./editor.js";
 function audiences() {
-  const l = d.lists;
+  const lists = report.lists;
   return (
     title(
       "Account-based marketing",
@@ -23,10 +23,10 @@ function audiences() {
     ) +
     box(
       "Company targeting",
-      `<div class="controls">${chip(l.selected.length + " current companies")}${state("company-list")}${button("Review exact list", "list", "company-list")}</div>` +
+      `<div class="controls">${chip(lists.selected.length + " current companies")}${state("company-list")}${button("Review exact list", "list", "company-list")}</div>` +
         table(
           ["Company", "Domain", "Market", "Source"],
-          l.selected.map((x) => [
+          lists.selected.map((x) => [
             safe(x.name),
             safe(x.domain),
             safe(x.segment),
@@ -40,7 +40,7 @@ function audiences() {
       "Personalized audiences",
       table(
         ["Destination", "Eligible work addresses", "Editorial status", "Check"],
-        l.matches.map((x) => [
+        lists.matches.map((x) => [
           safe(x.channel),
           num(x.count),
           state("match-" + x.channel),
@@ -55,20 +55,20 @@ function audiences() {
       "Hold and refresh",
       table(
         ["Company", "Domain", "Reason"],
-        l.companies
-          .filter((c) => !c.eligible)
-          .map((c) => [
-            url(c.source, c.name),
-            safe(c.domain),
-            safe(c.reasons.join(" · ")),
+        lists.companies
+          .filter((company) => !company.eligible)
+          .map((company) => [
+            url(company.source, company.name),
+            safe(company.domain),
+            safe(company.reasons.join(" · ")),
           ]),
       ),
     )
   );
 }
 function showList(id) {
-  const l = d.lists,
-    m = l.matches.find((x) => "match-" + x.channel === id);
+  const lists = report.lists,
+    m = lists.matches.find((x) => "match-" + x.channel === id);
   if (m)
     return dialog(
       box(
@@ -86,13 +86,13 @@ function showList(id) {
       "Company selection",
       table(
         ["Company", "Domain", "Source"],
-        l.selected.map((c) => [
-          safe(c.name),
-          safe(c.domain),
-          url(c.source, c.checked),
+        lists.selected.map((company) => [
+          safe(company.name),
+          safe(company.domain),
+          url(company.source, company.checked),
         ]),
       ),
-    ) + (l.selected.length ? editor(id, l.companyVersion) : ""),
+    ) + (lists.selected.length ? editor(id, lists.companyVersion) : ""),
   );
 }
 

@@ -1,4 +1,13 @@
-import { $, h, asOf, ui, accounts, sales, d, drafts } from "./state.js";
+import {
+  $,
+  health,
+  asOf,
+  ui,
+  accounts,
+  sales,
+  report,
+  drafts,
+} from "./state.js";
 import { views, goto } from "./navigation.js";
 import { button, box, chip, safe, url, sub } from "./format.js";
 import { download, recordReview } from "./review.js";
@@ -13,21 +22,21 @@ $("nav").innerHTML = Object.keys(views)
   .map((v) => button(v, "open", v))
   .join("");
 $("health").textContent =
-  (h.demo ? "Fictional demo" : "Local snapshot") + " · " + asOf + " UTC";
+  (health.demo ? "Fictional demo" : "Local snapshot") + " · " + asOf + " UTC";
 $("export").onclick = download;
 $("close").onclick = close;
-document.addEventListener("input", (e) => {
-  const k = e.target.id;
-  if (["query", "lane", "mode", "order"].includes(k)) {
-    ui.filters[k === "query" ? "q" : k] = e.target.value;
+document.addEventListener("input", (event) => {
+  const field = event.target.id;
+  if (["query", "lane", "mode", "order"].includes(field)) {
+    ui.filters[field === "query" ? "q" : field] = event.target.value;
     ui.page = 0;
     search();
   }
 });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-action]");
-  if (!b) return;
-  const { action, id } = b.dataset;
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("[data-action]");
+  if (!control) return;
+  const { action, id } = control.dataset;
   if (action === "open") return goto(id, id === "Accounts" ? "all" : undefined);
   if (action === "reset") return goto("Accounts", "all");
   if (action === "next" || action === "back") {
@@ -37,15 +46,18 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (action === "cluster") {
-    const a = accounts.find((x) => x.id === id);
+    const selectedAccount = accounts.find((x) => x.id === id);
     return dialog(
       box(
         "Accounts at this point",
         ui.filtered
-          .filter((x) => x.fit === a.fit && x.heat === a.heat)
+          .filter(
+            (x) =>
+              x.fit === selectedAccount.fit && x.heat === selectedAccount.heat,
+          )
           .map(
-            (r) =>
-              `<div class="event">${accountButton(r)}${chip(r.action)}</div>`,
+            (company) =>
+              `<div class="event">${accountButton(company)}${chip(company.action)}</div>`,
           )
           .join(""),
       ),
@@ -53,28 +65,31 @@ document.addEventListener("click", (e) => {
   }
   if (action === "deal") return showDeal(sales.find((x) => x.id === id));
   if (action === "news")
-    return inspectNews(d.news.items.find((x) => x.id === id));
-  if (action === "account") return account(accounts.find((a) => a.id === id));
+    return inspectNews(report.news.items.find((x) => x.id === id));
+  if (action === "account")
+    return account(
+      accounts.find((selectedAccount) => selectedAccount.id === id),
+    );
   if (action === "inquiry") {
-    const r = d.inbox.queue.find((x) => x.id === id);
+    const inquiry = report.inbox.queue.find((x) => x.id === id);
     return dialog(
       box(
         "Check the original request",
-        `<p>${safe(r.reason)}</p>${url(r.link, "Open person in CRM")}${sub(r.at + " · " + r.disposition + " · " + r.assigned)}`,
+        `<p>${safe(inquiry.reason)}</p>${url(inquiry.link, "Open person in CRM")}${sub(inquiry.at + " · " + inquiry.disposition + " · " + inquiry.assigned)}`,
       ) +
-        (r.reply
-          ? copyblock("Possible reply after checking correspondence", r.reply)
+        (inquiry.reply
+          ? copyblock(
+              "Possible reply after checking correspondence",
+              inquiry.reply,
+            )
           : ""),
     );
   }
   if (action === "draft") return draft(drafts.find((x) => x.id === id));
-  if (action === "asset") return asset(d.assets.find((x) => x.id === id));
+  if (action === "asset") return asset(report.assets.find((x) => x.id === id));
   if (action === "list") return showList(id);
   if (action === "review" && ui.detail) return recordReview(id);
 });
-function openTab() {
-  const name = location.hash.slice(1);
-  goto(Object.hasOwn(views, name) ? name : "Today");
-}
+import { openTab } from "./openTab.js";
 window.addEventListener("hashchange", openTab);
 openTab();

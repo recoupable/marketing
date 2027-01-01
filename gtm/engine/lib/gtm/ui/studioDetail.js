@@ -1,45 +1,47 @@
 import * as format from "./format.js";
-import { d } from "./state.js";
+import { report } from "./state.js";
 import { dialog } from "./dialog.js";
 import { editor } from "./editor.js";
 const copyblock = (title, text) =>
   format.box(title, `<div class="copy">${format.safe(text)}</div>`);
-function draft(r) {
+function draft(message) {
   dialog(
-    `<span class="eyebrow">Private draft · ${format.safe(r.domain)}</span><h2>${format.safe(r.subject)}</h2>` +
+    `<span class="eyebrow">Private draft · ${format.safe(message.domain)}</span><h2>${format.safe(message.subject)}</h2>` +
       format.box(
-        r.service,
-        `<p>${format.safe(r.scope)}</p><a href="example-${format.safe(r.angle)}.html" target="_blank" rel="noopener noreferrer">Open printable example ↗</a>`,
+        message.service,
+        `<p>${format.safe(message.scope)}</p><a href="example-${format.safe(message.angle)}.html" target="_blank" rel="noopener noreferrer">Open printable example ↗</a>`,
       ) +
       format.box(
         "Evidence and delivery",
-        `<p>${format.url(r.source, r.company + " · " + r.checked)}</p><p>${format.safe(r.fact)}</p><p>${r.roleSource ? format.url(r.roleSource, r.role + " · " + r.roleChecked) : ""}</p>${format.sub("From " + (r.sender || "unconfirmed"))}${format.sub("To " + (r.person || "unidentified") + " · " + (r.recipient || "no cleared address"))}${r.eligible ? format.chip("Needs separate delivery approval") : `<div class="warnbox">${format.safe([r.reason, ...r.unknowns].join(" · "))}</div>`}`,
+        `<p>${format.url(message.source, message.company + " · " + message.checked)}</p><p>${format.safe(message.fact)}</p><p>${message.roleSource ? format.url(message.roleSource, message.role + " · " + message.roleChecked) : ""}</p>${format.sub("From " + (message.sender || "unconfirmed"))}${format.sub("To " + (message.person || "unidentified") + " · " + (message.recipient || "no cleared address"))}${message.eligible ? format.chip("Needs separate delivery approval") : `<div class="warnbox">${format.safe([message.reason, ...message.unknowns].join(" · "))}</div>`}`,
       ) +
-      copyblock("First message", r.first) +
-      copyblock("Follow-up after a reply check", r.second) +
-      copyblock("Call opener", r.call) +
-      editor(r.id, r.version),
+      copyblock("First message", message.first) +
+      copyblock("Follow-up after a reply check", message.second) +
+      copyblock("Call opener", message.call) +
+      editor(message.id, message.version),
   );
 }
-function asset(a) {
-  const media = d.media?.find((x) => x.id === a.id && x.version === a.version);
+function asset(concept) {
+  const media = report.media?.find(
+    (x) => x.id === concept.id && x.version === concept.version,
+  );
   dialog(
-    `<span class="eyebrow">${format.safe(a.audience)} · ${format.safe(a.campaign)}</span><h2>${format.safe(a.headline)}</h2>
- ${media ? `<video controls playsinline preload="none" poster="${format.safe(a.id)}.png" src="${format.safe(a.id)}.mp4"></video>` : ""}` +
+    `<span class="eyebrow">${format.safe(concept.audience)} · ${format.safe(concept.campaign)}</span><h2>${format.safe(concept.headline)}</h2>
+ ${media ? `<video controls playsinline preload="none" poster="${format.safe(concept.id)}.png" src="${format.safe(concept.id)}.mp4"></video>` : ""}` +
       format.box(
         "Timed script",
-        a.script
+        concept.script
           .map(
             (s) =>
               `<div class="event">${format.chip(s.at + " s")} ${format.safe(s.line)}</div>`,
           )
           .join("") +
-          format.sub("Illustrative workflow · " + a.steps.join(" → ")),
+          format.sub("Illustrative workflow · " + concept.steps.join(" → ")),
       ) +
-      copyblock("Organic post", a.post) +
+      copyblock("Organic post", concept.post) +
       format.box(
         "Campaign destinations",
-        Object.entries(a.urls)
+        Object.entries(concept.urls)
           .map(
             ([k, v]) =>
               `<div class="event">${format.url(v, k)}${format.sub(v)}</div>`,
@@ -47,7 +49,7 @@ function asset(a) {
           .join(""),
         "Publisher, account, targeting, dates and budget require separate review.",
       ) +
-      editor(a.id, a.reviewVersion),
+      editor(concept.id, concept.reviewVersion),
   );
 }
 

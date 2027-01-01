@@ -27,7 +27,7 @@ export function decisions(
   );
   const proposed = validate(
     z.array(decision).max(500),
-    batch ?? [],
+    batch === undefined ? [] : batch,
     "Review decisions",
   );
   const ids = new Set<string>();

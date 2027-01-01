@@ -1,0 +1,58 @@
+.row,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.between {
+  justify-content: space-between;
+}
+.controls {
+  margin: 18px 0;
+}
+.controls input {
+  flex: 1;
+  min-width: min(100%, 230px);
+}
+.grid,
+.stats,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+  margin-block: 16px;
+}
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+  margin-block: 24px;
+}
+.columns {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+.columns > * {
+  min-width: 0;
+}
+.card,
+.stat,
+.box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.card > * {
+  margin: 0;
+}
+.card button:last-child {
+  margin-top: auto;
+}

@@ -22,9 +22,10 @@ const views = {
 };
 const nav = (tab) => {
   ui.current = tab;
-  document.querySelectorAll("nav button").forEach((b) => {
-    if (b.dataset.id === tab) b.setAttribute("aria-current", "page");
-    else b.removeAttribute("aria-current");
+  document.querySelectorAll("nav button").forEach((control) => {
+    if (control.dataset.id === tab)
+      control.setAttribute("aria-current", "page");
+    else control.removeAttribute("aria-current");
   });
   $("main").innerHTML = views[tab]();
   if (tab === "Accounts") search();

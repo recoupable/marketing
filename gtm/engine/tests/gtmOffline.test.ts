@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import { Script } from "node:vm";
 import { offlineScript } from "../lib/gtm/offlineScript.ts";
 import assert from "node:assert/strict";
@@ -35,6 +36,16 @@ test("fresh, offline demo runs the whole lifecycle deterministically and keeps i
   assert.doesNotMatch(a.stdout, /Orchard|June|@|\.example/);
   const first = readFileSync(d.file("workbench.html"), "utf8");
   const data = JSON.parse(readFileSync(d.file("brief.json"), "utf8"));
+  const files = JSON.parse(readFileSync(d.file("status.json"), "utf8")).files;
+  assert.ok(files["brief.json"] && files["workbench.html"]);
+  for (const [name, digest] of Object.entries(files))
+    assert.equal(
+      createHash("sha256")
+        .update(readFileSync(d.file(name)))
+        .digest("hex"),
+      digest,
+      name,
+    );
   assert.equal(data.counts.domains, 2);
   assert.equal(data.media.length, 0);
   assert.equal(data.funnel.campaigns[0].qualified, 1);
@@ -42,6 +53,11 @@ test("fresh, offline demo runs the whole lifecycle deterministically and keeps i
   assert.equal(data.signed.totals[0].mrr, 125000);
   assert.equal(data.signed.totals[0].arr, 1500000);
   assert.equal(data.funnel.campaigns[0].mrr, 125000);
+  assert.equal(data.funnel.campaigns[0].arr, 1500000);
+  assert.match(
+    readFileSync(d.file("campaign-results.csv"), "utf8"),
+    /annualized_arr_minor/,
+  );
   assert.equal(data.funnel.campaigns[0].roas, 5);
   assert.equal(data.funnel.events, 10);
   assert.equal(
@@ -157,6 +173,11 @@ test("CSV keeps labels safe and invalid websites cannot become company identitie
     "linkedin.com",
     "https://example.org@fake.example",
     "javascript:foo",
+    "foo_bar.com",
+    "foo..example.com",
+    "-hold.example",
+    "test-.example",
+    "bad." + "a".repeat(64) + ".com",
     "localhost",
     "gmail.com",
     "example.com:222",
@@ -172,6 +193,13 @@ test("held relationship rows never return as unrestricted contacts", () => {
     "name,company,role_signal,company_website,linkedin_profile,relationship_route,role_evidence_date,evidence_depth\nK Lee,Co,Founder,co.example,https://linkedin.com/in/klee,Existing client,2026-11-01,manual";
   const data = research(false, input);
   assert.equal(data.unresolved.length, 1);
+  const active = research(
+    false,
+    input
+      .replace("Existing client", "Direct candidate")
+      .replace("https:", "HTTPS:"),
+  );
+  assert.equal(active.contacts[0].profile, "https://linkedin.com/in/klee");
   assert.equal(data.accounts[0].status, "hold");
   assert.equal(data.contacts.length, 0);
 });

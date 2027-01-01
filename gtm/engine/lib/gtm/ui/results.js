@@ -1,15 +1,15 @@
 import { serviceGoal } from "./serviceGoal.js";
-import { d, asOf } from "./state.js";
+import { report, asOf } from "./state.js";
 import { websiteResults } from "./website.js";
 import { campaignResults } from "./campaigns.js";
 import { cashResults } from "./receipts.js";
 import * as format from "./format.js";
 function results() {
   return (
-    signedServices(d.signed.goal) +
-    websiteResults(d.inbox.web) +
-    campaignResults(d.funnel) +
-    cashResults(d.funnel)
+    signedServices(report.signed.goal) +
+    websiteResults(report.inbox.web) +
+    campaignResults(report.funnel) +
+    cashResults(report.funnel)
   );
 }
 function signedServices(g) {
@@ -23,25 +23,25 @@ function signedServices(g) {
     serviceGoal(g) +
     format.box(
       "Recurring fees",
-      d.signed.totals
+      report.signed.totals
         .map(
-          (t) =>
-            `<p>${format.fee(t.last, t.currency)} on ${format.safe(t.previous)} → ${format.fee(t.mrr, t.currency)} on ${format.safe(asOf)}. ${format.fee(t.uncredited, t.currency)} has no verified acquisition source.</p>` +
+          (total) =>
+            `<p>${format.fee(total.last, total.currency)} on ${format.safe(total.previous)} → ${format.fee(total.mrr, total.currency)} on ${format.safe(asOf)}. ${format.fee(total.uncredited, total.currency)} has no verified acquisition source.</p>` +
             format.table(
               ["Account", "Change", "Prior MRR", "Current MRR", "Difference"],
-              t.changes.map((x) => [
+              total.changes.map((x) => [
                 format.safe(x.company),
                 format.safe(x.type),
-                format.fee(x.before, t.currency),
-                format.fee(x.after, t.currency),
-                format.fee(x.delta, t.currency),
+                format.fee(x.before, total.currency),
+                format.fee(x.after, total.currency),
+                format.fee(x.delta, total.currency),
               ]),
               "No movements between these dates.",
             ),
         )
         .join("") +
         format.sub(
-          d.signed.missing + " reviewed wins without agreement records.",
+          report.signed.missing + " reviewed wins without agreement records.",
         ),
       "The annualized rate is a projection. It does not establish a guaranteed term or cash receipt.",
     ) +
@@ -49,27 +49,30 @@ function signedServices(g) {
       "Agreement register",
       format.table(
         ["Account", "Service", "Term", "Fee", "Evidence"],
-        d.signed.ledger.map((r) => [
-          format.url(r.link, r.company) + format.sub(r.source),
-          format.safe(r.line) + format.sub(r.kind),
-          format.safe(r.starts) +
-            format.sub(r.ends || "Ongoing") +
+        report.signed.ledger.map((agreement) => [
+          format.url(agreement.link, agreement.company) +
+            format.sub(agreement.source),
+          format.safe(agreement.line) + format.sub(agreement.kind),
+          format.safe(agreement.starts) +
+            format.sub(agreement.ends || "Ongoing") +
             format.chip(
-              r.active ? "Active" : "Outside period",
-              r.active ? "ok" : "",
+              agreement.active ? "Active" : "Outside period",
+              agreement.active ? "ok" : "",
             ),
-          format.fee(r.amount, r.currency) +
+          format.fee(agreement.amount, agreement.currency) +
             format.sub(
-              r.kind === "retainer" ? "Monthly rate" : "Entire project",
+              agreement.kind === "retainer" ? "Monthly rate" : "Entire project",
             ) +
-            (r.conditional
+            (agreement.conditional
               ? format.sub(
-                  format.fee(r.conditional, r.currency) + " conditional",
+                  format.fee(agreement.conditional, agreement.currency) +
+                    " conditional",
                 )
               : ""),
-          format.safe(r.terms) +
+          format.safe(agreement.terms) +
             format.sub(
-              (r.reviewDue ? "Review overdue · " : "Checked ") + r.checked,
+              (agreement.reviewDue ? "Review overdue · " : "Checked ") +
+                agreement.checked,
             ),
         ]),
         "No executed agreements loaded.",

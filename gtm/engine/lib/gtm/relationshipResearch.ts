@@ -53,7 +53,9 @@ export function addRelationships(
     }
     const direct = /direct candidate|primary candidate/i.test(route);
     const referral = /referral|secondary/i.test(route);
-    const source = profile.startsWith("http") ? profile : "https://" + profile;
+    const source = new URL(
+      /^https?:\/\//i.test(profile) ? profile : "https://" + profile,
+    ).href;
     accounts.push(
       validate(
         accountSchema,

@@ -4,3 +4,4 @@ exports/
 .env*
 !.env.example
 runs/
+__pycache__/

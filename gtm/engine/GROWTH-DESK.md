@@ -2,6 +2,9 @@
 
 The operator starts with a buyer's request, checks the evidence, and picks a service that fits it. The working audience is music rightsholders and music funds worldwide. The primary result is signed services work. Keep software, API usage and personal audiences separate.
 
+
+[Prepare creative, report signed work and review an operation](GROWTH-OPERATIONS.md) after the first build.
+
 ## Try the whole path offline
 
 Use Node 24 or later and pnpm from the marketing checkout. Use a new directory for each demo. The executable needs the parent repository for site configuration, research and brand assets.
@@ -69,7 +72,7 @@ Use the installed [Graphed TAM Map](https://www.graphed.com/skills/tam-map) appl
 env -u DATABASE_URL GTM_TAM_APP="$HOME/private/tam-map" pnpm gtm project --dir runs/work
 ```
 
-This creates a fresh local PGlite directory with the two target segments, company-level fit and selected public signal records. It excludes held and suppressed accounts. Owner review and outbound permission remain separate. The adapter reads back the account list, an account detail, signals, contacts, jobs and spend and writes `graphed-local.json`. Zero contacts, jobs and credits are required. This is a separate snapshot. Keep the prior directory until the new one verifies. The command does not deploy a hosted service.
+This creates a fresh local PGlite directory with the two target segments, company-level fit and selected public signal records. It excludes held and suppressed accounts. Owner review and outbound permission remain separate. Public signal points determine heat and priority within the map. Its order can differ from the private desk, which also considers replies and inquiries. The adapter verifies each account, rank and score, a detail from each page, signals, contacts, jobs and spend and writes `graphed-local.json`. Zero contacts, jobs and credits are required. Open `graphed-map.html` for company search, evidence filters, group selection, and links back to the private desk. The company map has its own file digest in `graphed-local.json`. This is a separate snapshot. Keep the prior directory until the new one verifies. The command does not deploy a hosted service.
 
 ## Build the account and sales records
 
@@ -83,59 +86,6 @@ This creates a fresh local PGlite directory with the two target segments, compan
 - [Offers](lib/gtm/offers.ts) pair observed events with a question, test, example and scope. For custom copy, `edits` selects one current buyer per domain and binds `source` and `at` to the evidence. A changed or expired source requires another check. Separate a customer request from a hypothesis about their operations.
 - `reviews.json` holds local inquiry classifications keyed by note, with date, rationale, optional draft reply and confirmed music market. Compare the exact submission ID to a unique CRM note. Confirm the original message and record owner. Only reviewed new services, setup or build requests are eligible for admission. With website metrics loaded, admission or a task based on an inquiry also requires exactly one event and one CRM note sharing the same submission ID. An older inquiry outside the observation window stays available for human review. Existing agency entries and open deals can have independent tasks. Resolve direct or related open tasks before adding a new one.
 - `focus.json` records the [reviewed sales context](lib/gtm/market.ts) for each music deal, including company ID, stage, interest, evidence, suggested service and next step. Recheck a changed stage or a review older than 30 days. Resolve ownership across both workspaces before proposing tasks. The private `attention.csv` includes the follow-up queue.
-
-## Render and review creative
-
-`creative.json` and `campaigns.csv` carry the monthly campaign ID, individual creative ID, audience, script and tagged URLs for Meta, LinkedIn, Google and organic traffic. Locally rendered videos are silent, 1080 × 1920 and 15 seconds. The renderer uses the repository's brand files, Python 3, Pillow, FontTools, Brotli, `rsvg-convert`, `ffmpeg` and `ffprobe`. Use `--only transfer` for a single concept. A new campaign month, script or destination changes the creative version.
-
-```sh
-python3 scripts/render.py --dir runs/work
-pnpm gtm build --dir runs/work
-pnpm gtm review --dir runs/work --file /private/path/to/reviews-download.json
-```
-
-Studio shows the scripts, drafts, covers and verified local media. Render the cover and video together. The review identifies both files by digest. The twelve `example-*.html` files are printable fictional examples. Review the exact version and use **Save reviews** to download decisions before closing the page. Import that file with `review`. The CLI rejects superseded and conflicting decisions. News acceptance requires the verified fact in the note. The review history in `decisions.json` is distinct from inquiry classification. Editorial acceptance never initiates delivery.
-
-## Measure signed results
-
-- Use [agreement records](lib/gtm/revenue.ts) in `agreements.json`. Set `id`, `deal`, `line`, `kind`, `signed`, `starts`, optional inclusive `ends`, `amount`, `currency`, `source`, `terms` and `checked`. Use a reviewed won music deal and integer minor currency units. Close a prior line before starting its replacement. Record the monthly rate for a retainer and total scope for a fixed or one-time project. A conditional amount is part of that total.
-- MRR sums active signed retainers by currency. ARR is twelve times MRR. Both are rates. Report new project fees separately even if invoiced monthly. Never add scope, CRM deal value and cash together. Review the line items, date boundaries, changes, evidence gaps and any missing wins. Omit `goal` to leave targets unset. Optional `goal` contains `currency`, `mrr` in minor units and `by`. When configured, the gap applies recorded starts and ends, assuming open terms continue.
-- [Journey links](lib/gtm/journeys.ts) in `journeys.json` require an exact `note`, `journey`, `funnel`, `reviewedOn` and `evidence`. A closed `deal` needs a verified `decisionAt` to emit an outcome. First and latest visit tags become a primary source and possible assist. Use `input.events` for independently supported touchpoints and outcomes. A qualified record needs a buyer role, problem, service and next step.
-- [Stripe links](lib/gtm/stripe.ts) use `charge`, `deal`, `journey` and `product`. Count a charge once, after a matching win. Deduct only linked, successful refunds. Keep services, software, API receipts and currencies separate. Historical payments without a campaign remain uncredited.
-- [Campaign reporting](lib/gtm/attribution.ts) uses matching source, creative and reporting window. Inspect response coverage, stage progression, receipts and margin before increasing spend. The pause and rotation suggestions use explicit heuristics. They never operate an ad. Missing attribution stays unknown. Use `revenue.csv` for summarized minor units and `brief.json` for underlying evidence.
-
-## Prepare one operation
-
-Start from the [strict request schemas](lib/gtm/operations.ts). Put one JSON request in the private directory. Use only its base filename. For example, this local-only company export request still requires review.
-
-```json
-{"action":"export","actor":"Example operator","reason":"Review the selected company audience","audience":"company-list"}
-```
-
-```sh
-pnpm gtm plan --dir runs/work --file request.json
-```
-
-Read `preview.json` privately. Check the actual recipient or list, sender, exact text, media, destination, account, money limit, timing and blockers. A changed field requires a new preview. The request file does not store credentials. The provider actions below require independent authorization.
-
-| Operation | Controls and evidence |
-|---|---|
-| `task` / `admit` | Confirm record ID, assigned workspace member, stage, pending tasks and existing membership. Supply the corresponding team or sales write token. Recheck the write identity. |
-| `enrich` | One A/B account and one verified buyer or champion. GetLeads is limited to one item. Review the returned professional address and company independently before entering it. |
-| `email` | A reviewed draft, permission, verified address, approved sender, postal address, working opt-out link and an inbox check within the previous hour. Second touch requires the same version at least five days after the first. A response or later sales stage stops the sequence. |
-| `post` | Pin the LinkedIn company identity and review the exact caption. Choose a PostBridge draft or publication explicitly. A provider acknowledgement is distinct from a public URL. |
-| `export` | Company names and websites for LinkedIn or SHA-256 work-address files for the specific matching destination. Check platform templates, eligibility, privacy terms and actual match volume before use. The operator handles Google and LinkedIn uploads separately. |
-| `meta-match` | Use one verified, dedicated empty customer audience. Review the exact matched list, account, purpose and terms. Never append to a prior upload after withdrawals. |
-| `meta-video` / `meta-poster` / `meta-creative` / `meta-ad` | Stage in order using reviewed media and prior accepted IDs. New ads start paused. Use an independently approved existing campaign, page and ad set. |
-| `meta-launch` / `meta-pause` | Inspect the placement with `pnpm gtm inspect --dir runs/work --file request.json`. Review the exact target hash, exclusive uploaded audience, expansion settings, creative, currency, lifetime cap and end date. Launch is separate from staging. Pause does not depend on current CRM availability. |
-
-Only after a human authorizes that specific preview can the operator supply `--apply --approve <preview-version>` to the same plan command with the relevant write credential. All live execution except a pause rereads both CRMs. Provider responses are checked and the operation is recorded privately. These controls supplement provider permissions and operator judgment.
-
-## Recover without duplicate sends or charges
-
-A successful build ends with `status.json` marked complete. If a read or build fails, inspect source freshness and rerun the smallest relevant read. An incomplete build needs a clean rebuild. If a process died holding `operation.lock`, confirm that process has ended before removing its lock.
-
-The builder keeps `operation-<version>.json` and a write-ahead entry in `operations.json`. A timeout, crash or ambiguous receipt requires checking the destination first. Do not replay a started, uncertain or already accepted action. Record the verified provider result privately. Only use `confirmed_no_effect` after confirming there was no external effect and preserving the original evidence. Review again before another attempt. A provider acknowledgement alone cannot prove the prospect received a message or signed an agreement.
 
 ## Verification boundary
 

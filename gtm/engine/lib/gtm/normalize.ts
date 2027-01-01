@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { parse } from "csv-parse/sync";
 import { z } from "zod";
+import { host as hostname } from "./schemas/common.ts";
 
 export const hash = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -20,8 +21,7 @@ export function domain(value: string | null | undefined): string | undefined {
       .replace(/\.$/, "");
     if (
       !/^https?:$/.test(u.protocol) ||
-      !h.includes(".") ||
-      !/[a-z]{2,}$/.test(h) ||
+      !hostname.safeParse(h).success ||
       u.port ||
       /^(linkedin\.com|instagram\.com|facebook\.com|linktr\.ee|x\.com|gmail\.com|hotmail\.com|outlook\.com|yahoo\.com|icloud\.com)$/.test(
         h,

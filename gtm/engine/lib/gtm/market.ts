@@ -3,25 +3,8 @@ import { fresh, validate } from "./normalize.ts";
 import type { Crm } from "./attio.ts";
 import type { Ranked } from "./mapAccounts.ts";
 import type { pipeline } from "./pipeline.ts";
-
-const segment = z.enum(["rightsholders", "funds"]);
-const review = z.strictObject({
-  deal: z.string().min(1),
-  company: z.string().min(1),
-  segment,
-  stage: z.string().min(1),
-  checked: z.iso.date(),
-  evidence: z.string().trim().min(8).max(700),
-  offer: z.string().trim().min(4).max(300),
-  next: z.string().trim().min(4).max(700),
-  interest: z
-    .enum(["requested_fees", "asked_for_work", "evaluate", "requalify"])
-    .default("requalify"),
-  rationale: z.string().trim().min(4).max(700),
-  draft: z.string().max(1400).optional(),
-});
-export type DealReview = z.output<typeof review>;
-
+import { review } from "./schemas/deal.ts";
+export type { DealReview } from "./schemas/deal.ts";
 // Never infer a buying role from a job title, sector keyword, email provider or brand name.
 // Retain every record upstream for exclusions. Project only reviewed opportunities and music accounts.
 export function market(

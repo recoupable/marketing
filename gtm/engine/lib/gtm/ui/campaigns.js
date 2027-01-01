@@ -9,7 +9,7 @@ import {
   fee,
   chip,
 } from "./format.js";
-function campaignResults(r) {
+function campaignResults(funnel) {
   return box(
     "Creative decisions",
     table(
@@ -20,30 +20,51 @@ function campaignResults(r) {
         "Impressions",
         "CTR",
         "Frequency",
+        "Held meetings",
         "Qualified",
+        "Cost per qualified",
+        "Proposals",
         "Won",
         "Active MRR",
+        "Annualized ARR",
         "Fixed fees",
         "Net cash",
+        "Services cash / spend",
         "Review",
       ],
-      r.campaigns.map((c) => [
-        safe(c.creative) + sub(c.channel + " / " + c.campaign),
-        safe(c.from) + sub(c.to),
-        cash(c.spend, c.currency, 100),
-        num(c.impressions),
-        percent(c.ctr),
-        c.frequency?.toFixed(2) ?? "Unknown",
-        num(c.qualified),
-        num(c.won),
-        fee(c.mrr, c.currency),
-        fee(c.projects, c.currency),
-        cash(c.net, c.currency, 100),
-        chip(c.decision, c.complete ? "" : "warn") + sub(c.source),
+      funnel.campaigns.map((campaign) => [
+        safe(campaign.creative) +
+          sub(campaign.channel + " / " + campaign.campaign),
+        safe(campaign.from) + sub(campaign.to),
+        cash(campaign.spend, campaign.currency, 100),
+        num(campaign.impressions),
+        percent(campaign.ctr),
+        campaign.frequency?.toFixed(2) ?? "Unknown",
+        num(campaign.held),
+        num(campaign.qualified),
+        cash(campaign.costPerQualified, campaign.currency, 100),
+        num(campaign.proposals),
+        num(campaign.won),
+        fee(campaign.mrr, campaign.currency),
+        fee(campaign.arr, campaign.currency),
+        fee(campaign.projects, campaign.currency),
+        cash(campaign.net, campaign.currency, 100) +
+          (campaign.net === null
+            ? campaign.cashByProduct
+                .map((row) =>
+                  sub(row.product + " · " + cash(row.net, row.currency, 100)),
+                )
+                .join("")
+            : ""),
+        campaign.roas === null
+          ? "Unknown"
+          : num(Number(campaign.roas.toFixed(2))) + "×",
+        chip(campaign.decision, campaign.tracked ? "" : "warn") +
+          sub(campaign.source),
       ]),
       "No verified spend imported.",
     ),
-    "Incomplete tracking keeps downstream outcomes unknown. Review recommendations never change ad delivery.",
+    "Incomplete tracking leaves counts and returns unknown. The cash ratio uses linked service payments after refunds. Mixed products and currencies stay separate. Suggestions never change delivery.",
   );
 }
 

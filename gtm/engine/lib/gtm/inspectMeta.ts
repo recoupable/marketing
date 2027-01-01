@@ -1,33 +1,7 @@
 import { z } from "zod";
 import { validate, hash } from "./normalize.ts";
 import type { Request } from "./operations.ts";
-
-const id = z.string().regex(/^\d+$/);
-const common = z.object({ id, account_id: id });
-const targeting = z.looseObject({
-  custom_audiences: z.array(z.looseObject({ id })).optional(),
-  targeting_automation: z
-    .looseObject({ advantage_audience: z.number() })
-    .optional(),
-});
-const set = common.extend({
-  targeting,
-  end_time: z.string().optional(),
-  lifetime_budget: id.optional(),
-  daily_budget: id.optional(),
-  campaign_id: id,
-  status: z.string(),
-});
-const audience = common.extend({
-  subtype: z.string(),
-  operation_status: z.object({ code: z.number() }).optional(),
-});
-const ad = common.extend({
-  adset_id: id,
-  creative: z.object({ id }),
-  status: z.string(),
-});
-
+import { id, set, audience, ad } from "./schemas/placement.ts";
 export async function inspectMeta(
   req: Extract<Request, { account: string; version: string }>,
   token: string,

@@ -42,13 +42,33 @@ export function chooseOffer(a: Ranked): Offer | undefined {
   if (s.kind === "acquisition") return "handoff";
   if (/remix|unauthorized sampl/.test(text)) return "remix";
   if (/commercial music library/.test(text)) return "library";
-  if (/licens|clearance|sync /.test(text)) return "clearance";
+  if (/licens|clearance|\bsync\b/.test(text)) return "clearance";
   if (/writer|songwriter|publishing.*sign/.test(text)) return "intake";
+  if (
+    a.segment === "funds" &&
+    /portfolio (?:operations|review|reporting)|across (?:its |the )?portfolio/.test(
+      text,
+    )
+  )
+    return "rollout";
+  if (
+    /\b(?:inflow|statement|receipt|payment)s?\b.*\b(?:lag|timing|late|delay)/.test(
+      text,
+    )
+  )
+    return "timing";
   if (
     /reporting|accounting|royalt(y|ies) (manager|statement|analyst)/.test(text)
   )
     return "totals";
   if (/distribution|partner delivery|partner usage/.test(text)) return "usage";
+  if (
+    a.segment === "rightsholders" &&
+    /\b(?:partnerships?|partnered|partners|partnering|joint venture)\b/.test(
+      text,
+    )
+  )
+    return "partnership";
   if (a.segment === "funds" && ["funding", "mandate"].includes(s.kind))
     return "spike";
   if (/new catalog|catalog transfer/.test(text)) return "aliases";

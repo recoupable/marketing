@@ -1,39 +1,39 @@
 import { box, table, safe, cash, fee, sub } from "./format.js";
-import { d } from "./state.js";
-function cashResults(r) {
+import { report } from "./state.js";
+function cashResults(funnel) {
   return (
     box(
       "Collected and refunded",
       table(
         ["Product", "Currency", "Collected", "Refunded", "Net"],
-        r.net.map((m) => [
-          safe(m.product),
-          safe(m.currency),
-          cash(m.collected, m.currency, 100),
-          cash(m.refunded, m.currency, 100),
-          cash(m.net, m.currency, 100),
+        funnel.net.map((amount) => [
+          safe(amount.product),
+          safe(amount.currency),
+          cash(amount.collected, amount.currency, 100),
+          cash(amount.refunded, amount.currency, 100),
+          cash(amount.net, amount.currency, 100),
         ]),
         "No verified receipt linked to a win. Cash return is unknown.",
       ),
-      r.events +
+      funnel.events +
         " linked events · " +
-        r.uniqueWon +
+        funnel.uniqueWon +
         " distinct wins · " +
-        r.exceptions.length +
+        funnel.exceptions.length +
         " events needing reconciliation",
     ) +
     box(
       "Payment detail",
       table(
         ["Date", "Product", "Kind", "Amount", "Campaign evidence"],
-        r.paths.flatMap((p) =>
+        funnel.paths.flatMap((p) =>
           p.events
-            .filter((e) => ["payment", "refund"].includes(e.kind))
-            .map((e) => [
-              safe(e.at.slice(0, 10)),
-              safe(e.product),
-              safe(e.kind),
-              fee(e.amount, e.currency),
+            .filter((receipt) => ["payment", "refund"].includes(receipt.kind))
+            .map((receipt) => [
+              safe(receipt.at.slice(0, 10)),
+              safe(receipt.product),
+              safe(receipt.kind),
+              fee(receipt.amount, receipt.currency),
               safe(p.first?.campaign || "Unattributed"),
             ]),
         ),
@@ -45,25 +45,29 @@ function cashResults(r) {
       "Journey ledger",
       table(
         ["Journey", "First evidence", "Assists", "Stages"],
-        r.paths.map((j) => [
-          safe(j.id),
-          safe(j.first?.creative || "Unknown") + sub(j.first?.basis),
-          safe(j.assists.map((a) => a.creative).join(", ")),
-          safe(j.stages.join(" → ")),
+        funnel.paths.map((journey) => [
+          safe(journey.id),
+          safe(journey.first?.creative || "Unknown") +
+            sub(journey.first?.basis),
+          safe(journey.assists.map((a) => a.creative).join(", ")),
+          safe(journey.stages.join(" → ")),
         ]),
         "No linked sales journeys imported.",
-      ) + r.exceptions.map((e) => sub(e.id + " · " + e.reason)).join(""),
+      ) +
+        funnel.exceptions
+          .map((receipt) => sub(receipt.id + " · " + receipt.reason))
+          .join(""),
     ) +
     box(
       "Historical funnel register",
       table(
         ["Funnel", "Owner", "Primary outcome", "Next step", "Review"],
-        d.portfolio.map((f) => [
-          safe(f.id + " · " + f.name) + sub(f.state),
-          safe(f.owner),
-          safe(f.measure),
-          safe(f.next),
-          safe(f.review) + sub(f.verified),
+        report.portfolio.map((stream) => [
+          safe(stream.id + " · " + stream.name) + sub(stream.state),
+          safe(stream.owner),
+          safe(stream.measure),
+          safe(stream.next),
+          safe(stream.review) + sub(stream.verified),
         ]),
         "No private funnel register loaded.",
       ),

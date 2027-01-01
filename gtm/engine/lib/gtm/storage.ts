@@ -13,6 +13,9 @@ import { randomUUID } from "node:crypto";
 import { basename, join } from "node:path";
 import { privateRoot } from "./privateRoot.ts";
 
+export const serialized = (val: unknown) =>
+  typeof val === "string" ? val : JSON.stringify(val, null, 2) + "\n";
+
 // Restrict state to ignored/private directories. No paid operation can use a browser-controlled path.
 export function storage(path: string) {
   const root = privateRoot(path);
@@ -28,11 +31,7 @@ export function storage(path: string) {
     const p = file(name),
       temp = join(root, "." + randomUUID());
     try {
-      writeFileSync(
-        temp,
-        typeof val === "string" ? val : JSON.stringify(val, null, 2) + "\n",
-        { flag: "wx", mode: 0o600 },
-      );
+      writeFileSync(temp, serialized(val), { flag: "wx", mode: 0o600 });
       renameSync(temp, p);
       chmodSync(p, 0o600);
     } finally {

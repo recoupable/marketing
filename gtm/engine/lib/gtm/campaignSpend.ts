@@ -32,10 +32,12 @@ export function campaignSpend(
     const count = (k: Event["kind"]) =>
       cohort.filter((j) => j.stages.includes(k)).length;
     const money = totals(cohort.flatMap((j) => j.events));
-    const local = money.filter((m) => m.currency === p.currency);
+    // Mixed products or currencies cannot be represented by a single services return.
     const net =
-      local.length && money.length === local.length
-        ? local.reduce((n, m) => n + m.net, 0)
+      money.length === 1 &&
+      money[0].currency === p.currency &&
+      money[0].product === "services"
+        ? money[0].net
         : null;
     const qualified = count("qualified"),
       frequency = p.reach ? p.impressions / p.reach : null;
@@ -63,6 +65,12 @@ export function campaignSpend(
                 : "Review sales outcomes";
     return {
       ...p,
+      cashByProduct: money,
+      tracked: coverage,
+      held: coverage ? count("held") : null,
+      proposals: coverage ? count("proposal") : null,
+      costPerQualified:
+        coverage && qualified ? Math.round(p.spend / qualified) : null,
       qualified: coverage ? qualified : null,
       opportunities: coverage ? count("opportunity") : null,
       won: coverage ? count("won") : null,

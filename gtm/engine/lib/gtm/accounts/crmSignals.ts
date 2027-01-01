@@ -37,7 +37,11 @@ export function crmSignals(s: Crm, index: AccountIndex) {
   );
   const people = new Map<string, Crm["people"]>();
   for (const p of s.people) {
+    const invalidActivity =
+      !!p.last &&
+      (!Number.isFinite(Date.parse(p.last)) || p.last.slice(0, 10) > asOf);
     const suppressed =
+      invalidActivity ||
       p.emails.some((e) => blocked.has(e)) ||
       p.unsubscribed ||
       stop.test([p.relation, p.stage, p.review].join(" ")) ||
@@ -56,6 +60,7 @@ export function crmSignals(s: Crm, index: AccountIndex) {
           customers.has(p.id) ||
           warm.has(p.id) ||
           agency.has(p.id) ||
+          invalidActivity ||
           fresh(asOf, p.last, 30)
         ) {
           const host = e.split("@")[1];
