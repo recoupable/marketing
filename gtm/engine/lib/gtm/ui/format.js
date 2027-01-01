@@ -14,10 +14,28 @@ const cash = (amount, currency, unit = 1) => {
 const fee = (n, c) => cash(n, c, 100).replace(/\.00$/, "");
 const rates = () =>
   report.signed.totals
-    .map(
-      (r) =>
-        `<div class="stats rates">${stat("Services MRR", fee(r.mrr, r.currency), r.clients + " active retainer" + (r.clients === 1 ? "" : "s"), "Results", true)}${stat("Services ARR", fee(r.arr, r.currency), "12 × current MRR", "Results")}${stat("Change in MRR", fee(r.netChange, r.currency), "Since " + r.previous, "Results")}${stat("Projects signed", fee(r.projectFees, r.currency), "Month to date · recorded fees", "Results")}</div>`,
-    )
+    .map((r) => {
+      const amount = (n) => fee(n, r.currency);
+      const clients =
+        r.clients + " active retainer" + (r.clients === 1 ? "" : "s");
+      const cards = [
+        stat("Services MRR", amount(r.mrr), clients, "Results", true),
+        stat("Services ARR", amount(r.arr), "12 × current MRR", "Results"),
+        stat(
+          "Change in MRR",
+          amount(r.netChange),
+          "Since " + r.previous,
+          "Results",
+        ),
+        stat(
+          "Projects signed",
+          amount(r.projectFees),
+          "Month to date · recorded fees",
+          "Results",
+        ),
+      ];
+      return '<div class="stats rates">' + cards.join("") + "</div>";
+    })
     .join("") ||
   '<p class="warnbox">Signed fees are unknown. Load executed agreements for reviewed wins to calculate MRR and ARR.</p>';
 const chip = (txt, mode = "") =>

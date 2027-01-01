@@ -1,10 +1,11 @@
 import type { Input } from "../schema.ts";
 import type { Research } from "../research.ts";
+import { profileKey } from "../linkedinProfile.ts";
 import { key } from "../normalize.ts";
 export const stop =
   /client|customer|irrelevant|do not|do.?not.?contact|unsubscribe|identity review|closed|lost|active engagement|paying|product.user|disqualified/i;
 export const buying = ["funds", "rightsholders"];
-export const profileUrl = (s: string) => s.toLowerCase().replace(/\/+$/, "");
+export const profileUrl = profileKey;
 
 export function accountIndex(
   input: Input,

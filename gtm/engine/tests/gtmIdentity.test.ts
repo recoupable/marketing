@@ -60,6 +60,38 @@ test("a name and title cannot carry a verified address to an unlinked buyer", as
   assert.equal(exact[0].reason, "Suppressed");
 });
 
+test("exact CRM person links bind a work address and expose conflicting names", async (t) => {
+  const { src } = await fixture(t);
+  const row = {
+    ...src.input.contacts[0],
+    profile: undefined,
+    provider: "crm" as const,
+    source: "https://app.attio.com/team/person/p1/overview",
+  };
+  const role = { ...row, email: undefined, verifiedOn: undefined };
+  const verified = { ...row, roleVerified: false };
+  const unified = waterfall([role, verified], today, new Set());
+  assert.equal(unified.length, 1);
+  assert.equal(unified[0].workEmail, verified.email);
+  const conflicting = waterfall(
+    [role, { ...row, name: "Different Person" }],
+    today,
+    new Set(),
+  );
+  assert.ok(conflicting.every((r) => r.role === "unknown" && !r.workEmail));
+  assert.equal(
+    waterfall(
+      [
+        role,
+        { ...verified, source: verified.source.replace("/team/", "/sales/") },
+      ],
+      today,
+      new Set(),
+    ).length,
+    2,
+  );
+});
+
 test("in-window inquiries need one exact receipt and one CRM note before task or admission", async (t) => {
   const { src, dir } = await fixture(t);
   const team = src.snapshots[0];
@@ -71,6 +103,7 @@ test("in-window inquiries need one exact receipt and one CRM note before task or
       note: note.id,
       checked: today,
       reason: "Scope and buyer confirmed",
+      reply: "Draft awaiting review",
       disposition: "services",
       market: "funds",
     },
@@ -99,6 +132,11 @@ test("in-window inquiries need one exact receipt and one CRM note before task or
     };
     const b = await brief(dir, src);
     assert.equal(b.inbox.queue[0].actionable, ok);
+    assert.equal(b.inbox.queue[0].needsReview, true);
+    assert.equal(
+      b.inbox.queue[0].reply,
+      ok ? "Draft awaiting review" : undefined,
+    );
     for (const req of [task, admit])
       assert.equal(plan(req, b, src, [], now).blockers.length === 0, ok);
   }

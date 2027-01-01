@@ -26,6 +26,7 @@ function signedServices(g) {
       report.signed.totals
         .map(
           (total) =>
+            `<p>Active fixed projects total ${format.fee(total.activeProjects, total.currency)} in full contract fees, including any conditional amounts.</p>` +
             `<p>${format.fee(total.last, total.currency)} on ${format.safe(total.previous)} → ${format.fee(total.mrr, total.currency)} on ${format.safe(asOf)}. ${format.fee(total.uncredited, total.currency)} has no verified acquisition source.</p>` +
             format.table(
               ["Account", "Change", "Prior MRR", "Current MRR", "Difference"],

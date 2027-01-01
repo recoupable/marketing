@@ -17,10 +17,11 @@ def main():
     parser.add_argument("--only",choices=CASES)
     args = parser.parse_args()
     os.umask(0o077)
-    if args.dir.absolute() != args.dir.resolve():
+    path = args.dir.absolute()
+    if any(p.is_symlink() for p in (path, *path.parents)) or Path(os.path.abspath(path)) != path.resolve():
         raise ValueError("Use a private path without symlinks")
     directory = args.dir.resolve()
-    if directory.stat().st_mode & 0o077 or (directory/"creative.json").is_symlink():
+    if (directory.stat().st_mode & 0o777) != 0o700 or (directory/"creative.json").is_symlink():
         raise ValueError("Choose a private, generated GTM directory")
     if not FONT.is_file() or not MONO.is_file():
         raise RuntimeError("Install the marketing root dependencies to provide both brand fonts")

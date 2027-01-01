@@ -26,11 +26,13 @@ export function signedCampaigns(ledger: Ledger, funnel: Attribution) {
     const decision =
       !p.complete || p.won === null
         ? "Check tracking"
-        : evidence
-          ? "Review signed services and margin"
-          : p.won
-            ? "Reconcile signed terms"
-            : p.decision;
+        : evidence && p.net === null
+          ? "Reconcile receipts"
+          : evidence
+            ? "Review signed services and margin"
+            : p.won
+              ? "Reconcile signed terms"
+              : p.decision;
     return {
       ...p,
       mrr,

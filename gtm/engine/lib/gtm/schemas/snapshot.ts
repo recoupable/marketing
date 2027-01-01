@@ -16,6 +16,7 @@ const listEntry = z.object({
 export const snapshot = z.object({
   workspace: text.regex(/^[a-z0-9-]+$/),
   workspaceId: uid,
+  members: z.array(z.uuid()).optional(),
   kind: z.enum(["team", "sales"]),
   lists: z.record(uid, z.array(listEntry)),
   personalExclusions: z.array(text),

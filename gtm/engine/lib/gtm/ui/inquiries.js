@@ -21,11 +21,13 @@ const queueTable = (rows) =>
             ? "Duplicate receipt"
             : r.needsReview && !r.actionable
               ? "Held for a receipt check"
-              : r.seen
-                ? "Website matched"
-                : r.tagged
-                  ? "Tagged"
-                  : "No exact match in window",
+              : !report.inbox.web
+                ? "Website metrics unavailable"
+                : r.seen
+                  ? "Website matched"
+                  : r.tagged
+                    ? "Tagged"
+                    : "No exact match in window",
         ),
       url(r.link, r.name || "CRM note") + sub(r.reason),
       chip(r.disposition.replaceAll("_", " "), r.actionable ? "warn" : "") +
@@ -94,5 +96,4 @@ function inbox() {
     )
   );
 }
-
 export { inbox, queueTable };

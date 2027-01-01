@@ -53,7 +53,7 @@ export function privateRoot(path: string) {
   const root = realpathSync(candidate);
   if (root !== candidate)
     throw Error("Choose a private directory without symlinks");
-  if ((lstatSync(root).mode & 0o077) !== 0)
+  if ((lstatSync(root).mode & 0o777) !== 0o700)
     throw Error("Use a dedicated private directory with mode 0700");
 
   return root;

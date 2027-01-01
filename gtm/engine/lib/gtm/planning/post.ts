@@ -28,7 +28,9 @@ export function planPost(req: Action<"post">, inputs: Planning): Prepared {
   );
   context.concept = asset.id;
   context.username = req.username;
-  context.funnel = "F11";
+  context.funnel = asset.funnel;
+  context.campaign = asset.campaign;
+  context.sourceFunnel = "F11";
   context.platform = "linkedin";
   context.mode = req.mode;
   const destination = postOrigin + "posts";

@@ -164,7 +164,14 @@ test("one accepted first message authorizes no automatic follow-up and a reply s
     kind: "reply",
     id: "answered",
   });
-  assert.ok(plan({ ...r, step: "second" }, b, src, log, now).blockers.length);
+  for (const kind of ["reply", "proposal", "held"] as const) {
+    src.input.events.at(-1)!.kind = kind;
+    assert.ok(
+      plan({ ...r, step: "second" }, b, src, log, now).blockers.some((reason) =>
+        reason.includes("stops this sequence"),
+      ),
+    );
+  }
 });
 test("audience exports use verified company fields or destination-specific hashes and block replay", async (t) => {
   const { dir, b, src } = await fixture(t);
@@ -277,6 +284,14 @@ test("task and list handoff use exact workspace identity, owner and typed CRM re
   const reviewed = await brief(dir, src);
   const add = plan(admission, reviewed, src, [], now);
   assert.equal(add.blockers.length, 0);
+  src.snapshots[0].members = [];
+  assert.ok(
+    plan(admission, reviewed, src, [], now).blockers.some((x) =>
+      x.includes("active member"),
+    ),
+  );
+  assert.equal(plan(r, b, src, [], now).blockers.length, 0);
+  src.snapshots[0].members = [uuid];
   assert.equal(
     add.destination,
     "https://api.attio.com/v2/lists/agency_leads/entries",
@@ -454,6 +469,44 @@ test("Meta staging remains paused, uses reviewed media and requires explicit con
   );
   assert.equal(p.blockers.length, 0);
   assert.doesNotThrow(() => checkPlacement(p, live));
+  const pause = { ...meta, action: "meta-pause", ad: a.ad };
+  const stop = plan(pause, b, src, [], now);
+  assert.throws(() => checkPlacement(stop, live), /currently active/);
+  assert.doesNotThrow(() =>
+    checkPlacement(stop, { ...live, ad: { ...ad, status: "ACTIVE" } }),
+  );
+  const successful = {
+    ...receipt,
+    action: "meta-pause",
+    reference: a.ad,
+    target: stop.target,
+    key: stop.key,
+  };
+  const again = plan(pause, b, src, [successful], now);
+  assert.equal(again.blockers.length, 0);
+  assert.notEqual(again.key, stop.key);
+  assert.notEqual(again.version, stop.version);
+  const unresolved = plan(
+    pause,
+    b,
+    src,
+    [{ ...successful, state: "uncertain" }],
+    now,
+  );
+  assert.ok(unresolved.blockers.some((x) => x.includes("Reconcile all prior")));
+  const previousLaunch = { ...successful, key: p.key, action: "meta-launch" };
+  assert.ok(
+    plan(a, b, src, [previousLaunch], now).blockers.some((x) =>
+      x.includes("confirmed pause"),
+    ),
+  );
+  const relaunch = plan(a, b, src, [previousLaunch, successful], now);
+  assert.notEqual(relaunch.key, p.key);
+  assert.equal(relaunch.context.previousTransition, stop.key);
+  assert.ok(
+    relaunch.blockers.length,
+    "A pause does not replace the original ad and upload approvals",
+  );
   assert.throws(
     () =>
       checkPlacement(p, { ...live, set: { ...set, lifetime_budget: "18000" } }),

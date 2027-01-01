@@ -25,6 +25,10 @@ export function signedLedger(
     const deal = deals.find((d) => d.id === c.deal);
     if (!deal)
       throw Error("An agreement needs a reviewed music deal marked won");
+    if (deal.stale)
+      throw Error(
+        "Refresh focus.json for signed work. Confirm the current won stage and review date within 30 days.",
+      );
     if (
       contracts.some(
         (r) =>

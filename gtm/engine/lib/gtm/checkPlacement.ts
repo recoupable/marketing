@@ -9,6 +9,8 @@ export function checkPlacement(p: Plan, live: Inspection) {
     (audience.subtype !== "CUSTOM" || audience.operation_status?.code !== 200)
   )
     throw Error("Resolve the customer audience type or upload status");
+  if (r.action === "meta-pause" && (!ad || ad.status !== "ACTIVE"))
+    throw Error("Confirm the ad is currently active before pausing");
   if (r.action !== "meta-launch") return;
   if (
     !set ||

@@ -56,7 +56,9 @@ export function csv(records: unknown[][]) {
         r
           .map((value) => {
             const s = String(value ?? "").replaceAll('"', '""');
-            return '"' + (/^\s*[=+@-]|^[\t\r\n]/.test(s) ? "'" : "") + s + '"';
+            const numeric = typeof value === "number" && Number.isFinite(value);
+            const guard = !numeric && /^\s*[=+@-]|^[\t\r\n]/.test(s);
+            return '"' + (guard ? "'" : "") + s + '"';
           })
           .join(","),
       )

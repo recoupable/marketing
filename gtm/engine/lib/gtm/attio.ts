@@ -3,6 +3,7 @@ import { validate } from "./normalize.ts";
 import { attioClient } from "./crm/transport.ts";
 import { readActivity } from "./crm/activity.ts";
 import { readRecords } from "./crm/records.ts";
+import { activeMembers } from "./crm/members.ts";
 import { readLists } from "./crm/lists.ts";
 export async function readAttio(
   workspace: string,
@@ -26,6 +27,10 @@ export async function readAttio(
     "Attio lists",
   ).data.map((x) => x.api_slug);
   const { listRows, excludedPeople } = await readLists(pages, kind, lists);
+  const members = activeMembers(
+    await query("workspace_members"),
+    identity.workspace_id,
+  );
   const { companies, people, allPeople, deals } = await readRecords(
     pages,
     kind,
@@ -35,6 +40,7 @@ export async function readAttio(
   return {
     workspace,
     workspaceId: identity.workspace_id,
+    members,
     kind,
     lists: listRows,
     people,

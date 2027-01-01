@@ -38,7 +38,7 @@ function today() {
  <div>${box("Reasons to investigate", focus.map((company) => `<div class="event">${accountButton(company)}<p>${safe(company.signal.fact)}</p>${chip(company.action)} ${url(company.signal.source, "Source")}</div>`).join("") || sub("No recent signals with a resolved account."), "These events help prioritize research. They do not establish demand.")}</div></div>` +
     box(
       "Before distribution",
-      `<p>${counts.held} accounts need identity or relationship checks. ${counts.checkOwner} more need an account owner review. ${counts.companies} music companies pass the company screen. ${counts.eligible} email drafts pass the sender, address and permission checks.</p><div class="row">${button("Review eligibility", "open", "Audiences")}${button("View data quality", "open", "Sources")}</div>`,
+      `<p>${counts.held} accounts are protected or on hold. ${counts.checkOwner} more need an account owner review. ${counts.companies} music companies pass the company screen. ${counts.eligible} email drafts pass the sender, address and permission checks.</p><div class="row">${button("Review eligibility", "open", "Audiences")}${button("View data quality", "open", "Sources")}</div>`,
     )
   );
 }

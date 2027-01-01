@@ -7,6 +7,8 @@ export function allowed(
   channel: Grant["channel"],
   asOf: string,
 ) {
+  // A grant is specific to a company. A channel opt-out follows the address even
+  // if a later import assigns it to a different company.
   const matches = input.permissions.filter(
     (g) => g.email === email && g.channel === channel,
   );

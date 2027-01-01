@@ -12,6 +12,7 @@ export function serviceResults(b: Brief) {
       "month_project_fees_minor",
       "of_which_conditional_minor",
       "mrr_unknown_source_minor",
+      "active_fixed_scope_minor",
     ],
     ...b.signed.totals.map((r) => [
       b.asOf,
@@ -23,6 +24,7 @@ export function serviceResults(b: Brief) {
       r.projectFees,
       r.conditional,
       r.uncredited,
+      r.activeProjects,
     ]),
   ]);
 }

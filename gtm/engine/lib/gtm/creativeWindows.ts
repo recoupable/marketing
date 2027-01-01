@@ -18,14 +18,19 @@ export function creativeWindows(
   for (const { account, report: p, row } of sorted) {
     const key = JSON.stringify([p.campaign, p.creative]);
     const current = latest.get(key);
+    if (
+      current &&
+      (account !== current.account || p.currency !== current.report.currency)
+    )
+      throw Error(
+        "Meta creative tags differ in account or currency. Assign distinct tags.",
+      );
     if (!current || p.from > current.report.to) {
       latest.set(key, { account, report: p, rows: [row] });
       out.push(p);
       continue;
     }
     const r = current.report;
-    if (account !== current.account || p.currency !== r.currency)
-      throw Error("Overlapping Meta windows differ in account or currency");
     current.rows.push(row);
     if (p.to > r.to) r.to = p.to;
     r.spend += p.spend;

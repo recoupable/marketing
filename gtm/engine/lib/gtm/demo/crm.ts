@@ -24,6 +24,7 @@ export function demoCrm(
       kind,
       workspace: "demo-" + kind,
       workspaceId: kind,
+      members: ["4552373c-155a-4eb7-9340-e5a31303c197"],
       lists,
       people: team
         ? [

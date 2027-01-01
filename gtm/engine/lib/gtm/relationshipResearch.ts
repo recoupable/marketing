@@ -1,3 +1,4 @@
+import { linkedinProfile } from "./linkedinProfile.ts";
 import type { Ledger } from "./research.ts";
 import { accountSchema, contactSchema } from "./schema.ts";
 import { domain, rows, validate } from "./normalize.ts";
@@ -21,9 +22,10 @@ export function addRelationships(
     const host = domain(r.company_website),
       route = r.relationship_route;
     const profile = r.linkedin_profile;
+    const source = linkedinProfile(profile);
     if (
       !host ||
-      !/^(https?:\/\/)?(www\.)?linkedin\.com\/in\//i.test(profile) ||
+      !source ||
       /hold|entity qualification|existing client/i.test(route)
     ) {
       unresolved.push({
@@ -40,7 +42,7 @@ export function addRelationships(
             {
               domain: host,
               name: r.company,
-              source: profile,
+              source: source || "https://" + host,
               checked: r.role_evidence_date,
               fact: route,
               segment: "research",
@@ -53,9 +55,6 @@ export function addRelationships(
     }
     const direct = /direct candidate|primary candidate/i.test(route);
     const referral = /referral|secondary/i.test(route);
-    const source = new URL(
-      /^https?:\/\//i.test(profile) ? profile : "https://" + profile,
-    ).href;
     accounts.push(
       validate(
         accountSchema,

@@ -15,6 +15,9 @@ export function campaignDetails(b: Brief) {
       "google",
       "organic",
       "status",
+      "creative_version",
+      "review_version",
+      "script_json",
     ],
     ...b.assets.map((a) => [
       a.id,
@@ -29,6 +32,9 @@ export function campaignDetails(b: Brief) {
       a.urls.google,
       a.urls.organic,
       "draft",
+      a.version,
+      a.reviewVersion,
+      JSON.stringify(a.script),
     ]),
   ]);
 }

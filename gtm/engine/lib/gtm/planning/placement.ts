@@ -1,3 +1,4 @@
+import { hash } from "../normalize.ts";
 import type { Action, Planning, Prepared } from "./context.ts";
 
 export function planPlacement(
@@ -9,7 +10,24 @@ export function planPlacement(
 
   let content = "";
   const target = req.account + "/" + req.ad;
-  const tag = req.ad;
+  const transitions = log.filter(
+    (r) =>
+      r.target === target &&
+      ["meta-pause", "meta-launch"].includes(r.action) &&
+      r.state !== "confirmed_no_effect",
+  );
+  requireCheck(
+    transitions.every((r) => r.state === "accepted" && r.reference === req.ad),
+    "Reconcile all prior status attempts on this ad",
+  );
+  const prior = transitions.at(-1);
+  requireCheck(
+    !prior || req.action === "meta-pause" || prior.action === "meta-pause",
+    "An accepted launch requires a confirmed pause before relaunch",
+  );
+  // A distinct transition invalidates every earlier approval for this ad.
+  const tag = prior ? hash([req.ad, prior.key]) : req.ad;
+  if (prior) context.previousTransition = prior.key;
   const destination = root + req.ad;
   const payload = { status: req.action === "meta-pause" ? "PAUSED" : "ACTIVE" };
   if (req.action === "meta-launch") {

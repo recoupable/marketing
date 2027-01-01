@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { formPath, failureKind, failureReason } from "./analyticsLabels.ts";
 export const review = z.strictObject({
   note: z.string().min(1),
   market: z.enum(["rightsholders", "funds"]).optional(),
@@ -29,7 +30,7 @@ export const websiteSchema = z.object({
   receipts: z.array(
     z.object({
       id: z.string().regex(/^[a-f0-9]{64}$/),
-      path: z.string().regex(/^\/[a-z0-9/-]*$/i),
+      path: formPath,
       count: z.number().int().positive(),
     }),
   ),
@@ -45,7 +46,7 @@ export const websiteSchema = z.object({
   forms: z
     .array(
       z.object({
-        path: z.string(),
+        path: formPath.or(z.literal("Unknown")),
         eventName: z.string(),
         count: z.number().int().nonnegative(),
         visitors: z.number().int().nonnegative(),
@@ -55,8 +56,8 @@ export const websiteSchema = z.object({
   failures: z
     .array(
       z.object({
-        "eventData/reason": z.string(),
-        detail: z.string().optional(),
+        "eventData/reason": failureReason,
+        detail: failureKind.optional(),
         count: z.number().int().nonnegative(),
         visitors: z.number().int().nonnegative().optional(),
       }),

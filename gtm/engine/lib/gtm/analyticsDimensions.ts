@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { formPath, failureKind, failureReason } from "./analyticsLabels.ts";
 import { validate } from "./normalize.ts";
 const count = z.number().int().nonnegative().safe();
 export const metric = z.object({
@@ -24,22 +25,6 @@ const failure = z.object({
   visitors: count,
 });
 const sourceRow = metric.extend({ "eventData/source": z.string().nullish() });
-const knownSources = new Set([
-  "/contact",
-  "/start-project",
-  "/acquisitions/contact",
-  "/operations/contact",
-  "/royalty-reporting",
-]);
-const reasons = new Set(["validation", "network", "rejected", "timeout"]);
-const details = new Set([
-  "rate_limited",
-  "access_denied",
-  "invalid_request",
-  "service_unavailable",
-  "unconfirmed_receipt",
-  "unexpected_status",
-]);
 export const campaign = metric.extend({ utmCampaign: z.string().nullish() });
 
 export function analyticsDimensions(
@@ -59,7 +44,7 @@ export function analyticsDimensions(
     return id &&
       /^[a-f0-9]{64}$/.test(id) &&
       path &&
-      /^\/[a-z0-9/-]*$/i.test(path)
+      formPath.safeParse(path).success
       ? [{ id, path, count: r.count }]
       : [];
   });
@@ -72,8 +57,13 @@ export function analyticsDimensions(
     const reason = row["eventData/reason"] || "",
       detail = row["eventData/failure_kind"] || "";
     return {
-      "eventData/reason": reasons.has(reason) ? reason : "unknown",
-      detail: reason === "rejected" && details.has(detail) ? detail : undefined,
+      "eventData/reason": failureReason.safeParse(reason).success
+        ? reason
+        : "unknown",
+      detail:
+        reason === "rejected" && failureKind.safeParse(detail).success
+          ? detail
+          : undefined,
       count: row.count,
       visitors: row.visitors,
     };
@@ -84,7 +74,7 @@ export function analyticsDimensions(
     formRows,
     "Submission sources",
   ).map((row) => ({
-    path: knownSources.has(row["eventData/source"] || "")
+    path: formPath.safeParse(row["eventData/source"]).success
       ? row["eventData/source"]!
       : "Unknown",
     eventName: row.eventName,

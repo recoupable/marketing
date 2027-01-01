@@ -126,6 +126,22 @@ test("contact waterfall declines unverified, mismatched, stale, ambiguous and su
   const c = src.input.contacts[0];
   const run = (v: (typeof c)[]) => waterfall(v, today, new Set())[0];
   assert.equal(run([c]).workEmail, c.email);
+  const anonymous = {
+    ...c,
+    email: undefined,
+    verifiedOn: undefined,
+    profile: undefined,
+  };
+  const collision = waterfall([anonymous, { ...anonymous }], today, new Set());
+  assert.equal(collision.length, 2);
+  assert.ok(
+    collision.every(
+      (x) => x.role === "unknown" && x.reason === "Conflicting identity",
+    ),
+  );
+  const exact = waterfall([c, { ...c }], today, new Set());
+  assert.equal(exact.length, 1);
+  assert.equal(exact[0].workEmail, c.email);
   for (const item of [
     { ...c, email: "person@elsewhere.example" },
     { ...c, verifiedOn: "2024-04-01" },
@@ -151,6 +167,16 @@ test("opt-outs and explicit permissions apply to their purpose, expiry and exact
   i.suppressionsChecked = "2026-01-01";
   assert.ok(!eligible());
   i.suppressionsChecked = today;
+  i.permissions.push({
+    ...i.permissions[0],
+    domain: "alias.example",
+    status: "withdrawn",
+  });
+  assert.ok(
+    !eligible(),
+    "A withdrawal follows the address on the same channel",
+  );
+  i.permissions.pop();
   i.permissions.push({ ...i.permissions[0], status: "withdrawn" });
   assert.ok(!eligible());
   i.permissions.pop();

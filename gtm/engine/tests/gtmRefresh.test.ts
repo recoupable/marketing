@@ -136,8 +136,44 @@ test("an active CRM match needs a recent account-owner check for contact and com
   src.snapshots[0].companies.at(-1)!.stage = "Conversation";
   assert.equal((await brief(dir, src)).counts.eligible, 0);
   src.snapshots[0].companies.at(-1)!.stage = "Research";
-  src.input.ownerReviews[0].checked = "2026-10-01";
-  assert.equal((await brief(dir, src)).counts.eligible, 0);
+  const current = src.input.ownerReviews[0];
+  const earlier = { ...current, checked: "2026-11-19" };
+  const hold = { ...current, state: "hold" as const };
+  for (const history of [
+    [hold, earlier],
+    [earlier, hold],
+    [hold, current],
+    [current, hold],
+    [{ ...current, version: "a".repeat(64) }, current],
+    [{ ...current, checked: "2026-11-21" }, current],
+    [{ ...current, checked: "2026-10-01" }],
+  ]) {
+    src.input.ownerReviews = history;
+    const report = await brief(dir, src);
+    assert.equal(report.counts.eligible, 0);
+    assert.equal(report.lists.selected.length, 0);
+  }
+  src.input.ownerReviews = [current, { ...earlier, state: "hold" }];
+  assert.equal((await brief(dir, src)).counts.eligible, 1);
+});
+test("owner review versions depend on the relationship set, independent of workspace order", async (t) => {
+  const { src, dir } = await fixture(t);
+  const domain = "orchard.example";
+  for (const snapshot of src.snapshots)
+    snapshot.companies.push({
+      id: "buyer",
+      domains: [domain],
+      name: "Orchard Rights",
+      owner: true,
+    });
+  const version = async () =>
+    (await brief(dir, src)).map.accounts.find((a) => a.domain === domain)!
+      .ownerVersion;
+  const earlier = await version();
+  src.snapshots.reverse();
+  assert.equal(await version(), earlier);
+  src.snapshots[0].companies.at(-1)!.stage = "Conversation";
+  assert.notEqual(await version(), earlier);
 });
 test("unconfirmed service requests are triage-only even after an initial review", async (t) => {
   const { src, dir } = await fixture(t);

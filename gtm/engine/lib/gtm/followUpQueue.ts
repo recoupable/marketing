@@ -39,7 +39,7 @@ export function followUpQueue(b: Brief) {
         r.name,
         r.disposition,
         r.task ? "Linked task" : "Check owner",
-        r.at,
+        "",
         r.reason,
         r.link,
         "",

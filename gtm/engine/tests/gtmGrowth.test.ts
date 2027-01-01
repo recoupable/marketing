@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fixture, now, reason, response, today } from "./gtmFixture.ts";
+import { fixture, now, reason, response, today, uuid } from "./gtmFixture.ts";
 import { brief } from "../lib/gtm/brief.ts";
 import { attribution } from "../lib/gtm/attribution.ts";
 import { revenue } from "../lib/gtm/revenue.ts";
@@ -58,7 +58,7 @@ test("a reviewed deal needs the same company and stage, plus a check for tasks o
     workspace: "sales",
     object: "deals",
     record: "deal",
-    owner: "11111111-1111-4111-8111-111111111111",
+    owner: uuid,
     content: "Check the buyer and proposal",
     deadline: "2026-11-24T12:00:00Z",
   };
@@ -134,6 +134,32 @@ const contract = {
   starts: "2026-10-01",
   checked: today,
 };
+function reviewWin(
+  dir: Awaited<ReturnType<typeof fixture>>["dir"],
+  stage: string,
+  checked = today,
+) {
+  const [review] = dir.get("focus.json") as {
+    stage: string;
+    checked: string;
+  }[];
+  dir.save("focus.json", [{ ...review, stage, checked }]);
+}
+
+test("a signed agreement requires a current review matching the exact winning stage", async (t) => {
+  const { dir, src } = await fixture(t);
+  src.snapshots[1].deals[0].stage = "Won";
+  dir.save("agreements.json", [contract]);
+  // A proposal review and a different won stage are both mismatches.
+  await assert.rejects(brief(dir, src), /Refresh focus/);
+  reviewWin(dir, "Closed Won");
+  await assert.rejects(brief(dir, src), /Refresh focus/);
+  reviewWin(dir, "Won", "2026-10-20");
+  await assert.rejects(brief(dir, src), /Refresh focus/);
+  reviewWin(dir, "Won", "2026-10-21");
+  assert.equal((await brief(dir, src)).signed.totals[0].mrr, contract.amount);
+});
+
 test("retainer end, amendment, fixed scope, one-time and unknown acquisition separate from cash", async (t) => {
   const { dir, src } = await fixture(t);
   const rows = [
@@ -170,6 +196,7 @@ test("retainer end, amendment, fixed scope, one-time and unknown acquisition sep
   dir.save("agreements.json", rows);
   await assert.rejects(brief(dir, src), /marked won/);
   src.snapshots[1].deals[0].stage = "Won 🎉";
+  reviewWin(dir, "Won 🎉");
   const b = await brief(dir, src);
   const [usd, eur] = b.signed.totals;
   assert.deepEqual(
@@ -211,6 +238,7 @@ test("retainer end, amendment, fixed scope, one-time and unknown acquisition sep
 test("only a linked win and earlier source earn campaign MRR, never reported lead counts", async (t) => {
   const { dir, src } = await fixture(t);
   src.snapshots[1].deals[0].stage = "Won";
+  reviewWin(dir, "Won");
   const b = await brief(dir, src);
   const a = attribution(
     src.input.events.map((e) => ({ ...e, deal: "deal" })),
@@ -335,6 +363,9 @@ test("a LinkedIn submission must use the pinned company and cannot be replayed o
   });
   const p = plan(r, b, src, [], now);
   assert.deepEqual(p.blockers, []);
+  assert.equal(p.context.funnel, asset.funnel);
+  assert.equal(p.context.sourceFunnel, "F11");
+  assert.equal(p.context.campaign, asset.campaign);
   assert.equal(p.payload.is_draft, false);
   assert.equal(p.payload.use_queue, false);
   const draftPlan = plan({ ...r, mode: "draft" }, b, src, [], now);
@@ -479,6 +510,7 @@ test("a used Meta audience cannot accumulate previously eligible participants", 
 test("optional service goal accounts for future signed starts and ends without assuming a target or currency conversion", async (t) => {
   const { dir, src } = await fixture(t);
   src.snapshots[1].deals[0].stage = "Won";
+  reviewWin(dir, "Won");
   dir.save("agreements.json", [
     { ...contract, ends: "2026-11-30" },
     { ...contract, id: "r2", starts: "2026-12-01", amount: 650000 },

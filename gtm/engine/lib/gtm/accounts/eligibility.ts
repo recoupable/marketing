@@ -29,16 +29,22 @@ export function eligibility(
     )
   )
     flags.push("Review stale outreach evidence");
-  const ownerVersion = hash([host, matches]);
+  const ordered = [...matches].sort((a, b) => a.link.localeCompare(b.link));
+  const ownerVersion = hash([host, ordered]);
   const reviews = input.ownerReviews.filter((r) => r.domain === host);
-  const ownerReview = reviews.at(-1);
+  // Reviews carry dates, not times. A hold on the most recent day always wins.
+  const latest = reviews.reduce(
+    (date, r) => (r.checked > date ? r.checked : date),
+    "",
+  );
   const needsOwner =
     !!(matches.length || reviews.length) &&
-    !(
-      ownerReview?.state === "clear" &&
-      ownerReview.version === ownerVersion &&
-      fresh(asOf, ownerReview.checked, 7)
-    );
+    (!fresh(asOf, latest, 7) ||
+      reviews.some(
+        (r) =>
+          r.checked === latest &&
+          (r.state !== "clear" || r.version !== ownerVersion),
+      ));
   if (needsOwner) flags.push("Check with the account owner");
   const ready = flags.length === 0;
   const email = buyer?.workEmail;

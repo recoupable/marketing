@@ -49,7 +49,7 @@ function news() {
       "News to check",
       "Open the primary evidence. Confirm who acted, the date and what actually changed. A headline can refer to a former employer or a different company.",
     ) +
-    `<div class="stats">${stat("Articles scanned", feed.scanned, feed.publishers + " public feeds", "News")}${stat("Possible events", feed.items.length, "Headline filters", "News")}${stat("One candidate", rows.length, "Needs confirmation", "News")}${stat("No unique match", unresolved.length, "Research first", "News")}</div>` +
+    `<div class="stats">${stat("Articles scanned", feed.scanned, feed.publishers + " public feeds", "News")}${stat("Possible events", feed.items.length, "Headline filters", "News")}${stat("Matched stories", rows.length, "Needs confirmation", "News")}${stat("No unique match", unresolved.length, "Research first", "News")}</div>` +
     box(
       "Potential account signals",
       newsRows(rows),

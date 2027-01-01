@@ -43,6 +43,8 @@ export function planEmail(req: Action<"email">, inputs: Planning): Prepared {
         [
           "reply",
           "meeting",
+          "held",
+          "proposal",
           "qualified",
           "opportunity",
           "won",

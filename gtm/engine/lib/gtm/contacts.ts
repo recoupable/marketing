@@ -1,6 +1,6 @@
 import type { Contact } from "./schema.ts";
 import { fresh, key } from "./normalize.ts";
-import { contactGroups, profile } from "./contactIdentity.ts";
+import { contactGroups, profile, sameIdentity } from "./contactIdentity.ts";
 export { allowed } from "./permissions.ts";
 const quality = {
   "first-party": 5,
@@ -34,9 +34,7 @@ export function waterfall(
           c.email &&
           c.email.endsWith("@" + head.domain) &&
           fresh(asOf, c.verifiedOn, 30) &&
-          (c === head ||
-            (!!c.profile && profile(c.profile) === profile(head.profile)) ||
-            (!!head.email && c.email === head.email)),
+          (c === head || sameIdentity(c, head)),
       );
       choices.sort(
         (a, b) =>

@@ -201,6 +201,20 @@ test("held relationship rows never return as unrestricted contacts", () => {
   );
   assert.equal(active.contacts[0].profile, "https://linkedin.com/in/klee");
   assert.equal(data.accounts[0].status, "hold");
+  const noSlug = input.replace("/in/klee", "/in/");
+  const bad = research(
+    false,
+    noSlug.replace("Existing client", "Direct candidate"),
+  );
+  assert.equal(bad.contacts.length, 0);
+  assert.equal(bad.unresolved.length, 1);
+  assert.equal(research(false, noSlug).accounts[0].status, "hold");
+  assert.equal(
+    research(false, noSlug).accounts[0].source,
+    "https://co.example",
+  );
+  const plain = research(false, input.replace("https://", ""));
+  assert.equal(plain.accounts[0].source, active.contacts[0].profile);
   assert.equal(data.contacts.length, 0);
 });
 test("snapshot identity, completeness, cache age and exclusions fail closed", async (t) => {

@@ -1,5 +1,6 @@
 import type { Crm } from "./attio.ts";
 import type { WebMetrics } from "./inquirySchema.ts";
+import { names } from "./analyticsReader.ts";
 import { hash } from "./normalize.ts";
 export function reconcileWebsite(
   metrics: WebMetrics | undefined,
@@ -20,6 +21,7 @@ export function reconcileWebsite(
     for (const d of metrics.byDay || []) {
       const id = d.eventName + d.timestamp.slice(0, 10);
       if (
+        !names.includes(d.eventName) ||
         dates.has(id) ||
         Date.parse(d.timestamp) < Date.parse(metrics.query.since) ||
         Date.parse(d.timestamp) >= Date.parse(metrics.query.until)
@@ -29,9 +31,11 @@ export function reconcileWebsite(
       daily.set(d.eventName, (daily.get(d.eventName) ?? 0) + d.count);
     }
     if (
-      [...daily].some(
-        ([k, v]) =>
-          (metrics.data.find((e) => e.eventName === k)?.count ?? 0) !== v,
+      metrics.byDay &&
+      names.some(
+        (k) =>
+          (metrics.data.find((e) => e.eventName === k)?.count ?? 0) !==
+          (daily.get(k) ?? 0),
       )
     )
       throw Error("Daily analytics do not reconcile to the window");

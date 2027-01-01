@@ -35,6 +35,7 @@ const goto = (tab, mode) => {
   if (tab === "Accounts" && mode)
     ui.filters = { q: "", mode, lane: "all", order: "priority" };
   ui.page = 0;
+  if (location.hash !== "#" + tab) history.pushState(null, "", "#" + tab);
   nav(tab);
 };
 

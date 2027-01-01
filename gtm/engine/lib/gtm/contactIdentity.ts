@@ -1,20 +1,24 @@
 import type { Contact } from "./schema.ts";
-import { key, hash } from "./normalize.ts";
-export const profile = (v?: string) => v?.replace(/\/+$/, "").toLowerCase();
+import { key } from "./normalize.ts";
+import { profileKey } from "./linkedinProfile.ts";
+export const profile = (v?: string) => v && profileKey(v);
+
+function crmIdentity(c: Contact) {
+  return c.provider === "crm" &&
+    /^https:\/\/app\.attio\.com\/[a-z0-9-]+\/person\/[a-z0-9_-]+\/overview$/.test(
+      c.source,
+    )
+    ? c.source
+    : undefined;
+}
 
 // A matching name only identifies a possible collision. Don't move a verified
 // role, address or opt-out across unproven identities.
-function sameIdentity(a: Contact, b: Contact) {
+export function sameIdentity(a: Contact, b: Contact) {
   return (
     !!(a.email && a.email === b.email) ||
     !!(a.profile && profile(a.profile) === profile(b.profile)) ||
-    (a.provider === "crm" &&
-      b.provider === "crm" &&
-      /^https:\/\/app\.attio\.com\/[^/]+\/person\/[^/]+\/overview$/.test(
-        a.source,
-      ) &&
-      a.source === b.source) ||
-    hash(a) === hash(b)
+    !!(crmIdentity(a) && crmIdentity(a) === crmIdentity(b))
   );
 }
 export function contactGroups(contacts: Contact[]) {
@@ -23,7 +27,7 @@ export function contactGroups(contacts: Contact[]) {
   const conflicts = new Set<string>();
   for (const c of contacts) {
     const k = JSON.stringify([c.domain, key(c.name)]);
-    for (const evidence of [c.email, profile(c.profile)]) {
+    for (const evidence of [c.email, profile(c.profile), crmIdentity(c)]) {
       if (!evidence) continue;
       const owner = byIdentity.get(evidence);
       if (owner && owner !== k) {
