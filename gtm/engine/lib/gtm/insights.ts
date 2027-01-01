@@ -1,32 +1,8 @@
 import { z } from "zod";
 import { validate } from "./normalize.ts";
 import { performanceSchema, type Performance } from "./schema.ts";
-
-const digits = z.string().regex(/^\d+$/);
-const tracking = z.strictObject({
-  id: digits,
-  creative: z.string().min(1),
-  campaign: z.string().min(1),
-  account: digits,
-  from: z.iso.date(),
-  to: z.iso.date(),
-});
-const config = z.strictObject({
-  version: z.string().regex(/^v[1-9]\d\.0$/),
-  ads: z.array(tracking).min(1).max(250),
-});
-const row = z.object({
-  ad_id: digits,
-  account_id: digits,
-  date_start: z.iso.date(),
-  date_stop: z.iso.date(),
-  account_currency: z.string(),
-  impressions: digits,
-  reach: digits.optional(),
-  spend: z.string().regex(/^\d+(?:\.\d{1,2})?$/),
-  inline_link_clicks: digits.optional(),
-});
-
+import { row, config } from "./adMetrics.ts";
+import { creativeWindows } from "./creativeWindows.ts";
 export async function readInsights(
   raw: unknown,
   token: string,
@@ -35,7 +11,7 @@ export async function readInsights(
 ) {
   const spec = validate(config, raw, "Insights mapping");
   if (!token) throw Error("A read token is required for Meta");
-  const out: Performance[] = [];
+  const out: { account: string; report: Performance }[] = [];
   for (const ad of spec.ads) {
     if (
       ad.from > ad.to ||
@@ -84,8 +60,9 @@ export async function readInsights(
     )
       throw Error("Check ad identity, reporting coverage or currency");
     const [major, minor = ""] = x.spend.split(".");
-    out.push(
-      validate(
+    out.push({
+      account: ad.account,
+      report: validate(
         performanceSchema,
         {
           channel: "meta",
@@ -110,7 +87,7 @@ export async function readInsights(
         },
         "Ad performance",
       ),
-    );
+    });
   }
-  return out;
+  return creativeWindows(out);
 }

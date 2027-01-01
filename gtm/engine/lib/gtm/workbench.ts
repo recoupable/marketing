@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { offlineScript } from "./offlineScript.ts";
 import type { Brief } from "./brief.ts";
 
 export function workbench(report: Brief) {
@@ -44,10 +45,9 @@ export function workbench(report: Brief) {
     new URL("./ui/workbench.css", import.meta.url),
     "utf8",
   );
-  const js = readFileSync(
-    new URL("./ui/workbench.js", import.meta.url),
-    "utf8",
-  ).replaceAll("\r\n", "\n");
+  // Bundle only checked-in modules into one private scope so the user can
+  // open a file URL offline with a strict content hash and no script loader.
+  const js = offlineScript();
   const digest = createHash("sha256").update(js).digest("base64");
   return (
     '<!doctype html><html lang="en"><meta charset="utf-8">' +

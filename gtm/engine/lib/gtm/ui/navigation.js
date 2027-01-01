@@ -1,0 +1,40 @@
+import { today } from "./today.js";
+import { market } from "./market.js";
+import { news } from "./news.js";
+import { inbox } from "./inquiries.js";
+import { pipeline } from "./pipeline.js";
+import { studio } from "./studio.js";
+import { audiences } from "./audiences.js";
+import { results } from "./results.js";
+import { sources } from "./sources.js";
+import { ui, $ } from "./state.js";
+import { search } from "./search.js";
+const views = {
+  Today: today,
+  Accounts: market,
+  News: news,
+  Inbox: inbox,
+  Pipeline: pipeline,
+  Studio: studio,
+  Audiences: audiences,
+  Results: results,
+  Sources: sources,
+};
+const nav = (tab) => {
+  ui.current = tab;
+  document.querySelectorAll("nav button").forEach((b) => {
+    if (b.dataset.id === tab) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  $("main").innerHTML = views[tab]();
+  if (tab === "Accounts") search();
+  window.scrollTo(0, 0);
+};
+const goto = (tab, mode) => {
+  if (tab === "Accounts" && mode)
+    ui.filters = { q: "", mode, lane: "all", order: "priority" };
+  ui.page = 0;
+  nav(tab);
+};
+
+export { views, goto, nav };

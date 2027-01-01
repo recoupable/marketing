@@ -177,7 +177,7 @@ export async function brief(dir: Store, src: Sources, batch?: unknown) {
     needsNextStep: sales.filter((d) => d.attention !== "Scheduled").length,
     related: sales.filter((d) => d.related.length).length,
     agency: agency.length,
-    triage: inbox.queue.filter((r) => r.actionable).length,
+    triage: inbox.queue.filter((r) => r.needsReview).length,
   };
   const report = {
     asOf,

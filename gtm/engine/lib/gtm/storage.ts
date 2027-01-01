@@ -3,54 +3,19 @@ import {
   closeSync,
   existsSync,
   lstatSync,
-  mkdirSync,
   openSync,
   readFileSync,
-  realpathSync,
   renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { basename, dirname, join, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
+import { basename, join } from "node:path";
+import { privateRoot } from "./privateRoot.ts";
 
 // Restrict state to ignored/private directories. No paid operation can use a browser-controlled path.
 export function storage(path: string) {
-  const candidate = resolve(path);
-  const ancestor = (p: string): string =>
-    existsSync(p) ? p : ancestor(dirname(p));
-  const existing = ancestor(candidate);
-  if (lstatSync(existing).isSymbolicLink())
-    throw Error("Choose a private directory without symlinks");
-  let inGit = false;
-  try {
-    inGit =
-      execFileSync(
-        "git",
-        ["-C", existing, "rev-parse", "--is-inside-work-tree"],
-        { stdio: ["ignore", "pipe", "ignore"] },
-      )
-        .toString()
-        .trim() === "true";
-  } catch {
-    /* standalone directory */
-  }
-  if (inGit) {
-    try {
-      execFileSync(
-        "git",
-        ["-C", existing, "check-ignore", "-q", join(candidate, "private.json")],
-        { stdio: "ignore" },
-      );
-    } catch {
-      throw Error("State directory must be ignored by Git. Try runs/work.");
-    }
-  }
-  mkdirSync(candidate, { recursive: true, mode: 0o700 });
-  const root = realpathSync(candidate);
-  if ((lstatSync(root).mode & 0o077) !== 0)
-    throw Error("Use a dedicated private directory with mode 0700");
+  const root = privateRoot(path);
   function file(name: string) {
     if (!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(name) || basename(name) !== name)
       throw Error("Invalid output filename");

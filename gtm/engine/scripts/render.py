@@ -217,7 +217,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def render(directory, asset, posters):
+def render(directory, asset):
     if asset["id"] not in CASES or [s["at"] for s in asset["script"]] != [0,3,7,12]:
         raise ValueError("Unknown or mistimed storyboard")
     frame=renderer(asset)
@@ -228,9 +228,6 @@ def render(directory, asset, posters):
         frame(1.8).save(image)
         for second in (4,8,14):
             frame(second)
-        if posters:
-            os.replace(image,directory/image.name)
-            return
         movie = tmp / (id_+".mp4")
         args=["ffmpeg","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r",str(FPS),"-i","pipe:0",
               "-an","-vcodec","libx264","-threads","3","-preset","veryfast","-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",str(movie)]
@@ -253,9 +250,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir",type=Path,required=True)
     parser.add_argument("--only",choices=CASES)
-    parser.add_argument("--posters",action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
+    if args.dir.absolute() != args.dir.resolve():
+        raise ValueError("Use a private path without symlinks")
     directory = args.dir.resolve()
     if directory.stat().st_mode & 0o077 or (directory/"creative.json").is_symlink():
         raise ValueError("Choose a private, generated GTM directory")
@@ -267,6 +265,8 @@ def main():
         try:
             assets = json.loads((directory/"creative.json").read_text())
             manifest = directory/"media.json"
+            if manifest.is_symlink():
+                raise ValueError("Refusing a linked manifest")
             items = json.loads(manifest.read_text()) if manifest.exists() else []
             for a in assets:
                 if args.only and args.only!=a["id"]:
@@ -279,12 +279,11 @@ def main():
                     p.is_file() and not p.is_symlink() and digest(p)==old[k] for p,k in zip(files,("sha256","poster"))):
                     print("Verified",a["id"],flush=True)
                     continue
-                item = render(directory,a,args.posters)
-                if item:
-                    items = [v for v in items if v["id"]!=a["id"]] + [item]
-                    with tempfile.NamedTemporaryFile(mode="w",dir=directory,delete=False) as f:
-                        json.dump(items,f,indent=2)
-                    os.replace(f.name,manifest)
+                item = render(directory,a)
+                items = [v for v in items if v["id"]!=a["id"]] + [item]
+                with tempfile.NamedTemporaryFile(mode="w",dir=directory,delete=False) as f:
+                    json.dump(items,f,indent=2)
+                os.replace(f.name,manifest)
                 print("Rendered",a["id"],flush=True)
         finally:
             (directory/"operation.lock").unlink(missing_ok=True)

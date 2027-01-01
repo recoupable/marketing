@@ -1,4 +1,6 @@
 import test from "node:test";
+import { Script } from "node:vm";
+import { offlineScript } from "../lib/gtm/offlineScript.ts";
 import assert from "node:assert/strict";
 import { readFileSync, statSync, symlinkSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -201,6 +203,9 @@ test("no network script, injection, blocked address or match digest in generated
   const { b, dir, src } = await fixture(t);
   b.map.accounts[0].name = "</script><script>alert(1)</script>";
   const html = workbench(b);
+  const source = offlineScript();
+  assert.ok(html.includes("<script>" + source + "</script>"));
+  assert.doesNotThrow(() => new Script(source));
   assert.doesNotMatch(html, /<script>alert|kai@orchard|<script src/i);
   assert.match(html, /default-src 'none'/);
   assert.ok(!html.includes(b.lists.matches[0].digests[0]));

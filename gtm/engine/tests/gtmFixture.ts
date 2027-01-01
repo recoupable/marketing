@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TestContext } from "node:test";
@@ -21,7 +21,7 @@ export const response = (body: unknown, status = 200) =>
     headers: { "content-type": "application/json" },
   });
 export function scratch(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), "gtm-test-"));
+  const root = mkdtempSync(join(realpathSync(tmpdir()), "gtm-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   return storage(root);
 }

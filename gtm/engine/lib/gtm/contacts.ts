@@ -1,6 +1,7 @@
-import type { Input, Contact, Grant } from "./schema.ts";
+import type { Contact } from "./schema.ts";
 import { fresh, key } from "./normalize.ts";
-
+import { contactGroups, profile } from "./contactIdentity.ts";
+export { allowed } from "./permissions.ts";
 const quality = {
   "first-party": 5,
   crm: 4,
@@ -9,21 +10,14 @@ const quality = {
   getleads: 1,
   other: 0,
 };
-const profile = (v?: string) => v?.replace(/\/+$/, "").toLowerCase();
+
 export function waterfall(
   contacts: Contact[],
   asOf: string,
   blocked: Set<string>,
 ) {
-  const groups = new Map<string, Contact[]>();
-  for (const c of contacts) {
-    const k = key(c.name);
-    const list = groups.get(k) || [];
-    list.push(c);
-    groups.set(k, list);
-  }
-  return [...groups.values()]
-    .map((list) => {
+  return contactGroups(contacts)
+    .map(({ list, ambiguous }) => {
       list.sort(
         (a, b) =>
           Number(b.roleVerified) - Number(a.roleVerified) ||
@@ -42,7 +36,7 @@ export function waterfall(
           fresh(asOf, c.verifiedOn, 30) &&
           (c === head ||
             (!!c.profile && profile(c.profile) === profile(head.profile)) ||
-            (c.roleVerified && c.title === head.title)),
+            (!!head.email && c.email === head.email)),
       );
       choices.sort(
         (a, b) =>
@@ -50,6 +44,7 @@ export function waterfall(
           b.verifiedOn!.localeCompare(a.verifiedOn!),
       );
       const conflict =
+        ambiguous ||
         profiles.size > 1 ||
         new Set(choices.map((c) => c.email)).size > 1 ||
         new Set(roles.map((r) => key(r.title))).size > 1;
@@ -99,28 +94,3 @@ export function waterfall(
     );
 }
 export type Buyer = ReturnType<typeof waterfall>[number];
-
-export function allowed(
-  input: Input,
-  email: string,
-  domain: string,
-  channel: Grant["channel"],
-  asOf: string,
-) {
-  const matches = input.permissions.filter(
-    (g) => g.email === email && g.channel === channel,
-  );
-  if (
-    !fresh(asOf, input.suppressionsChecked, 1) ||
-    matches.some((g) => g.status === "withdrawn")
-  )
-    return false;
-  return matches.some(
-    (g) =>
-      g.domain === domain &&
-      g.confirmed <= asOf &&
-      g.expires >= asOf &&
-      fresh(asOf, g.workEmailVerified, 30) &&
-      g.status === "permitted",
-  );
-}

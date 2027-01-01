@@ -367,6 +367,102 @@ test("Meta Insights proves identity, coverage and exact cents, never assumes dow
     /coverage/,
   );
 });
+const metaAd = {
+  id: "51",
+  account: "45",
+  campaign: "fall",
+  creative: "transfer",
+  from: "2026-10-01",
+  to: "2026-10-10",
+};
+function readAdWindows(
+  ads: (typeof metaAd)[],
+  currencyFor: (id: string) => string = () => "USD",
+) {
+  return readInsights(
+    { version: "v26.0", ads },
+    "fixture",
+    today,
+    async (url) => {
+      const u = new URL(String(url));
+      const { since, until } = JSON.parse(u.searchParams.get("time_range")!);
+      const id = u.pathname.split("/")[2];
+      const ad = ads.find((a) => a.id === id && a.from === since)!;
+      return response({
+        data: [
+          {
+            ad_id: id,
+            account_id: ad.account,
+            account_currency: currencyFor(id),
+            date_start: since,
+            date_stop: until,
+            impressions: "100",
+            reach: "80",
+            spend: "12.15",
+            inline_link_clicks: id === "53" ? undefined : "4",
+          },
+        ],
+      });
+    },
+  );
+}
+test("two ad sets sharing a creative contribute spend to one buyer cohort", async () => {
+  const rows = await readAdWindows([metaAd, { ...metaAd, id: "52" }]);
+  const visit = eventSchema.parse({
+    id: "visit",
+    journey: "buyer",
+    kind: "visit",
+    basis: "tracked",
+    funnel: "F12",
+    source: "site",
+    at: "2026-10-05T12:00:00Z",
+    channel: "meta",
+    campaign: "fall",
+    creative: "transfer",
+  });
+  const report = attribution([visit], rows, today);
+  assert.equal(report.campaigns.length, 1);
+  const [c] = report.campaigns;
+  assert.deepEqual(c.journeys, ["buyer"]);
+  assert.equal(c.spend, 2430);
+  assert.equal(c.impressions, 200);
+  assert.equal(c.clicks, 8);
+  assert.equal(c.frequency, null);
+  assert.equal(c.decision, "Check tracking");
+});
+test("bridging ad windows combine only overlapping dates and preserve unknown clicks", async () => {
+  const rows = await readAdWindows([
+    { ...metaAd, id: "52", from: "2026-10-15", to: "2026-10-17" },
+    { ...metaAd, id: "53", from: "2026-10-10", to: "2026-10-15" },
+    { ...metaAd, from: "2026-10-18", to: "2026-10-20" },
+    { ...metaAd, id: "54", creative: "other" },
+    metaAd,
+  ]);
+  const campaigns = attribution([], rows, today).campaigns;
+  assert.equal(campaigns.length, 3);
+  const [first, second] = campaigns.filter((c) => c.creative === "transfer");
+  assert.deepEqual(
+    [first.from, first.to, first.clicks, first.reach, first.spend],
+    ["2026-10-01", "2026-10-17", null, undefined, 3645],
+  );
+  assert.deepEqual(
+    [second.from, second.to, second.clicks, second.reach, second.spend],
+    ["2026-10-18", "2026-10-20", 4, 80, 1215],
+  );
+});
+test("Meta never combines a repeated ad, different accounts or different currencies for the same creative period", async () => {
+  await assert.rejects(readAdWindows([metaAd, metaAd]), /non-overlapping/);
+  await assert.rejects(
+    readAdWindows([metaAd, { ...metaAd, id: "52", account: "46" }]),
+    /account or currency/,
+  );
+  await assert.rejects(
+    readAdWindows([metaAd, { ...metaAd, id: "52" }], (id) =>
+      id === "52" ? "GBP" : "USD",
+    ),
+    /account or currency/,
+  );
+});
 test("editorial acceptance is immutable per version and rejects stale decisions", async (t) => {
   const { b, dir, src } = await fixture(t);
   const draft = b.drafts[0];
