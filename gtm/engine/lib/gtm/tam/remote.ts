@@ -71,7 +71,8 @@ export function importAccount(
   for (const s of r.signals) {
     const candidate = signalSchema.safeParse({
       domain: host,
-      at: s.occurred_at.slice(0, 10),
+      // A signal can cross midnight between a sender's time zone and the UTC review day.
+      at: new Date(s.occurred_at).toISOString().slice(0, 10),
       kind: types[s.type] ?? "news",
       fact: s.point,
       source: s.url,

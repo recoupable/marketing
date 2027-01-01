@@ -206,4 +206,23 @@ test("signed terms do not replace a missing receipt when assessing campaign cash
   const measured = signedCampaigns([row], f)[0];
   assert.equal(measured.mrr, 500);
   assert.equal(measured.decision, "Reconcile receipts");
+  const project = {
+    ...row,
+    id: "p",
+    kind: "one-time" as const,
+    line: "Review",
+    amount: 900,
+  };
+  const credited = signedCampaigns([row, project], f)[0];
+  assert.deepEqual(
+    [credited.mrr, credited.arr, credited.projects],
+    [500, 6000, 900],
+  );
+  const incomplete = {
+    ...f,
+    campaigns: [{ ...ad, tracked: false, complete: false, won: null }],
+  };
+  const held = signedCampaigns([row, project], incomplete)[0];
+  assert.deepEqual([held.mrr, held.arr, held.projects], [null, null, null]);
+  assert.equal(held.decision, "Check tracking");
 });
