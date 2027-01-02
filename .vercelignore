@@ -1,3 +1,9 @@
+# Local GTM state can contain customer records, credentials and campaign drafts.
+gtm/engine/exports/
+gtm/engine/runs/
+gtm/engine/node_modules/
+gtm/engine/.env*
+
 # Local scratch files and Blob-hosted media. Originals stay on disk.
 .gen/
 .env*

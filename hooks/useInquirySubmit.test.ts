@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import type { FormEvent } from "react";
 import { useInquirySubmit } from "./useInquirySubmit";
+import { trackEvent } from "@/lib/analytics/trackEvent";
 import { trackInquiryConversion } from "@/lib/analytics/trackInquiryConversion";
 
 vi.mock("react", () => ({ useRef: (current: unknown) => ({ current }), useState: (value: unknown) => [value, vi.fn()] }));
@@ -33,6 +34,24 @@ it.each([
 ])("does not report rejected, invalid, or failed submissions", async (response) => {
   await submit(response);
   expect(trackInquiryConversion).not.toHaveBeenCalled();
+});
+
+it.each([
+  [400, "invalid_request"], [413, "invalid_request"], [415, "invalid_request"],
+  [403, "access_denied"], [429, "rate_limited"], [500, "service_unavailable"],
+  [503, "service_unavailable"], [200, "unconfirmed_receipt"], [202, "unconfirmed_receipt"],
+  [404, "unexpected_status"],
+] as const)("groups an unconfirmed response %i without private form or response data", async (status, kind) => {
+  await submit(Response.json({ ok: false, error: "The private form value was rejected" }, { status }));
+  expect(trackEvent).toHaveBeenCalledExactlyOnceWith("inquiry_failed", {
+    source: "/contact", reason: "rejected", failure_kind: kind,
+  });
+  expect(trackInquiryConversion).not.toHaveBeenCalled();
+});
+
+it("keeps transport failures distinct from unconfirmed responses", async () => {
+  await submit(new Error("fetch failed"));
+  expect(trackEvent).toHaveBeenCalledExactlyOnceWith("inquiry_failed", { source: "/contact", reason: "network" });
 });
 
 it("does not report email fallback as a delivered inquiry", async () => {

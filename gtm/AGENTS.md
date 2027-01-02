@@ -6,6 +6,8 @@ Build Recoup's shared go-to-market engine here. Begin with [README.md](README.md
 
 The active enterprise audience is executives at music rightsholders and music funds worldwide. Existing app users are a separate audience. Do not mix product activation emails, company targeting, and qualified sales opportunities into one list or success metric.
 
+Use the [Growth desk runbook](engine/GROWTH-DESK.md) for the executable workflow. Prioritize signed services, reporting active monthly fees and their annualized rate separately from fixed projects and cash. Choose the offer from the account and recent evidence. Use `pnpm gtm demo` for fictional walkthroughs. Use a distinct private directory for operating records.
+
 ## Source authority
 
 - Public company evidence: [music-rights research](research/music-rights/README.md). Read its date, review status, source quote, and company relationships. A research match is not a qualified lead or a unique buying organization.

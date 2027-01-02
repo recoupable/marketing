@@ -28,4 +28,4 @@ After an authorized publication, save the returned public URL and actual publica
 
 Expand into an article, email, or other format when the idea has useful response or a clear editorial reason. Count meaningful conversations and resulting opportunities alongside content activity. Publishing volume alone does not establish demand.
 
-The approval queue and response-to-opportunity tracking are items to build in [BUILD_PLAN.md](../BUILD_PLAN.md), not capabilities supplied by this playbook.
+Use [Growth desk](../engine/GROWTH-DESK.md) for versioned editorial decisions, publication checks, inquiry links and signed results. A human must still confirm a buyer's identity and the connection to an opportunity.

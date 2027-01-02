@@ -2,25 +2,35 @@
   "name": "@recoupable/gtm",
   "version": "0.1.0",
   "private": true,
-  "description": "Go-to-market tooling for Recoupable — user export, email sequences, growth dashboard",
+  "description": "Recoup account research, pipeline, campaign operations and measurement",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
+  },
+  "imports": {
+    "#gtm/*": "./lib/gtm/*"
   },
   "scripts": {
     "export-users": "tsx scripts/exportUsers.ts",
     "sync-attio": "tsx scripts/syncAttio.ts",
     "dashboard": "tsx scripts/buildDashboard.ts",
     "build": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "recover-enrichment": "node --experimental-strip-types scripts/recoverEnrichment.ts"
+    "hosted:stage": "node hosted/assemble.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts hosted/tests/*.test.mjs",
+    "recover-enrichment": "node --experimental-strip-types scripts/recoverEnrichment.ts",
+    "gtm": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/gtm.ts"
   },
   "dependencies": {
-    "dotenv": "^16.4.7"
+    "@vercel/blob": "3.0.1",
+    "csv-parse": "^6.2.1",
+    "dotenv": "^16.4.7",
+    "esbuild": "0.27.7",
+    "parse5": "7.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "@types/node": "^22.0.0"
+    "typescript": "^5.7.0"
   }
 }

@@ -1,0 +1,65 @@
+.stat {
+  color: var(--ink);
+  text-align: left;
+  padding: 17px 19px;
+  font-weight: 550;
+}
+.rates .stat strong {
+  font-size: clamp(23px, 2.5vw, 34px);
+}
+.stat strong {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  margin: 5px 0;
+}
+.stat.accent,
+.feature {
+  background: var(--dark);
+  color: white;
+}
+.stat.accent small,
+.feature small,
+.feature .eyebrow {
+  color: #c5d8d1;
+}
+.stat.accent strong,
+.feature h2 {
+  color: var(--lime);
+}
+.stat:hover {
+  border-color: var(--leaf);
+}
+.box {
+  margin-bottom: 14px;
+}
+.box p:last-child {
+  margin-bottom: 0;
+}
+.chip {
+  background: #e8f1ea;
+  color: #315741;
+  display: inline-flex;
+  font-weight: 560;
+  border-radius: 6px;
+  padding: 4px 8px;
+  max-width: 100%;
+  line-height: 1.35;
+}
+.chip.warn,
+.warnbox {
+  background: #fff2d9;
+  color: #734319;
+}
+.chip.ok {
+  background: var(--lime);
+  color: var(--ink);
+}
+.warnbox {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}

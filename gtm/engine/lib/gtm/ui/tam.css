@@ -1,0 +1,76 @@
+#summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 12px;
+  margin: 22px 0;
+}
+#summary strong {
+  display: block;
+  color: var(--lime);
+  font-size: clamp(32px, 4vw, 52px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.feature p {
+  color: #e8f4ee;
+  font-size: 15px;
+}
+header a,
+header a:hover,
+header a:focus-visible {
+  background: transparent;
+  color: var(--lime);
+  margin-left: auto;
+}
+.company {
+  display: grid;
+  grid-template-columns: 42px minmax(180px, 0.75fr) minmax(0, 1.2fr);
+  gap: 15px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+.company p {
+  font-size: 14px;
+  line-height: 1.48;
+  margin: 0 0 6px;
+}
+.company a {
+  font-weight: 600;
+}
+.company .business {
+  font-size: 17px;
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9bb5a6;
+}
+.company small {
+  display: block;
+  margin-top: 6px;
+}
+.order {
+  font-size: 14px;
+  font-weight: 600;
+  color: #50665c;
+  font-variant-numeric: tabular-nums;
+}
+#list {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .company {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .company > div:last-child {
+    grid-column: 2;
+  }
+  header a {
+    font-size: 14px;
+  }
+  #summary {
+    gap: 14px;
+  }
+}

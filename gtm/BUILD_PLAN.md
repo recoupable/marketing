@@ -1,12 +1,12 @@
-# Build the shared GTM engine here
+# Recoup GTM engine coverage and verification
 
-Plan created 2026-09-14. This is the implementation starting point, not a claim of a running outbound system. New engine code belongs in [engine/](engine/).
+Plan created 2026-09-14. Status checked 2027-01-02 UTC. The [Growth desk runbook](engine/GROWTH-DESK.md) describes the current operator workflow. Private operating data stays outside Git.
 
-## First useful result
+## Product objective
 
 Given a verified target company and a sourced industry observation, produce a useful content or outreach draft with the evidence and selection reasoning attached. Put it in a review queue. After an authorized release, connect actual responses and opportunities back to the originating account and content.
 
-Start with the path from **account → evidence → draft → review** using public research and fictional contact fixtures. That can be built and checked without CRM credentials, scraping accounts, or sending anything.
+Rank existing music buyers asking for scoped work first. Confirm a rightsholder or music fund, choose an offer from the buying evidence, and measure signed services. Show current monthly recurring fees, annualized run rate, one-time work and collections separately.
 
 ## Current state
 
@@ -17,13 +17,18 @@ Start with the path from **account → evidence → draft → review** using pub
 | App-user export and local report | Imported tools; see engine limitations |
 | CRM person sync | Preview default; email assertion contract and company-field isolation fixture-tested; live compatibility unverified |
 | App-user email templates | Imported legacy drafts; no sender |
-| Account-to-draft workflow and review queue | To build |
-| Team-owned publishing, engagement collection, prospect enrichment | To build/configure after the offline workflow |
-| Conversation and opportunity attribution | To build around CRM records |
-| LinkedIn company matching and paid campaigns | Not completed |
-| Scheduled GTM workers | Not created by this consolidation |
+| Account research and offer selection | Private workbench, evidence and role freshness, account and owner holds, campaign and outreach review. Public website rechecks, jobs and news exercised. |
+| Graphed | Native TAM Map local database populated and read back. Hosted team adapter tested with fixtures. No hosted deployment or continuous worker. |
+| CRM and web | Read both Attio workspaces and Vercel aggregates. Reconciled inquiry receipts to CRM notes. Task and admission writes use request fixtures. The new response detail needs a website release. |
+| Publishing and enrichment | Ten vertical drafts and twelve worked examples rendered locally. Text posts, post receipts, single-person enrichment and email delivery verified with fixtures. No live release. |
+| Audience and paid media | Company selection and purpose-specific matching, creative staging, spend checks and insight import. Platform acceptance, match sizes and actual performance require an authorized operator run. |
+| Signed outcomes | Reviewed agreement lines and selected Stripe charges checked privately. Refunds, campaign credit, date boundaries and missing-source behavior covered offline. |
+| [Private service](engine/hosted/README.md) | A private production snapshot passed owner access and anonymous denial checks, including protected reports, the separate store and media ranges. On-host source refresh still requires dedicated read credentials. |
+| Scheduling | All commands are operator initiated. No recurring process or unattended send. |
 
-## Implementation sequence
+## Acceptance criteria by stage
+
+The original stages below remain the acceptance criteria. Confirm provider results separately from local tests. For production work use the runbook, current private records and the actual provider receipts.
 
 ### 1. Load and select accounts without external calls
 

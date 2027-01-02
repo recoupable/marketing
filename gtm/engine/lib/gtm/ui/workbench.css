@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #132b26;
+  --leaf: #24604b;
+  --lime: #d6ff62;
+  --bg: #f1f4ef;
+  --grey: #536760;
+  --border: #dce4dd;
+  --link: #006896;
+  --warn: #8c4502;
+  --dark: #12352a;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.wrap {
+  max-width: 1360px;
+  margin: auto;
+  padding-inline: 34px;
+}
+header {
+  background: var(--ink);
+  color: white;
+}
+header .wrap:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  font-size: 23px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.brand b {
+  color: var(--ink);
+  background: var(--lime);
+  font-size: 21px;
+  letter-spacing: 0;
+  font-weight: 900;
+  border-radius: 100%;
+  width: 34px;
+  height: 34px;
+  text-align: center;
+  line-height: 34px;
+  transform: rotate(-9deg);
+}
+.brand span {
+  color: #bed1ca;
+  letter-spacing: 0;
+  font:
+    500 15px/1.2 ui-sans-serif,
+    system-ui;
+}
+#health,
+small,
+.eyebrow,
+th,
+.chip,
+.num {
+  font-size: 12px;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+#health {
+  color: #d3e5df;
+}

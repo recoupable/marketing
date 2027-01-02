@@ -1,0 +1,59 @@
+@media (max-width: 850px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    padding-inline: 17px;
+  }
+  .box,
+  .card {
+    padding: 16px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .stat {
+    padding: 13px;
+  }
+  .brand span {
+    display: none;
+  }
+  #health {
+    order: 3;
+    width: 100%;
+  }
+  header .wrap:first-child {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .scroll {
+    max-height: 60vh;
+  }
+  main {
+    padding-top: 25px;
+  }
+}
+@media print {
+  nav,
+  button:not(.stat),
+  .controls,
+  #notice {
+    display: none;
+  }
+  .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  body {
+    background: white;
+  }
+  .card,
+  .box,
+  tr {
+    break-inside: avoid;
+  }
+}
