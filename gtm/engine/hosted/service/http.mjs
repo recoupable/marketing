@@ -110,7 +110,7 @@ function redirect(res, cookie) {
   res.writeHead(303, { Location: "/" });
   res.end();
 }
-export function handler({ config, store, env = {}, clock = Date.now }) {
+export function handler({ config, openStore, env = {}, clock = Date.now }) {
   const owner = access(config, clock);
   return async function (req, res) {
     headers(res);
@@ -133,11 +133,13 @@ export function handler({ config, store, env = {}, clock = Date.now }) {
         } catch {}
         return cookie ? redirect(res, cookie) : reply(401, login(true), "html");
       }
-      const csrf = owner.auth(req);
-      if (!csrf)
+      const session = owner.auth(req);
+      if (!session)
         return path === "/" && !post
           ? reply(200, login(), "html")
           : reply(401, "Sign in to the Growth Desk.");
+      const { csrf } = session;
+      const store = openStore(session.dataKey);
       if (post) {
         let valid = false;
         try {

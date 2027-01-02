@@ -1,6 +1,6 @@
 # Recoup GTM engine coverage and verification
 
-Plan created 2026-09-14. Status checked 2027-01-01 UTC. The [Growth desk runbook](engine/GROWTH-DESK.md) describes the current operator workflow. Private operating data stays outside Git.
+Plan created 2026-09-14. Status checked 2027-01-02 UTC. The [Growth desk runbook](engine/GROWTH-DESK.md) describes the current operator workflow. Private operating data stays outside Git.
 
 ## Product objective
 
@@ -23,7 +23,7 @@ Rank existing music buyers asking for scoped work first. Confirm a rightsholder 
 | Publishing and enrichment | Ten vertical drafts and twelve worked examples rendered locally. Text posts, post receipts, single-person enrichment and email delivery verified with fixtures. No live release. |
 | Audience and paid media | Company selection and purpose-specific matching, creative staging, spend checks and insight import. Platform acceptance, match sizes and actual performance require an authorized operator run. |
 | Signed outcomes | Reviewed agreement lines and selected Stripe charges checked privately. Refunds, campaign credit, date boundaries and missing-source behavior covered offline. |
-| [Private service](engine/hosted/README.md) | Rebuilt the reviewed report on isolated Linux and checked desktop and phone access. Tested the packaged handler with simulated private storage. Production hosting and source credentials remain unverified. |
+| [Private service](engine/hosted/README.md) | A private production snapshot passed owner access and anonymous denial checks, including protected reports, the separate store and media ranges. On-host source refresh still requires dedicated read credentials. |
 | Scheduling | All commands are operator initiated. No recurring process or unattended send. |
 
 ## Acceptance criteria by stage

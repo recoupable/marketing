@@ -179,6 +179,20 @@ export function assemble({ resources, output }) {
         2,
       ) + "\n",
     );
+    const lock = JSON.parse(
+      readFileSync(new URL("./runtime-lock.json", import.meta.url), "utf8"),
+    );
+    assert.equal(lock.lockfileVersion, 3);
+    assert.deepEqual(lock.packages[""].dependencies, dependencies);
+    for (const [path, entry] of Object.entries(lock.packages))
+      if (path) {
+        assert(
+          entry.resolved?.startsWith("https://registry.npmjs.org/") &&
+            entry.integrity?.startsWith("sha512-") &&
+            !entry.hasInstallScript,
+        );
+      }
+    put("package-lock.json", JSON.stringify(lock, null, 2) + "\n");
     const files = readdirSync(temp, { recursive: true })
       .sort()
       .filter((p) => lstatSync(join(temp, p)).isFile());

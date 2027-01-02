@@ -201,7 +201,7 @@ export function home(view, token, canRun, now = Date.now()) {
       ) +
       link(
         "Studio",
-        s.media + " current videos. Review messages and service examples.",
+        esc(s.media) + " current videos. Review messages and service examples.",
         "workbench.html#Studio",
       ) +
       (s.social
@@ -211,11 +211,13 @@ export function home(view, token, canRun, now = Date.now()) {
             "social/index.html",
           )
         : "") +
-      link(
-        "Service examples",
-        "Twelve worked music rights examples in one PDF.",
-        "Music%20rights%20examples.pdf",
-      ) +
+      (report.assets["Music rights examples.pdf"]
+        ? link(
+            "Service examples",
+            "Twelve worked music rights examples in one PDF.",
+            "Music%20rights%20examples.pdf",
+          )
+        : "") +
       "</div>" +
       '<h2>Source coverage</h2><p class="details">Team CRM and sales CRM read ' +
       when(s.crm[0].at) +

@@ -103,6 +103,11 @@ export function verifySeed(seed, offline = false) {
     "Check audience or target",
   );
   const agreements = JSON.parse(seed.files["agreements.json"]);
+  // The operator-approved scorecard uses USD. Never treat another currency as USD.
+  assert(
+    agreements.some((a) => a.currency === "USD"),
+    "Review the scorecard currency",
+  );
   const reviews = JSON.parse(seed.files["focus.json"]);
   const checks = agreements.map(
     (a) => reviews.find((x) => x.deal === a.deal)?.checked,
@@ -154,7 +159,11 @@ export function verifyReport(report) {
     assert(
       ["team", "sales"].includes(r.kind) && Number.isFinite(Date.parse(r.at)),
     );
-  for (const n of [status.deals, status.triage, status.signals])
+  assert(
+    typeof status.social === "boolean" && typeof status.http === "boolean",
+  );
+  assert(!status.social || Object.hasOwn(assets, "social/index.html"));
+  for (const n of [status.deals, status.triage, status.signals, status.media])
     assert(Number.isSafeInteger(n) && n >= 0);
   assert(Object.keys(files).length === Object.keys(status.digests).length);
   for (const k of [

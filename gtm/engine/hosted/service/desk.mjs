@@ -127,6 +127,7 @@ export async function refresh(vault, env, options = {}) {
     );
     assert(
       report.status.reviewBy === review &&
+        report.status.checked === seed.checked &&
         Date.parse(report.status.generated) >= start,
     );
     assert(JSON.parse(r.hiring).asOf === report.status.asOf);

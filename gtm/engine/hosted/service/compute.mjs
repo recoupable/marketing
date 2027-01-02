@@ -58,7 +58,7 @@ function verifySources(b, at, seed) {
   const { scope, workspaces } = seed;
   const h = b.health,
     web = get("web.json").query;
-  assert(!h.demo && h.registry && h.crmCurrent && h.exclusions > 0);
+  assert(!h.demo && h.registry && h.crmCurrent);
   assert(
     h.attio.length === 2 &&
       h.attio.every((r) => Date.parse(r.at) <= at.getTime()),

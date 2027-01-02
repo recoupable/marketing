@@ -28,19 +28,24 @@ export function responseCounts(report, window) {
   assert(Array.isArray(summary) && summary.length > 0 && summary.length < 50);
   const codes = new Set();
   const acceptable = (r) =>
-    /^[1-5]\d\d$/.test(r.http_status) &&
+    (typeof r.http_status === "string" || Number.isInteger(r.http_status)) &&
+    /^[1-5]\d\d$/.test(String(r.http_status)) &&
     Number.isSafeInteger(r[value]) &&
     r[value] >= 0;
   for (const row of summary) {
-    assert(acceptable(row) && !codes.has(row.http_status));
-    codes.add(row.http_status);
-    const subset = data.filter((x) => x.http_status === row.http_status);
+    const code = String(row.http_status);
+    assert(acceptable(row) && !codes.has(code));
+    codes.add(code);
+    const subset = data.filter((x) => String(x.http_status) === code);
     assert(subset.every(acceptable));
     assert.deepEqual(subset.map((r) => r.timestamp).sort(), days);
     assert.equal(total(subset, value), row[value]);
   }
   assert.equal(data.length, days.length * codes.size);
-  return summary.map((row) => ({ status: row.http_status, count: row[value] }));
+  return summary.map((row) => ({
+    status: String(row.http_status),
+    count: row[value],
+  }));
 }
 const description = {
   200: "Successful request",

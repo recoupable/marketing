@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { host } from "./host.mjs";
 import { init, image, start } from "./fixture.mjs";
-import { access, lifetime } from "../service/access.mjs";
+import { access, lifetime, ownerDataKey } from "../service/access.mjs";
 import { secret } from "./store.mjs";
-import { production } from "../service/serve.mjs";
+import { randomBytes } from "node:crypto";
+import { hash } from "../service/contract.mjs";
+import { configured, production } from "../service/serve.mjs";
 async function http(t) {
   const { id, store } = await init();
   let now = start;
@@ -46,15 +48,25 @@ async function http(t) {
 }
 test("an unpackaged checkout cannot start as a production server", () => {
   assert.throws(() => production({}));
-  assert.throws(() =>
-    production({
-      DESK_ORIGIN: "http://127.0.0.1",
-      DESK_SESSION_KEY: secret(),
-      DESK_DATA_KEY: secret(),
-      DESK_LOGIN_HASH: secret(),
-      DESK_PRIVATE_BLOB_TOKEN: "test-only",
-    }),
-  );
+});
+test("configuration refuses cross-store and persistent data keys independently of packaging", () => {
+  const settings = {
+    DESK_ORIGIN: "https://desk.example.org",
+    DESK_LOGIN_HASH: secret(),
+    DESK_SESSION_KEY: secret(),
+    DESK_STORE_ID: "store_DemoOnly",
+    BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_DemoOnly_" + secret(),
+  };
+  assert.doesNotThrow(() => configured(settings));
+  for (const changes of [
+    { DESK_ORIGIN: "http://127.0.0.1" },
+    { DESK_DATA_KEY: secret() },
+    { DESK_STORE_ID: "store_Another" },
+    { DESK_SESSION_KEY: settings.DESK_LOGIN_HASH },
+    { BLOB_READ_WRITE_TOKEN: undefined },
+  ]) {
+    assert.throws(() => configured({ ...settings, ...changes }));
+  }
 });
 test("anonymous response is generic. All direct links, data and writes require owner login", async (t) => {
   const { get, post, base, password } = await http(t);
@@ -97,6 +109,11 @@ test("signed sessions expire. Cross-origin requests and session edits fail close
   assert.match(html, /Saved report/);
   assert.match(html, /\$500/);
   assert(!html.includes(server.password));
+  assert(
+    !html.includes("undefined") &&
+      !html.includes("Music%20rights%20examples.pdf"),
+  );
+  assert(html.includes("0 current videos"));
   assert.equal(
     (await post("/refresh", { csrf }, cookie, "https://example.org")).status,
     403,
@@ -165,4 +182,46 @@ test("protected reports serve only approved names, correct media ranges and priv
     (await get(base + "demo.mp4", cookie, { Range: "bytes=8-1" })).status,
     416,
   );
+});
+
+test("only the owner unlocks the approved store and protected sessions are bound to origin, expiry, key and store", () => {
+  const login = randomBytes(32).toString("base64url");
+  const config = {
+    origin: "https://desk.example.org",
+    loginHash: hash(login),
+    sessionKey: secret(),
+    storeId: "store_DemoStore",
+  };
+  const auth = access(config, () => start);
+  const key = ownerDataKey(login, config.storeId);
+  const issue = () => auth.login(login).split(";")[0];
+  const cookie = issue(),
+    other = issue();
+  const read = (a, token = cookie) => a.auth({ headers: { cookie: token } });
+  assert.equal(read(auth).dataKey, key);
+  assert(!cookie.includes(key) && !cookie.includes(login));
+  assert.notEqual(cookie, other);
+  assert.notEqual(read(auth).csrf, read(auth, other).csrf);
+  assert.notEqual(ownerDataKey(login, "store_Another"), key);
+  assert.notEqual(
+    ownerDataKey(randomBytes(32).toString("base64url"), config.storeId),
+    key,
+  );
+  assert(!auth.login(config.loginHash));
+  assert(!auth.login(config.sessionKey));
+  assert(
+    !read(
+      auth,
+      cookie.replace(/=(\d+)\./, (_, x) => "=" + (Number(x) - 1) + "."),
+    ),
+  );
+  assert(!read(auth, cookie.slice(0, -1) + (cookie.endsWith("a") ? "b" : "a")));
+  for (const change of [
+    { origin: "https://other.example.org" },
+    { storeId: "store_Other" },
+    { sessionKey: secret() },
+    { loginHash: secret() },
+  ])
+    assert(!read(access({ ...config, ...change }, () => start)));
+  assert(!read(access(config, () => start + lifetime * 1000)));
 });

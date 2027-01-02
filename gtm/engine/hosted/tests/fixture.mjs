@@ -46,6 +46,9 @@ const report = {
       { kind: "sales", at: today },
     ],
     signals: 5,
+    media: 0,
+    social: false,
+    http: false,
     web: "2026-12-03",
     digests: Object.fromEntries(
       Object.entries(content).map(([k, v]) => [k, hash(v)]),
@@ -55,7 +58,7 @@ const report = {
 export const sample = () => {
   const files = {
     "input.json": '{"priority":"music"}',
-    "agreements.json": '[{"deal":"s1"}]',
+    "agreements.json": '[{"deal":"s1","currency":"USD"}]',
     "focus.json": '[{"deal":"s1","checked":"2027-01-02"}]',
     "reviews.json": "[]",
     "charges.json": "[]",

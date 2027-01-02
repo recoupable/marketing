@@ -75,6 +75,13 @@ test("server assembly is deterministic, ignores raw exports and refuses altered 
       !readFileSync(join(first, name)).includes("private-marker-never-include"),
     );
   verifyRelease(url);
+  const manifest = JSON.parse(readFileSync(join(first, "package.json")));
+  const lock = JSON.parse(readFileSync(join(first, "package-lock.json")));
+  assert.deepEqual(lock.packages[""].dependencies, manifest.dependencies);
+  assert(
+    Object.keys(lock.packages).length >
+      Object.keys(manifest.dependencies).length,
+  );
   writeFileSync(join(first, "service/compute.mjs"), "invalid");
   assert.throws(() => verifyRelease(url));
   verifyRelease(pathToFileURL(second + "/"));
@@ -130,6 +137,17 @@ test("only permitted company-level signals reach the database-free map", () => {
       },
     ],
   };
+  for (const fact of [
+    "新聞@例え.テスト",
+    "hello＠ｅｘａｍｐｌｅ．ｏｒｇ",
+    "example%40example.com",
+  ]) {
+    a.evidence.push({ ...a.evidence[0], fact });
+  }
+  a.evidence.push({
+    ...a.evidence[0],
+    source: "https://www.example.org/buyer%40example.org",
+  });
   const report = {
     asOf: "2027-01-01",
     map: {
@@ -152,5 +170,11 @@ test("only permitted company-level signals reach the database-free map", () => {
     !/Sample Buyer|hello@sample.example|Requested a review/.test(result.html),
   );
   assert(result.html.includes("New licensing team"));
+  assert.throws(() =>
+    rank(
+      { ...report, map: { accounts: [{ ...a, name: "買手@例え.テスト" }] } },
+      model,
+    ),
+  );
   assert.throws(() => rank(report, { ...model, priorityOf: () => -1 }));
 });

@@ -12,8 +12,13 @@ export async function host(store, options = {}) {
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   const origin = "http://127.0.0.1:" + server.address().port;
-  const config = { origin, loginHash: hash(password), sessionKey };
-  serve = handler({ config, store, ...options });
+  const config = {
+    origin,
+    loginHash: hash(password),
+    sessionKey,
+    storeId: "store_ExampleDesk123456",
+  };
+  serve = handler({ config, openStore: () => store, ...options });
   return {
     origin,
     password,

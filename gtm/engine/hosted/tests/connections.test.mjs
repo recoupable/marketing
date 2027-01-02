@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { inspectCrm, restrictedFetch } from "../service/sources.mjs";
+import { pathFilter, statuses } from "../service/intake-evidence.mjs";
 import { marketing } from "../service/website.mjs";
 import { vercelStore, vault } from "../service/vault.mjs";
 import { sample, env } from "./fixture.mjs";
@@ -16,7 +17,7 @@ const opts = (key) => ({
   headers: { authorization: "Bearer " + env[key] },
 });
 const crmProxy =
-  (override = {}) =>
+  (override = {}, which = "team") =>
   async (url, { headers }) => {
     const kind =
       headers.Authorization === "Bearer " + env.GTM_TEAM_TOKEN
@@ -27,10 +28,21 @@ const crmProxy =
       workspace_id: ids[kind],
       scope: permissions + (kind === "team" ? " note:read" : ""),
     };
-    return Response.json(kind === "team" ? { ...body, ...override } : body);
+    return Response.json(kind === which ? { ...body, ...override } : body);
   };
 test("both CRM credentials must identify their pinned workspaces and expose read-only permissions", async () => {
   await inspectCrm(baseSeed, env, crmProxy());
+  for (const override of [
+    { workspace_id: ids.team },
+    { workspace_slug: "other" },
+    { scope: permissions.replace("task:read", "") },
+    { scope: permissions + " record_permission:write" },
+    { scope: null },
+  ]) {
+    await assert.rejects(
+      inspectCrm(baseSeed, env, crmProxy(override, "sales")),
+    );
+  }
   for (const override of [
     { workspace_id: ids.sales },
     { workspace_slug: "other" },
@@ -184,4 +196,41 @@ test("real Blob SDK requests only private storage, bypasses CDN and supplies the
   assert.deepEqual((await db.state()).body, next);
   assert(![...stored.values()][0].body.includes("do not expose"));
   assert.equal(requests.length, 5);
+});
+
+test("request metrics normalize numeric and text codes without counting a status twice", () => {
+  const win = {
+    ...scope,
+    since: "2027-01-01T00:00:00.000Z",
+    until: "2027-01-02T00:00:00.000Z",
+  };
+  const query = {
+    metric: "vercel.request.count",
+    aggregation: "sum",
+    groupBy: ["http_status"],
+    granularity: { days: 1 },
+    filter: "(" + pathFilter + ") and (environment eq 'production')",
+    startTime: win.since,
+    endTime: win.until,
+  };
+  const summary = [
+    { http_status: 200, vercel_request_count_sum: 3 },
+    { http_status: "503", vercel_request_count_sum: 1 },
+  ];
+  const data = summary.map((row, i) => ({
+    ...row,
+    http_status: i ? 503 : "200",
+    timestamp: win.since,
+  }));
+  const snapshot = {
+    ...win,
+    available: true,
+    report: { summary, data, query },
+  };
+  assert.deepEqual(statuses(snapshot, win), [
+    { response: "200 · Successful request", count: 3 },
+    { response: "5xx · Server errors", count: 1 },
+  ]);
+  summary.push({ ...summary[0], http_status: "200" });
+  assert.equal(statuses(snapshot, win), undefined);
 });

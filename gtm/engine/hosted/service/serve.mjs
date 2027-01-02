@@ -24,21 +24,26 @@ export function verifyRelease(base = new URL("../", import.meta.url)) {
 }
 export function production(env = process.env) {
   verifyRelease();
+  return configured(env);
+}
+export function configured(env) {
   const {
     DESK_ORIGIN: origin,
     DESK_LOGIN_HASH: loginHash,
     DESK_SESSION_KEY: sessionKey,
-    DESK_DATA_KEY: dataKey,
-    DESK_PRIVATE_BLOB_TOKEN: token,
+    BLOB_READ_WRITE_TOKEN: token,
     DESK_STORE_ID: storeId,
   } = env;
   assert(
     origin?.startsWith("https://") &&
-      new Set([loginHash, sessionKey, dataKey]).size === 3,
+      loginHash !== sessionKey &&
+      !env.DESK_DATA_KEY,
   );
+  const storage = vercelStore(token, storeId);
   return handler({
-    config: { origin, loginHash, sessionKey },
-    store: vault(vercelStore(token, storeId), dataKey),
+    config: { origin, loginHash, sessionKey, storeId },
+    // A warm function must not retain the owner's key or an unlocked vault.
+    openStore: (dataKey) => vault(storage, dataKey),
     env: Object.fromEntries(names.map((k) => [k, env[k]])),
   });
 }

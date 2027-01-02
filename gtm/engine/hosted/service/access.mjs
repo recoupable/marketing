@@ -1,4 +1,11 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import {
+  createHmac,
+  randomBytes,
+  timingSafeEqual,
+  createCipheriv,
+  createDecipheriv,
+  hkdfSync,
+} from "node:crypto";
 import assert from "node:assert/strict";
 import { digest, hash } from "./contract.mjs";
 import { accessKey } from "./vault.mjs";
@@ -6,14 +13,47 @@ export const lifetime = 8 * 3600;
 const equal = (a, b) =>
   Buffer.byteLength(a) === Buffer.byteLength(b) &&
   timingSafeEqual(Buffer.from(a), Buffer.from(b));
-export function access({ origin, loginHash, sessionKey }, clock = Date.now) {
+// The shared host has a sign-in verifier. It never receives a standing data key.
+// The installer derives the same value from the owner's 32 random bytes and approved store.
+export function ownerDataKey(login, storeId) {
+  assert(
+    /^[A-Za-z0-9_-]{43}$/.test(login) && /^store_[a-zA-Z0-9]+$/.test(storeId),
+  );
+  const raw = Buffer.from(login, "base64url");
+  assert(raw.length === 32 && raw.toString("base64url") === login);
+  return Buffer.from(
+    hkdfSync(
+      "sha256",
+      raw,
+      Buffer.from(storeId),
+      "recoup/growth-desk/private-objects/v1",
+      32,
+    ),
+  ).toString("hex");
+}
+export function access(
+  { origin, loginHash, sessionKey, storeId },
+  clock = Date.now,
+) {
   const url = new URL(origin);
   assert(
     url.origin === origin &&
       (url.protocol === "https:" ||
         (url.protocol === "http:" && url.hostname === "127.0.0.1")),
   );
+  assert(/^store_[a-zA-Z0-9]+$/.test(storeId));
   const key = accessKey(sessionKey);
+  const wrapKey = Buffer.from(
+    hkdfSync(
+      "sha256",
+      key,
+      Buffer.from(storeId),
+      "recoup/growth-desk/session/v1",
+      32,
+    ),
+  );
+  const binding = (expiration) =>
+    Buffer.from(JSON.stringify([origin, storeId, loginHash, expiration]));
   assert(digest.test(loginHash) && sessionKey !== loginHash);
   const label = url.protocol === "https:" ? "__Host-RecoupDesk" : "DeskTesting";
   const suffix =
@@ -31,23 +71,50 @@ export function access({ origin, loginHash, sessionKey }, clock = Date.now) {
       .filter((x) => x.startsWith(label + "="));
     if (cookie.length !== 1) return;
     const value = cookie[0].slice(label.length + 1);
-    if (!/^\d{10}\.[0-9a-f]{32}\.[0-9a-f]{64}$/.test(value)) return;
-    const [exp, nonce, mac] = value.split(".");
-    if (
-      +exp <= now() ||
-      +exp > now() + lifetime ||
-      !equal(sign(exp + "." + nonce), mac)
-    )
+    if (!/^\d{10}\.[0-9a-f]{120}$/.test(value)) return;
+    const [exp, payload] = value.split(".");
+    const time = now();
+    if (+exp <= time || +exp > time + lifetime) return;
+    try {
+      const sealed = Buffer.from(payload, "hex");
+      const decipher = createDecipheriv(
+        "aes-256-gcm",
+        wrapKey,
+        sealed.subarray(0, 12),
+      );
+      decipher.setAAD(binding(exp));
+      decipher.setAuthTag(sealed.subarray(12, 28));
+      const dataKey = Buffer.concat([
+        decipher.update(sealed.subarray(28)),
+        decipher.final(),
+      ]);
+      return { csrf: sign("form|" + value), dataKey: dataKey.toString("hex") };
+    } catch {
       return;
-    return sign("form|" + value);
+    }
   }
   function login(value) {
     if (!/^[A-Za-z0-9_-]{43}$/.test(value) || !equal(hash(value), loginHash))
       return;
-    const data =
-      String(now() + lifetime) + "." + randomBytes(16).toString("hex");
+    // Only the browser holds this short-lived encrypted session. The expiration is authenticated.
+    const expiration = String(now() + lifetime);
+    const nonce = randomBytes(12);
+    const cipher = createCipheriv("aes-256-gcm", wrapKey, nonce);
+    cipher.setAAD(binding(expiration));
+    const encrypted = Buffer.concat([
+      cipher.update(accessKey(ownerDataKey(value, storeId))),
+      cipher.final(),
+    ]);
+    const sealed = Buffer.concat([nonce, cipher.getAuthTag(), encrypted]);
     return (
-      label + "=" + data + "." + sign(data) + suffix + "; Max-Age=" + lifetime
+      label +
+      "=" +
+      expiration +
+      "." +
+      sealed.toString("hex") +
+      suffix +
+      "; Max-Age=" +
+      lifetime
     );
   }
   function valid(req) {

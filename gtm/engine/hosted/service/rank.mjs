@@ -2,11 +2,24 @@ import assert from "node:assert/strict";
 import { researchOrder } from "#gtm/tam/order.ts";
 import { companyRow, researchMap } from "#gtm/tam/map.ts";
 
+// Reject addresses regardless of the alphabet used in the mailbox or domain.
+// A percent-encoded at sign in a URL can also disclose the address.
+function containsAddress(text) {
+  return /[^\s@"'<>]+@[^\s@"'<>]+/u.test(
+    text.normalize("NFKC").replace(/%40/gi, "@"),
+  );
+}
 // The original local kit persists these rows, queries them back, then calls the
 // same renderer. This view needs no database, paid API, contacts or job queue.
 // A release must match the private native export byte-for-byte in rehearsal.
 export function rank(brief, graphed) {
-  const rows = researchOrder(brief.map.accounts, graphed);
+  const accounts = brief.map.accounts.map((a) => ({
+    ...a,
+    evidence: a.evidence.filter(
+      (e) => !containsAddress(e.fact + " " + e.source),
+    ),
+  }));
+  const rows = researchOrder(accounts, graphed);
   const seen = new Set();
   const companies = rows.map((item, i) => {
     const { a, proof, heat, priority } = item,
@@ -34,6 +47,7 @@ export function rank(brief, graphed) {
     };
     return companyRow(row, item, rank);
   });
+  assert(!containsAddress(JSON.stringify(companies)));
   const { html, sha256 } = researchMap(brief.asOf, companies);
   const data = JSON.parse(
     html
@@ -45,7 +59,7 @@ export function rank(brief, graphed) {
     data.companies.map((v) => v.domain),
     rows.map((x) => x.a.domain),
   );
-  assert(!/[^\s@"']+@[\w.-]+\.[a-z]{2,}/i.test(html));
+  assert(!containsAddress(JSON.stringify(data.companies)));
   const signals = data.companies.reduce((sum, x) => sum + x.signals.length, 0);
   assert.equal(
     signals,

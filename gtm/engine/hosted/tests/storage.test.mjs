@@ -41,6 +41,22 @@ test("all stored objects encrypted, separate accounts cannot read them and a sec
       x.buffer.includes("Private synthetic sample"),
     ),
   );
+  const snapshot = sample(),
+    current = await store.state();
+  for (const [kind, value] of [
+    ["state", current.body],
+    ["inputs", snapshot.seed],
+    ["report", snapshot.report],
+    ["asset", snapshot.assets.get("demo.mp4")],
+  ]) {
+    const bytes = Buffer.isBuffer(value)
+      ? value
+      : Buffer.from(JSON.stringify(value));
+    const name = [...objects.keys()].find(
+      (k) => k === kind || k.startsWith(kind + "-"),
+    );
+    assert(name && !objects.get(name).buffer.includes(bytes));
+  }
   await assert.rejects(install(store, sample()), Conflict);
   await assert.rejects(vault(storage, secret()).state());
   const before = objects.get("state");
@@ -258,4 +274,43 @@ test("a successful refresh preserves the working fallback if the current copy wa
   assert.equal(state.body.previous, id);
   objects.get("report-" + state.body.current).buffer[1] ^= 1;
   assert((await latest(store)).fallback);
+});
+
+test("an expired lease cannot publish even if no competing worker arrived", async () => {
+  const { store, id } = await init();
+  let now = start;
+  await assert.rejects(
+    refresh(store, env, {
+      clock: () => now,
+      compute: async () => {
+        now += 13 * 60000;
+        return compute()();
+      },
+    }),
+    (e) => e instanceof RunError && e.message === "timeout",
+  );
+  const state = await store.state();
+  assert.equal(state.body.current, id);
+  assert.equal(state.body.lease, null);
+});
+test("live reporting must preserve the exact reviewed input timestamp", async () => {
+  const { store, id } = await init();
+  await assert.rejects(
+    refresh(store, env, {
+      clock: () => start,
+      compute: compute(start, {
+        checked: new Date(start - 86400000).toISOString(),
+      }),
+    }),
+  );
+  assert.equal((await store.state()).body.current, id);
+});
+test("the signed USD projection and numeric media count are required", () => {
+  const { seed, report } = sample();
+  seed.files["agreements.json"] = '[{"deal":"s1","currency":"EUR"}]';
+  assert.throws(() => verifySeed(seed), /currency/);
+  for (const media of ["malformed", null, -1, 1.5, undefined])
+    assert.throws(() =>
+      verifyReport({ ...report, status: { ...report.status, media } }),
+    );
 });
